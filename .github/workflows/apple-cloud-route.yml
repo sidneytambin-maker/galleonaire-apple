@@ -32,6 +32,13 @@ jobs:
               os.environ['APP_STORE_CONNECT_KEY_ID'], os.environ['APP_STORE_CONNECT_ISSUER_ID'])
           products = apple.request('GET', 'ciProducts?' + urllib.parse.urlencode({'filter[app]': '6811170867', 'limit': 100}))['data']
           report = {'app': '6811170867', 'productCount': len(products), 'products': []}
+          builds = apple.request('GET', 'builds?' + urllib.parse.urlencode({
+              'filter[app]': '6811170867', 'sort': '-uploadedDate', 'limit': 5, 'include': 'preReleaseVersion'}))
+          versions = {v['id']: v['attributes']['version'] for v in builds.get('included', []) if v['type'] == 'preReleaseVersions'}
+          report['latestBuilds'] = [{'build': b['attributes']['version'],
+              'version': versions.get(b['relationships']['preReleaseVersion']['data']['id']),
+              'processingState': b['attributes']['processingState'], 'expired': b['attributes']['expired']}
+              for b in builds['data']]
           for product in products:
               workflows = apple.request('GET', 'ciProducts/' + product['id'] + '/workflows')['data']
               report['products'].append({'id': product['id'], 'name': product['attributes']['name'],
