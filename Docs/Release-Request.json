@@ -3,7 +3,7 @@
   "version": "1.1.0",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 7,
+  "revision": 8,
   "reuseValidationRuns": {
     "unit": 52354368037
   },
@@ -17,7 +17,7 @@
     {
       "path": "Apple/UITests/GalleonaireUITests.swift",
       "baselineBlob": "c05cf68419957c0890fd665b5e78a94a9900dea9",
-      "currentBlob": "69f2f8ca37ad6dcb470e8026fe70bbf551211666"
+      "currentBlob": "e5437f59bccc04a9a16ddc1bb871e5d03ba70820"
     }
   ]
 }

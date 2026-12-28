@@ -81,6 +81,24 @@ final class GalleonaireUITests: XCTestCase {
         XCTFail("Control is not reachable: \(element)\n\(app.debugDescription)")
     }
     private func tap(_ element: XCUIElement) { reveal(element); element.tap() }
+    private func centerForAudit(_ element: XCUIElement) {
+        reveal(element)
+        // SwiftUI list containers can report a cached row as hittable after a
+        // fast swipe has moved past it. Align the actual frame, not that flag.
+        for _ in 0..<12 {
+            let viewport = app.frame
+            let frame = element.frame
+            let delta = viewport.midY - frame.midY
+            if !frame.isEmpty && viewport.contains(frame) && abs(delta) < viewport.height * 0.12 {
+                screenshot("centred-statistics-audit-target")
+                return
+            }
+            let distance = max(-viewport.height * 0.4, min(viewport.height * 0.4, delta))
+            let start = scrollContainer().coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: distance)))
+        }
+        XCTFail("Statistics audit target is not fully visible and centred: \(element.debugDescription)")
+    }
     private func scrollContainer() -> XCUIElement {
         (app.scrollViews.allElementsBoundByIndex + app.collectionViews.allElementsBoundByIndex)
             .last(where: { $0.isHittable }) ?? app
@@ -198,13 +216,13 @@ final class GalleonaireUITests: XCTestCase {
         tap(element("closeExam"))
         // Native tabs may be at the bottom, in a toolbar, or at the top on iPad.
         tap(app.buttons.matching(NSPredicate(format: "label == %@", "Statistics")).firstMatch)
-        reveal(element("answerAccuracy"))
+        centerForAudit(element("answerAccuracy"))
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "answerAccuracy").count, 1)
         XCTAssertTrue(element("answerAccuracy").label.contains("73 correct out of 100 answered"))
         try auditAccessibility()
         screenshot("model-statistics")
         launchStatisticsInLandscape()
-        reveal(element("answerAccuracy"))
+        centerForAudit(element("answerAccuracy"))
         try auditAccessibility()
         screenshot("model-statistics-landscape-large-text")
     }
