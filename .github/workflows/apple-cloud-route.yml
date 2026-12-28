@@ -1,0 +1,48 @@
+name: Inspect Existing Xcode Cloud Route
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/apple-cloud-route.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: testflight
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cryptography==44.0.3
+      - name: Read Galleonaire cloud products without changing account or billing
+        env:
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, sys, urllib.parse
+          from pathlib import Path
+          sys.path.insert(0, 'Scripts')
+          from apple_accounts import Apple
+          apple = Apple(base64.b64decode(os.environ['APP_STORE_CONNECT_KEY_BASE64'], validate=True),
+              os.environ['APP_STORE_CONNECT_KEY_ID'], os.environ['APP_STORE_CONNECT_ISSUER_ID'])
+          products = apple.request('GET', 'ciProducts?' + urllib.parse.urlencode({'filter[app]': '6811170867', 'limit': 100}))['data']
+          report = {'app': '6811170867', 'productCount': len(products), 'products': []}
+          for product in products:
+              workflows = apple.request('GET', 'ciProducts/' + product['id'] + '/workflows')['data']
+              report['products'].append({'id': product['id'], 'name': product['attributes']['name'],
+                  'workflows': [{'id': w['id'], 'name': w['attributes']['name'], 'isEnabled': w['attributes'].get('isEnabled')} for w in workflows]})
+          Path('Artifacts').mkdir(exist_ok=True)
+          Path('Artifacts/cloud-runner-status.json').write_text(json.dumps(report, indent=2) + '\n')
+          print(json.dumps(report, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: galleonaire-existing-cloud-route
+          path: Artifacts/cloud-runner-status.json
+          retention-days: 3
