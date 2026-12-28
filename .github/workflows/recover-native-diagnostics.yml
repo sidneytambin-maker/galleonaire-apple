@@ -1,0 +1,44 @@
+name: Recover Stalled Native Diagnostics
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/recover-native-diagnostics.yml]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Stop only the identified overlong native attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from datetime import datetime, timezone
+          base = "https://api.github.com/repos/sidneytambin-maker/galleonaire-apple/"
+          def api(path, method="GET"):
+              request = urllib.request.Request(base + path, method=method,
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                           "Accept": "application/vnd.github+json",
+                           "X-GitHub-Api-Version": "2022-11-28"})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  body = response.read()
+                  return json.loads(body) if body else {}
+          run = api("actions/runs/52354368037")
+          job = api("actions/jobs/161968895718")
+          assert run["head_sha"] == "fbdde00ea76616dd59831bf118af3e44f8837368"
+          assert run["run_number"] == 56 and job["run_id"] == run["id"]
+          assert job["name"] == "validation (phone, 0, 1)"
+          if job["status"] == "completed":
+              print("Native attempt already finished; no cancellation.")
+          else:
+              started = datetime.fromisoformat(job["started_at"].replace("Z", "+00:00"))
+              elapsed = (datetime.now(timezone.utc) - started).total_seconds()
+              assert elapsed >= 2400, "Refusing to stop a recent attempt"
+              assert job["runner_name"], "This recovery applies only to an acquired runner"
+              api("actions/runs/52354368037/cancel", "POST")
+              print("Requested cancellation of the overlong phone attempt for diagnostic recovery; completed sibling jobs remain recorded.")
+          PY
