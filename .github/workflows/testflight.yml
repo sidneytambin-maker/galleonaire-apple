@@ -18,7 +18,7 @@ concurrency:
 jobs:
   validation:
     if: github.ref == 'refs/heads/main'
-    runs-on: xcode-27
+    runs-on: ${{ matrix.stage == 'unit' && 'ubuntu-24.04' || 'xcode-27' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -39,7 +39,8 @@ jobs:
         run: python3 Scripts/build_library_bank.py --check
       - if: matrix.stage == 'unit'
         run: python3 -m unittest discover -s Scripts -p 'test_*.py' -v
-      - run: brew install xcodegen
+      - if: matrix.stage != 'unit'
+        run: brew install xcodegen
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

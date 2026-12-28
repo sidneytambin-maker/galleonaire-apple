@@ -5,6 +5,7 @@ import plistlib
 import subprocess
 import re
 import os
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -144,8 +145,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.watch_settings_only and args.stage != "watch":
         parser.error("--watch-settings-only requires --stage watch")
-    select_xcode()
-    run("xcode-version", ["xcodebuild", "-version"])
+    if args.stage != "unit" or sys.platform == "darwin":
+        select_xcode()
+        run("xcode-version", ["xcodebuild", "-version"])
+    else:
+        run("swift-version", ["swift", "--version"])
     if args.stage in ["all", "unit"]: run("core-tests", ["swift", "test", "--package-path", "Apple"])
     if args.stage == "unit": raise SystemExit(0)
     run("generate-project", ["xcodegen", "generate", "--spec", "Apple/project.yml", "--project", "Apple"])
