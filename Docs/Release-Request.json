@@ -2,5 +2,6 @@
   "release": "books-unlimited-study-1522",
   "version": "1.1.0",
   "channel": "testflight",
-  "uploadAfterNativeValidation": true
+  "uploadAfterNativeValidation": true,
+  "revision": 2
 }

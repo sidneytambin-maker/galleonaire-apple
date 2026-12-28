@@ -320,8 +320,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         capture("watch-settings")
         tap(tabs[0]); XCTAssertEqual(element("questionText").label, replacement)
         app.terminate(); app.launchArguments = ["--ui-testing"]; app.launch()
-        XCTAssertTrue(app.buttons["newGame"].exists)
-        XCTAssertFalse(element("questionText").exists)
+        XCTAssertEqual(element("questionText").label, replacement)
     }
     func testWatchFiftyFiftyRemovesControlsAndAudienceVotesLabelEachAnswer() {
         startClassic()

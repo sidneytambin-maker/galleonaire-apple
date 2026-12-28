@@ -231,7 +231,11 @@ struct RulesView: View {
             Section("The Challenge") {
                 Text("Answer fifteen questions to win one million fictional galleons. Each question has four answers and exactly one is correct. There is no time limit.")
                 Text("Activate an answer once. A correct answer moves straight to the next question, without a Next Question button or delay. VoiceOver moves straight to the new question. Swipe left to revisit the previous answer and explanation as a separate item. An incorrect answer ends the game and reports the question reached, prize reached and winnings kept.")
-                Text("Switch tabs or briefly leave the app running without losing your game. A fresh launch always returns to the main menu: unfinished games are not saved, but your highest prize is kept. When a game ends, Main Menu returns to the opening screen. Play Again starts a new game.")
+                Text("Choose a book, Whole Series or Movies before starting Classic. All fifteen questions and any Swap replacement stay in that category. Your game saves automatically, including when you close the app. Save and Return to Menu lets you explore other modes; Resume Classic brings you back. Play Again uses the same category. Restarting abandons an unfinished game without banking its prize.")
+            }
+            Section("Unlimited Study Mode") {
+                Text("Choose any category, then Unlimited Study Mode. All Questions is a separate Study option combining all nine banks, with a series-wide spoiler warning. Whole Series contains only the questions assigned to broader series knowledge.")
+                Text("There is no timer and no game over. Every answer reveals feedback and an explanation. Choose Next Question to continue. Questions do not repeat until the selected bank has been exhausted; it then reshuffles. Close and use Resume Study to return to your saved place, or choose Finish Study Session to record a completed session. Begin a Fresh Study Session replaces the saved place and keeps your achievements.")
             }
             Section("Prizes") {
                 Text("Complete question 5 to guarantee 1,000 galleons; complete question 10 to guarantee 32,000. An incorrect answer ends the game with your guaranteed prize. Walk Away keeps your current winnings.")
@@ -243,7 +247,7 @@ struct RulesView: View {
                 Text("Swap Question does not restore lifelines already spent. A replacement question starts with all four answers available.")
             }
             Section("Question Sources") {
-                Text("The original 1,000 questions are joined by additional sourced expert questions at the upper prize levels. The collection covers Harry Potter books, films and the wider wizarding world. Questions become harder as you progress. Book and film details may differ. Correct answers move straight to the next question. Exam Mode uses separate subject papers and reveals marks only after submission.")
+                Text("The reviewed collection has 1,522 questions across seven books, Whole Series and Movies. Individual book banks avoid later-book knowledge. Whole Series includes official wider lore and bibliography; Movies includes Harry Potter and Fantastic Beasts adaptations. Book and film details may differ. Classic questions become harder as you climb the prize ladder. O.W.L. and N.E.W.T. exams remain separate subject papers covering the full series, revealing marks only after submission.")
             }
         }
     }

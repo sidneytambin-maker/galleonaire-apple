@@ -373,19 +373,20 @@ final class GalleonaireUITests: XCTestCase {
         tap(app.tabBars.buttons["Game"])
         XCTAssertEqual(element("questionText").label, replacement)
         relaunch()
-        XCTAssertTrue(app.buttons["newGame"].exists)
-        XCTAssertFalse(element("questionText").exists)
+        XCTAssertEqual(element("questionText").label, replacement)
     }
-    func testFreshLaunchDiscardsUnfinishedGameButKeepsHighestPrize() throws {
+    func testFreshLaunchPreservesClassicAndAllowsMenuResume() throws {
         startClassic()
         tap(answerButton(try question()))
         XCTAssertTrue(element("questionText").label.contains("Question 2 of 15."))
         relaunch()
+        XCTAssertTrue(element("questionText").label.contains("Question 2 of 15."))
+        tap(element("pauseClassic"))
         XCTAssertTrue(app.buttons["newGame"].exists)
         XCTAssertFalse(element("questionText").exists)
         XCTAssertTrue(app.staticTexts["Highest prize reached: 100 galleons"].exists)
-        startClassic()
-        XCTAssertTrue(element("questionText").label.hasPrefix("Question 1 of 15."))
+        tap(element("resumeClassic"))
+        XCTAssertTrue(element("questionText").label.contains("Question 2 of 15."))
     }
     func testVolumeSlidersExposeFullRangeAndPersist() {
         tap(app.tabBars.buttons["Settings"])
