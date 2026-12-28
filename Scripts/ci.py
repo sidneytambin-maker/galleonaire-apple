@@ -103,11 +103,11 @@ def verify_archive(path, signed=False):
 
 def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False, focused=False):
     result = ARTIFACTS / f"{name}.xcresult"
-    if platform == "watchOS":
-        # Match the successful model checks: compile before booting the Watch,
-        # keeping compiler memory pressure out of simulator service startup.
-        base = base + ["-derivedDataPath", str(ROOT / ".watch-test-build")]
-        run("watch-test-build", base + ["-scheme", scheme, "-destination", "generic/platform=watchOS Simulator", "build-for-testing"])
+    # Compile before booting a simulator. Share the iOS test build between phone
+    # and tablet, and shut down each simulator before starting the next one.
+    base = base + ["-derivedDataPath", str(ROOT / (".watch-test-build" if platform == "watchOS" else ".phone-test-build"))]
+    if platform == "watchOS" or name == "iPhone":
+        run(name.lower() + "-test-build", base + ["-scheme", scheme, "-destination", "generic/platform=" + platform + " Simulator", "build-for-testing"])
     device = simulator(platform, device_name)
     subprocess.run(["xcrun", "simctl", "boot", device], capture_output=True)
     run(name.lower() + "-boot", ["xcrun", "simctl", "bootstatus", device, "-b"])
@@ -128,7 +128,7 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
             if not tests:
                 return
             selection = [f"-only-testing:{target}/{target}/{test}" for test in tests]
-        action = "test-without-building" if platform == "watchOS" else "test"
+        action = "test-without-building"
         run(name.lower() + "-ui-tests", base + ["-scheme", scheme, "-destination", "id=" + device, "-parallel-testing-enabled", "NO", "-resultBundlePath", str(result), action] + selection)
     finally:
         if result.exists():
@@ -138,6 +138,7 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
             ]:
                 try: run(name.lower() + "-" + label, ["xcrun", "xcresulttool"] + command)
                 except RuntimeError as error: print(str(error), flush=True)
+        subprocess.run(["xcrun", "simctl", "shutdown", device], capture_output=True)
 
 
 if __name__ == "__main__":

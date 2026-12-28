@@ -5,6 +5,7 @@ final class GalleonaireUITests: XCTestCase {
     private var app: XCUIApplication!
     override func setUpWithError() throws {
         continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--reset-test-game"]
         app.launch()
@@ -49,14 +50,17 @@ final class GalleonaireUITests: XCTestCase {
         reveal(element("overallAccuracy"))
         XCTAssertTrue(element("overallAccuracy").label.contains("1 correct out of 2 answered"))
         screenshot("library-study-statistics")
-        XCUIDevice.shared.orientation = .landscapeLeft
-        try auditAccessibility()
-        screenshot("library-study-statistics-landscape")
+        reveal(element("libraryStats-book1"))
+        XCTAssertEqual(element("libraryStats-book1").elementType, .button)
         tap(element("libraryStats-book1"))
         let categoryHeading = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@", "tabHeading", "Philosopher's Stone")).firstMatch
         XCTAssertTrue(categoryHeading.waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Unlimited Study. 50 percent. 1 correct out of 2 answered.")).firstMatch.exists)
         screenshot("library-category-statistics-detail")
+        launchStatisticsInLandscape()
+        reveal(element("overallAccuracy"))
+        try auditAccessibility()
+        screenshot("library-study-statistics-landscape")
     }
     private func startClassic() {
         tap(app.buttons["newGame"])
@@ -68,19 +72,61 @@ final class GalleonaireUITests: XCTestCase {
         _ = element.waitForExistence(timeout: 2)
         for _ in 0..<12 {
             if element.exists && element.isHittable { return }
-            app.swipeUp()
+            scrollContainer().swipeUp()
         }
         for _ in 0..<12 {
-            app.swipeDown()
+            scrollContainer().swipeDown()
             if element.exists && element.isHittable { return }
         }
         XCTFail("Control is not reachable: \(element)\n\(app.debugDescription)")
     }
     private func tap(_ element: XCUIElement) { reveal(element); element.tap() }
+    private func scrollContainer() -> XCUIElement {
+        (app.scrollViews.allElementsBoundByIndex + app.collectionViews.allElementsBoundByIndex)
+            .last(where: { $0.isHittable }) ?? app
+    }
+    private func launchStatisticsInLandscape() {
+        app.terminate()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        app.launch()
+        let landscape = XCTNSPredicateExpectation(predicate: NSPredicate { [self] _, _ in
+            app.frame.width > app.frame.height
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 10), .completed)
+        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Statistics")).firstMatch)
+    }
+    private func clippedContrast(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
+        guard issue.auditType == .contrast, let element = issue.element else { return false }
+        let frame = element.frame, viewport = app.frame
+        return !frame.isEmpty && frame.height < viewport.height && viewport.intersects(frame) && !viewport.contains(frame)
+    }
     private func auditAccessibility() throws {
+        var clippedLabels = Set<String>()
         try app.performAccessibilityAudit(for: [.sufficientElementDescription, .contrast, .textClipped]) { issue in
             print("Accessibility audit: \(issue.detailedDescription). Element: \(issue.element?.debugDescription ?? "unavailable")")
+            if self.clippedContrast(issue), let element = issue.element, !element.label.isEmpty {
+                clippedLabels.insert(element.label)
+                return true
+            }
             return false
+        }
+        // Pixel contrast cannot be measured reliably on a clipped edge fragment.
+        // Recheck every such original element after placing its entire frame onscreen.
+        for label in clippedLabels.sorted() {
+            let target = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+            for _ in 0..<8 {
+                if target.exists && app.frame.insetBy(dx: 2, dy: 2).contains(target.frame) { break }
+                if target.exists && target.frame.midY < app.frame.midY { scrollContainer().swipeDown() }
+                else { scrollContainer().swipeUp() }
+            }
+            XCTAssertTrue(target.exists && app.frame.insetBy(dx: 2, dy: 2).contains(target.frame), "Contrast recheck target must be fully visible: \(label)")
+            try app.performAccessibilityAudit(for: .contrast) { issue in
+                print("Focused contrast recheck: \(label): \(issue.detailedDescription)")
+                if issue.element?.label == label { return false }
+                // New edge fragments are outside this element's focused recheck.
+                return self.clippedContrast(issue)
+            }
+            screenshot("fully-visible-contrast-recheck")
         }
     }
     private func sliderValue(_ slider: XCUIElement) -> Int {
@@ -117,6 +163,8 @@ final class GalleonaireUITests: XCTestCase {
         screenshot("iphone-final-state")
         let tree = XCTAttachment(string: app.debugDescription)
         tree.name = "iphone-accessibility-tree"; tree.lifetime = .keepAlways; add(tree)
+        app.terminate()
+        XCUIDevice.shared.orientation = .portrait
     }
     private func screenshot(_ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
@@ -155,7 +203,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(element("answerAccuracy").label.contains("73 correct out of 100 answered"))
         try auditAccessibility()
         screenshot("model-statistics")
-        XCUIDevice.shared.orientation = .landscapeLeft
+        launchStatisticsInLandscape()
         reveal(element("answerAccuracy"))
         try auditAccessibility()
         screenshot("model-statistics-landscape-large-text")

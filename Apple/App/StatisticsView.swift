@@ -59,14 +59,13 @@ struct StatisticsView: View {
                         let combined = AnswerRecord(answered: classic.answered + study.answered, correct: classic.correct + study.correct)
                         Button { selectedCategory = category } label: {
                             HStack(spacing: 12) {
-                                accuracy(category.name, record: combined)
+                                accuracy(category.name, record: combined).accessibilityHidden(true)
                                 Spacer(minLength: 0)
                                 Image(systemName: "chevron.forward")
                                     .font(.body.bold()).foregroundStyle(Palette.gold)
                                     .accessibilityHidden(true)
-                            }
+                            }.contentShape(Rectangle())
                         }.buttonStyle(.plain)
-                            .accessibilityElement(children: .ignore)
                             .accessibilityLabel(accuracySummary(category.name, record: combined))
                             .accessibilityHint("Opens Classic and Study details")
                             .accessibilityIdentifier("libraryStats-\(category.rawValue)")
