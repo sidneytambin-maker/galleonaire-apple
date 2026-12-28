@@ -62,12 +62,12 @@ jobs:
           if not capacity or len(capacity) != len(failed):
               print('No retry: an actual build/test error or another failure needs diagnosis.')
               raise SystemExit(0)
-          # Re-running one job preserves successful siblings and re-evaluates its dependants.
-          job = capacity[0]
-          api('actions/jobs/' + str(job['id']) + '/rerun', 'POST')
+          # Retry all capacity failures together, preserving successful siblings.
+          api('actions/runs/' + str(run['id']) + '/rerun-failed-jobs', 'POST')
           report = {'run': run['id'], 'source': source, 'previousAttempt': run['run_attempt'],
-                    'retriedJob': job['id'], 'name': job['name'], 'reason': 'hosted runner not acquired'}
+                    'retriedJobs': [{'id': job['id'], 'name': job['name']} for job in capacity],
+                    'reason': 'hosted runner not acquired'}
           print(json.dumps(report, indent=2))
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              summary.write('Retried only ' + job['name'] + ' after a runner-acquisition cancellation. Passed checks were retained.\n')
+              summary.write('Retried only runner-acquisition cancellations together. Passed checks were retained.\n')
           PY
