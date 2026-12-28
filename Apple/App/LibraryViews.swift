@@ -74,7 +74,7 @@ struct LibraryView: View {
     }
     private var closeButton: some View {
         Button { dismiss() } label: { Image(systemName: "xmark").accessibilityHidden(true) }
-            .accessibilityLabel(studying ? "Save and Close Study" : "Close Library")
+            .accessibilityLabel(studying && store.study != nil ? "Save and Close Study" : "Close Library")
             .accessibilityIdentifier("closeLibrary")
     }
     private func count(_ category: LibraryCategory) -> Int {
@@ -169,7 +169,7 @@ struct StudyModeView: View {
             StudyPlayView { dismiss() }
                 .toolbar { ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Image(systemName: "xmark").accessibilityHidden(true) }
-                        .accessibilityLabel("Save and Close Study").accessibilityIdentifier("closeStudy")
+                        .accessibilityLabel(store.study == nil ? "Close" : "Save and Close Study").accessibilityIdentifier("closeStudy")
                 } }
         }.tint(Palette.gold).preferredColorScheme(.dark)
             .alert("Progress Not Saved", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {

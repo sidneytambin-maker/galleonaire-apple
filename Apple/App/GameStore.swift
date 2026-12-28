@@ -102,7 +102,7 @@ import GalleonaireCore
     }
     @discardableResult func answerStudy(_ index: Int, questionID: String) -> Bool {
         let saved = transact { $0.answerStudy(index, questionID: questionID) }
-        if saved { feedback.play(study?.wasCorrect == true ? .correct : .incorrect) }
+        if saved { feedback.play(study?.wasCorrect == true ? .correct : .nextQuestion) }
         return saved
     }
     @discardableResult func nextStudyQuestion() -> Bool { transact { try $0.nextStudyQuestion() } }

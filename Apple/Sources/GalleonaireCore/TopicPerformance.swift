@@ -5,7 +5,15 @@ public enum TopicPerformance {
     private static let reviewed: [String: ExamSubject] = {
         guard let url = Bundle.module.url(forResource: "exam-bank", withExtension: "json"),
               let data = try? Data(contentsOf: url), let bank = try? JSONDecoder().decode(ExamBank.self, from: data) else { return [:] }
-        return Dictionary(bank.classifications.map { ($0.questionID, $0.subject) } + bank.items.map { ($0.id, $0.subject) }, uniquingKeysWith: { first, _ in first })
+        var subjects = Dictionary(bank.classifications.map { ($0.questionID, $0.subject) } + bank.items.map { ($0.id, $0.subject) }, uniquingKeysWith: { first, _ in first })
+        if let library = try? LibraryBank.bundled() {
+            for question in library.questions where question.id.hasPrefix("lib_") {
+                subjects[question.id] = ExamSubject(rawValue: question.category)
+            }
+        }
+        // The duplicate ownership item was replaced with Sirius's Hogsmeade permission.
+        subjects["ga_02_64"] = .characters
+        return subjects
     }()
     public static func subject(questionID: String) -> ExamSubject? { reviewed[questionID] }
     private static let legacy: [String: ExamSubject] = {

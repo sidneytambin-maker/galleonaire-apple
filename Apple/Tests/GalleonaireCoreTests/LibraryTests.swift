@@ -7,6 +7,8 @@ final class LibraryTests: XCTestCase {
         XCTAssertEqual(bank.questions.count, 1522)
         XCTAssertEqual(Set(bank.questions.map(\.id)).count, 1522)
         XCTAssertTrue(bank.questions.allSatisfy { $0.libraryCategory != nil })
+        XCTAssertTrue(bank.questions.filter { $0.id.hasPrefix("lib_") }.allSatisfy { TopicPerformance.subject(questionID: $0.id) != nil })
+        XCTAssertEqual(TopicPerformance.subject(questionID: "ga_02_64"), .characters)
         for category in LibraryCategory.allCases {
             for level in 1...15 {
                 XCTAssertGreaterThanOrEqual(bank.questions.filter { $0.libraryCategory == category && $0.level == level }.count, 2)
@@ -75,7 +77,17 @@ final class LibraryTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: folder) }
         let persistence = GamePersistence(directory: folder)
         try persistence.save(engine.archive)
-        var recovered = try GameEngine(bank: bank, archive: persistence.load())
+        let changedIDs = Set([q.id, engine.question!.id])
+        let revisedQuestions = bank.questions.map { question -> Question in
+            guard changedIDs.contains(question.id) else { return question }
+            return Question(id: question.id, level: question.level, difficulty: question.difficulty,
+                category: question.category, text: "Updated edition: " + question.text,
+                answers: question.answers, correctIndex: question.correctIndex,
+                explanation: "Updated explanation", source: question.source,
+                sourceURL: question.sourceURL, factKey: question.factKey, libraryCategory: question.libraryCategory)
+        }
+        let revised = QuestionBank(schemaVersion: 1, ladder: bank.ladder, questions: revisedQuestions)
+        var recovered = try GameEngine(bank: revised, archive: persistence.load())
         XCTAssertEqual(recovered.study, engine.study)
         XCTAssertEqual(recovered.question, engine.question)
         XCTAssertFalse(recovered.answerStudy(q.correctIndex, questionID: q.id))
