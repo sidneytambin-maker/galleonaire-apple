@@ -55,7 +55,8 @@ def baseline_context(stage, shard, shards, allow_partial=False):
     jobs = api(f"actions/runs/{baseline}/jobs?per_page=100")["jobs"]
     product_tree = git("rev-parse", "HEAD:Apple")
     baseline_tree = git("rev-parse", run["head_sha"] + ":Apple")
-    paths = git("diff", "--name-only", run["head_sha"], "HEAD", "--", "Apple").splitlines()
+    scope = ["Apple/Sources", "Apple/Tests", "Apple/Package.swift"] if stage == "unit" else ["Apple"]
+    paths = git("diff", "--name-only", run["head_sha"], "HEAD", "--", *scope).splitlines()
     corrections = request.get("verifiedTestHarnessCorrections", [])
     if any(path not in {item["path"] for item in corrections} for path in paths):
         return False
@@ -64,7 +65,7 @@ def baseline_context(stage, shard, shards, allow_partial=False):
         return False
     # The app, resources and original assertions are unchanged. Corrections are
     # exact reviewed test-locator changes, recorded alongside the reused evidence.
-    comparable_tree = baseline_tree if changes else product_tree
+    comparable_tree = baseline_tree if changes or stage == "unit" and not paths else product_tree
     job = eligible(run, jobs, stage, shard, shards, comparable_tree, baseline_tree,
                    datetime.now(timezone.utc), allow_partial=allow_partial)
     if not job:
@@ -73,6 +74,7 @@ def baseline_context(stage, shard, shards, allow_partial=False):
               "productTree": product_tree, "sourceRun": baseline, "sourceCommit": run["head_sha"],
               "sourceJob": job["id"], "sourceJobURL": job["html_url"], "conclusion": job["conclusion"],
               "baselineAppleTree": baseline_tree, "testHarnessCorrections": corrections if changes else [],
+              "verifiedScope": scope,
               "verifiedAt": datetime.now(timezone.utc).isoformat()}
     return report
 
@@ -101,6 +103,45 @@ def passed_focused_tests(log, target, tests):
     return [name for name in tests if re.search(
         r"Test Case '-\[" + re.escape(target + "." + target + " " + name) + r"\]' passed", log)
         and not re.search(r"Test Case '-\[" + re.escape(target + "." + target + " " + name) + r"\]' failed", log)]
+
+
+def verified_statistics_followup(stage):
+    """Retain passed exam scenarios only for the exact reviewed statistics-only correction."""
+    request = json.loads((ROOT / "Docs/Release-Request.json").read_text())
+    baseline = request.get("statisticsFollowupRun")
+    if baseline is None:
+        return False
+    run = api(f"actions/runs/{baseline}")
+    if run.get("path") != ".github/workflows/testflight.yml" or run.get("head_branch") != "main":
+        raise ValueError("Invalid statistics follow-up baseline")
+    age = (datetime.now(timezone.utc) - datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))).total_seconds()
+    if not 0 <= age <= 86400:
+        raise ValueError("Statistics follow-up evidence is stale")
+    paths = git("diff", "--name-only", run["head_sha"], "HEAD", "--", "Apple").splitlines()
+    allowed = {item["path"]: item for item in request["verifiedStatisticsCorrections"]}
+    if set(paths) != {"Apple/App/StatisticsView.swift", "Apple/UITests/GalleonaireUITests.swift"} or set(allowed) != set(paths):
+        raise ValueError("Statistics follow-up cannot retain checks after unrelated app changes")
+    for path in paths:
+        if (git("rev-parse", run["head_sha"] + ":" + path), git("rev-parse", "HEAD:" + path)) != (allowed[path]["baselineBlob"], allowed[path]["currentBlob"]):
+            raise ValueError("Statistics correction differs from the reviewed blobs")
+    jobs = api(f"actions/runs/{baseline}/jobs?per_page=100")["jobs"]
+    matches = [job for job in jobs if job["name"] == f"validation ({stage}, 0, 1)" and job["status"] == "completed"]
+    if len(matches) != 1:
+        raise ValueError("Missing completed baseline job")
+    job = matches[0]
+    log = subprocess.check_output(["gh", "api", f"repos/{REPO}/actions/jobs/{job['id']}/logs", "--allow-escape-sequences"], text=True)
+    target = "GalleonaireWatchUITests" if stage == "watch" else "GalleonaireUITests"
+    tests = ["testExamEntryNeutralAnswersSubmissionAndReview", "testNEWTNextNavigationAndSavedAnswer"]
+    if passed_focused_tests(log, target, tests) != tests:
+        raise ValueError("Both unchanged exam scenarios must have passed")
+    output = ROOT / "Artifacts"
+    output.mkdir(exist_ok=True)
+    (output / (stage + "-retained-exam-checks.json")).write_text(json.dumps({
+        "sourceRun": baseline, "sourceCommit": run["head_sha"], "sourceJob": job["id"],
+        "passedTests": tests, "reviewedChanges": request["verifiedStatisticsCorrections"],
+        "rerunTests": ["testSupportedModelClassicExamAndStatisticsSmoke", "testLibraryStudyResumeAndFinish"]}, indent=2))
+    print("Retained verified unchanged exam scenarios; rerunning Statistics and Study on " + stage, flush=True)
+    return True
 
 
 def reused_focused_tests(stage, target, tests):

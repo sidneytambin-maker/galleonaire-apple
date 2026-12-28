@@ -45,14 +45,18 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(element("studyResult").waitForExistence(timeout: 5))
         XCTAssertTrue(element("studyResult").label.contains("2 questions answered. 1 correct."))
         tap(app.buttons["Done"])
-        let statisticsTab = app.tabBars.buttons["Statistics"]
-        tap(statisticsTab.exists ? statisticsTab : app.toolbars.buttons["Statistics"].firstMatch)
+        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Statistics")).firstMatch)
         reveal(element("overallAccuracy"))
         XCTAssertTrue(element("overallAccuracy").label.contains("1 correct out of 2 answered"))
         screenshot("library-study-statistics")
         XCUIDevice.shared.orientation = .landscapeLeft
-        try app.performAccessibilityAudit(for: [.sufficientElementDescription, .contrast, .textClipped])
+        try auditAccessibility()
         screenshot("library-study-statistics-landscape")
+        tap(element("libraryStats-book1"))
+        let categoryHeading = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@", "tabHeading", "Philosopher's Stone")).firstMatch
+        XCTAssertTrue(categoryHeading.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Unlimited Study. 50 percent. 1 correct out of 2 answered.")).firstMatch.exists)
+        screenshot("library-category-statistics-detail")
     }
     private func startClassic() {
         tap(app.buttons["newGame"])
@@ -73,6 +77,12 @@ final class GalleonaireUITests: XCTestCase {
         XCTFail("Control is not reachable: \(element)\n\(app.debugDescription)")
     }
     private func tap(_ element: XCUIElement) { reveal(element); element.tap() }
+    private func auditAccessibility() throws {
+        try app.performAccessibilityAudit(for: [.sufficientElementDescription, .contrast, .textClipped]) { issue in
+            print("Accessibility audit: \(issue.detailedDescription). Element: \(issue.element?.debugDescription ?? "unavailable")")
+            return false
+        }
+    }
     private func sliderValue(_ slider: XCUIElement) -> Int {
         Int((slider.value as? String ?? "").components(separatedBy: CharacterSet.decimalDigits.inverted).joined()) ?? -999
     }
@@ -138,17 +148,16 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(element("examResult").label.contains("Outstanding. Pass"))
         screenshot("model-exam-result")
         tap(element("closeExam"))
-        // Duo exposes its native vertical tab controls inside a toolbar.
-        let statisticsTab = app.tabBars.buttons["Statistics"]
-        tap(statisticsTab.exists ? statisticsTab : app.toolbars.buttons["Statistics"].firstMatch)
+        // Native tabs may be at the bottom, in a toolbar, or at the top on iPad.
+        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Statistics")).firstMatch)
         reveal(element("answerAccuracy"))
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "answerAccuracy").count, 1)
         XCTAssertTrue(element("answerAccuracy").label.contains("73 correct out of 100 answered"))
-        try app.performAccessibilityAudit(for: [.sufficientElementDescription, .contrast, .textClipped])
+        try auditAccessibility()
         screenshot("model-statistics")
         XCUIDevice.shared.orientation = .landscapeLeft
         reveal(element("answerAccuracy"))
-        try app.performAccessibilityAudit(for: [.sufficientElementDescription, .contrast, .textClipped])
+        try auditAccessibility()
         screenshot("model-statistics-landscape-large-text")
     }
     func testExamEntryNeutralAnswersSubmissionAndReview() throws {

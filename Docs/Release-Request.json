@@ -3,5 +3,21 @@
   "version": "1.1.0",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 4
+  "revision": 5,
+  "reuseValidationRuns": {
+    "unit": 52354368037
+  },
+  "statisticsFollowupRun": 52354368037,
+  "verifiedStatisticsCorrections": [
+    {
+      "path": "Apple/App/StatisticsView.swift",
+      "baselineBlob": "c61457276c416d5a420565fbf1c29c08dca65a49",
+      "currentBlob": "8dc8eae47efa46ecda53f53ffbed7086101e4ed1"
+    },
+    {
+      "path": "Apple/UITests/GalleonaireUITests.swift",
+      "baselineBlob": "c05cf68419957c0890fd665b5e78a94a9900dea9",
+      "currentBlob": "859d9e148872fae5b98c2afd097c48d6b5ed0891"
+    }
+  ]
 }

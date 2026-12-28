@@ -6,6 +6,7 @@ struct StatisticsView: View {
     @EnvironmentObject private var exams: ExamStore
     private var stats: GameStatistics { store.engine?.archive.statistics ?? GameStatistics() }
     private var progress: PlayerProgress { store.progress }
+    @State private var selectedCategory: LibraryCategory?
     @AccessibilityFocusState private var heading: Bool
     var body: some View {
         NavigationStack {
@@ -17,7 +18,7 @@ struct StatisticsView: View {
                     summary("Answers", "\(progress.overall.answers.answered) answered. \(progress.overall.answers.correct) correct. \(progress.overall.answers.answered - progress.overall.answers.correct) incorrect.")
                     summary("Consecutive correct answers", "Current: \(progress.overall.currentStreak). Longest: \(progress.overall.bestStreak).")
                     let days = progress.overall.dailyStreak()
-                    summary("Daily playing streak", "Current: \(days.current) days. Longest: \(days.longest) days.")
+                    summary("Daily playing streak", "Current: \(dayCount(days.current)). Longest: \(dayCount(days.longest)).")
                     summary("Learning achievements", "\(progress.mastered) questions mastered. \(progress.practice) ready for more practice.")
                     Text("Master a question with two consecutive correct answers across Classic and Study. A wrong answer marks it for practice. Daily streaks and mastery are recorded from this update; earlier totals are retained. Exams have separate records.").font(.caption)
                 }.listRowBackground(Palette.panel)
@@ -26,7 +27,7 @@ struct StatisticsView: View {
                     summary("Sessions completed", "\(progress.studySessionsCompleted)")
                     summary("Study answer streak", "Current: \(progress.study.currentStreak). Longest: \(progress.study.bestStreak).")
                     let days = progress.study.dailyStreak()
-                    summary("Study daily streak", "Current: \(days.current) days. Longest: \(days.longest) days.")
+                    summary("Study daily streak", "Current: \(dayCount(days.current)). Longest: \(dayCount(days.longest)).")
                 }.listRowBackground(Palette.panel)
                 Section("Classic record") {
                     classicAccuracy
@@ -35,7 +36,7 @@ struct StatisticsView: View {
                     summary("Answer streaks", "Current: \(stats.currentStreak). Best: \(stats.bestStreak).")
                     summary("Winning streak", "Current: \(stats.currentWinningStreak ?? 0). Longest since this update: \(stats.longestWinningStreak ?? 0).")
                     let days = progress.classic.dailyStreak()
-                    summary("Classic daily streak", "Current: \(days.current) days. Longest: \(days.longest) days.")
+                    summary("Classic daily streak", "Current: \(dayCount(days.current)). Longest: \(dayCount(days.longest)).")
                     NavigationLink("Classic Details: Lifelines and Prize Levels") {
                         TabContent(title: "Classic Details") {
                             Text("Records begin with the statistics update; earlier games are not guessed. Highest prize reached retains your older record. A prize is banked when you win, lose or walk away. Closing saves a game; restarting abandons it without banking a prize. Correct-answer streaks continue across games and end with an incorrect answer. Restarting an unfinished game ends a Classic winning streak.")
@@ -56,12 +57,18 @@ struct StatisticsView: View {
                         let classic = progress.classic.categories[category, default: AnswerRecord()]
                         let study = progress.study.categories[category, default: AnswerRecord()]
                         let combined = AnswerRecord(answered: classic.answered + study.answered, correct: classic.correct + study.correct)
-                        NavigationLink {
-                            TabContent(title: category.name) {
-                                accuracy("Classic", record: classic)
-                                accuracy("Unlimited Study", record: study)
+                        Button { selectedCategory = category } label: {
+                            HStack(spacing: 12) {
+                                accuracy(category.name, record: combined)
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.forward")
+                                    .font(.body.bold()).foregroundStyle(Palette.gold)
+                                    .accessibilityHidden(true)
                             }
-                        } label: { accuracy(category.name, record: combined) }
+                        }.buttonStyle(.plain)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(accuracySummary(category.name, record: combined))
+                            .accessibilityHint("Opens Classic and Study details")
                             .accessibilityIdentifier("libraryStats-\(category.rawValue)")
                     }
                     let classified = progress.classic.categories.values.reduce(0) { $0 + $1.answered }
@@ -111,7 +118,17 @@ struct StatisticsView: View {
                     }
                 }.listRowBackground(Palette.panel)
             }.examStyle().onAppear { heading = true }
+                .navigationDestination(item: $selectedCategory) { category in
+                    TabContent(title: category.name) {
+                        accuracy("Classic", record: progress.classic.categories[category, default: AnswerRecord()])
+                        accuracy("Unlimited Study", record: progress.study.categories[category, default: AnswerRecord()])
+                    }
+                }
         }
+    }
+    private func dayCount(_ count: Int) -> String { "\(count) \(count == 1 ? "day" : "days")" }
+    private func accuracySummary(_ name: String, record: AnswerRecord) -> String {
+        record.answered == 0 ? "\(name). No answers recorded yet." : "\(name). \(record.accuracy) percent. \(record.correct) correct out of \(record.answered) answered."
     }
     private var classicAccuracy: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -150,7 +167,7 @@ struct StatisticsView: View {
             }
         }.padding(.vertical, 6)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(record.answered == 0 ? "\(name). No answers recorded yet." : "\(name). \(record.accuracy) percent. \(record.correct) correct out of \(record.answered) answered.")
+            .accessibilityLabel(accuracySummary(name, record: record))
     }
 }
 

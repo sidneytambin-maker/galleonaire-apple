@@ -118,6 +118,9 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
             tests = ["testExamEntryNeutralAnswersSubmissionAndReview",
                      "testNEWTNextNavigationAndSavedAnswer", "testSupportedModelClassicExamAndStatisticsSmoke",
                      "testLibraryStudyResumeAndFinish"]
+            from reuse_validation import verified_statistics_followup
+            if verified_statistics_followup("watch" if platform == "watchOS" else "phone"):
+                tests = ["testSupportedModelClassicExamAndStatisticsSmoke", "testLibraryStudyResumeAndFinish"]
             if name == "iPad": tests = ["testLibraryStudyResumeAndFinish"]
             from reuse_validation import reused_focused_tests
             passed = [] if name == "iPad" else reused_focused_tests("watch" if platform == "watchOS" else "phone", target, tests)

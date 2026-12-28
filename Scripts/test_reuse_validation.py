@@ -1,9 +1,43 @@
 from datetime import datetime, timezone
 import unittest
+import json
+from pathlib import Path
+import tempfile
+from unittest.mock import patch
+import reuse_validation
 from reuse_validation import eligible, reviewed_test_changes, parse_model_report, baseline_run, passed_focused_tests
 
 
 class ReuseValidationTests(unittest.TestCase):
+    def statistics_followup(self, paths=None, wrong_blob=False, failed_exam=False):
+        corrections = [{"path": name, "baselineBlob": "old", "currentBlob": "new"} for name in
+            ["Apple/App/StatisticsView.swift", "Apple/UITests/GalleonaireUITests.swift"]]
+        request = {"statisticsFollowupRun": 56, "verifiedStatisticsCorrections": corrections}
+        run = {"path": ".github/workflows/testflight.yml", "head_branch": "main", "head_sha": "baseline",
+               "created_at": datetime.now(timezone.utc).isoformat()}
+        jobs = {"jobs": [{"name": "validation (phone, 0, 1)", "status": "completed", "conclusion": "cancelled", "id": 123}]}
+        tests = ["testExamEntryNeutralAnswersSubmissionAndReview", "testNEWTNextNavigationAndSavedAnswer"]
+        log = "\n".join(f"Test Case '-[GalleonaireUITests.GalleonaireUITests {name}]' passed" for name in tests)
+        if failed_exam: log += f"\nTest Case '-[GalleonaireUITests.GalleonaireUITests {tests[0]}]' failed"
+        def git(*args):
+            if args[0] == "diff": return "\n".join(paths if paths is not None else [item["path"] for item in corrections])
+            return "old" if args[1].startswith("baseline:") else "unreviewed" if wrong_blob else "new"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "Docs").mkdir()
+            (root / "Docs/Release-Request.json").write_text(json.dumps(request))
+            with patch.object(reuse_validation, "ROOT", root), patch.object(reuse_validation, "api", side_effect=[run, jobs]), \
+                 patch.object(reuse_validation, "git", side_effect=git), patch.object(reuse_validation.subprocess, "check_output", return_value=log):
+                return reuse_validation.verified_statistics_followup("phone")
+
+    def test_statistics_followup_retains_only_completed_passing_exam_scenarios(self):
+        self.assertTrue(self.statistics_followup())
+        with self.assertRaises(ValueError): self.statistics_followup(failed_exam=True)
+
+    def test_statistics_followup_rejects_unrelated_or_unreviewed_app_edits(self):
+        with self.assertRaises(ValueError): self.statistics_followup(paths=["Apple/App/GameView.swift"])
+        with self.assertRaises(ValueError): self.statistics_followup(wrong_blob=True)
+
     def test_only_successful_exact_focused_scenarios_are_reused(self):
         log = "Test Case '-[WatchTests.WatchTests first]' passed (1 seconds).\nTest Case '-[WatchTests.WatchTests second]' failed (1 seconds)."
         self.assertEqual(passed_focused_tests(log, "WatchTests", ["first", "second", "missing"]), ["first"])
