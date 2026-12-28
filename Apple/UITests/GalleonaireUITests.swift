@@ -13,6 +13,7 @@ final class GalleonaireUITests: XCTestCase {
     func testLibraryStudyResumeAndFinish() throws {
         defer { XCUIDevice.shared.orientation = .portrait }
         tap(app.buttons["newGame"])
+        reveal(element("category-book1"))
         screenshot("library-category-cards")
         tap(element("category-book1")); tap(element("chooseStudy"))
         XCTAssertTrue(element("studySpoilerNotice").exists)
@@ -185,7 +186,9 @@ final class GalleonaireUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
     }
     private func screenshot(_ name: String) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
+        // Capture the display surface: application-only captures on the iPad
+        // simulator can retain a portrait backing canvas after landscape launch.
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
     }
     func testStatisticsUpdateAndPersistWithoutDecorativeChartElements() throws {
