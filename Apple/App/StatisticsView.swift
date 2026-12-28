@@ -59,8 +59,8 @@ struct StatisticsView: View {
                         let combined = AnswerRecord(answered: classic.answered + study.answered, correct: classic.correct + study.correct)
                         Button { selectedCategory = category } label: {
                             HStack(spacing: 12) {
-                                accuracy(category.name, record: combined).accessibilityHidden(true)
-                                Spacer(minLength: 0)
+                                accuracy(category.name, record: combined)
+                                    .frame(maxWidth: .infinity, alignment: .leading).accessibilityHidden(true)
                                 Image(systemName: "chevron.forward")
                                     .font(.body.bold()).foregroundStyle(Palette.gold)
                                     .accessibilityHidden(true)
@@ -131,7 +131,7 @@ struct StatisticsView: View {
     }
     private var classicAccuracy: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Answer accuracy").font(.headline)
+            Text("Answer accuracy").font(.headline).fixedSize(horizontal: false, vertical: true)
             Text(stats.answers.answered == 0 ? "Your record starts here" : "\(stats.answers.accuracy)%")
                 .font(.largeTitle.bold()).foregroundStyle(Palette.gold)
                 .fixedSize(horizontal: false, vertical: true)
@@ -151,13 +151,13 @@ struct StatisticsView: View {
     }
     private func summary(_ name: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(name).font(.headline).foregroundStyle(Palette.gold)
+            Text(name).font(.headline).foregroundStyle(Palette.gold).fixedSize(horizontal: false, vertical: true)
             Text(value).font(.subheadline).fixedSize(horizontal: false, vertical: true)
         }.padding(.vertical, 4).accessibilityElement(children: .ignore).accessibilityLabel("\(name). \(value)")
     }
     private func accuracy(_ name: String, record: AnswerRecord) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(name).font(.headline)
+            Text(name).font(.headline).fixedSize(horizontal: false, vertical: true)
             Text(record.answered == 0 ? "No answers recorded yet" : "\(record.accuracy)% · \(record.correct) of \(record.answered) correct")
                 .font(.subheadline).fixedSize(horizontal: false, vertical: true)
             if record.answered > 0 {

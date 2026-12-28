@@ -101,7 +101,7 @@ def verify_archive(path, signed=False):
     (ARTIFACTS / "archive-verification.json").write_text(json.dumps({"phoneBundle": info["CFBundleIdentifier"], "watchBundle": watch_info["CFBundleIdentifier"], "version": info["CFBundleShortVersionString"], "build": info["CFBundleVersion"], "watchEmbedded": True, "signed": signed}, indent=2))
 
 
-def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False, focused=False):
+def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False, focused=False, statistics_followup=False):
     result = ARTIFACTS / f"{name}.xcresult"
     # Compile before booting a simulator. Share the iOS test build between phone
     # and tablet, and shut down each simulator before starting the next one.
@@ -118,8 +118,7 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
             tests = ["testExamEntryNeutralAnswersSubmissionAndReview",
                      "testNEWTNextNavigationAndSavedAnswer", "testSupportedModelClassicExamAndStatisticsSmoke",
                      "testLibraryStudyResumeAndFinish"]
-            from reuse_validation import verified_statistics_followup
-            if verified_statistics_followup("watch" if platform == "watchOS" else "phone"):
+            if statistics_followup:
                 tests = ["testSupportedModelClassicExamAndStatisticsSmoke", "testLibraryStudyResumeAndFinish"]
             if name == "iPad": tests = ["testLibraryStudyResumeAndFinish"]
             from reuse_validation import reused_focused_tests
@@ -156,6 +155,13 @@ if __name__ == "__main__":
         run("swift-version", ["swift", "--version"])
     if args.stage in ["all", "unit"]: run("core-tests", ["swift", "test", "--package-path", "Apple"])
     if args.stage == "unit": raise SystemExit(0)
+    # Verify immutable source evidence once, before booting simulators. iPad uses
+    # the same phone-stage proof; it must not depend on a second network fetch.
+    followups = {}
+    if args.focused:
+        from reuse_validation import verified_statistics_followup
+        followups = {stage: verified_statistics_followup(stage) for stage in ("phone", "watch")
+                     if args.stage in ("all", stage)}
     run("generate-project", ["xcodegen", "generate", "--spec", "Apple/project.yml", "--project", "Apple"])
     base = ["xcodebuild", "-project", "Apple/Galleonaire.xcodeproj", "CODE_SIGNING_ALLOWED=NO"]
     failures = []
@@ -165,7 +171,7 @@ if __name__ == "__main__":
         ("watch", "Watch", "GalleonaireWatch", "watchOS", "Apple Watch"),
     ]:
         if args.stage in ["all", stage]:
-            try: test_ui(name, scheme, platform, device, base, args.watch_settings_only, args.focused)
+            try: test_ui(name, scheme, platform, device, base, args.watch_settings_only, args.focused, followups.get(stage, False))
             except RuntimeError as error: failures.append(str(error))
     if args.stage in ["all", "archive"]:
         path = ARTIFACTS / "Galleonaire.xcarchive"

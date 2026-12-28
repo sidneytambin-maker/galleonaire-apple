@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "sidneytambin-maker/galleonaire-apple"
@@ -28,7 +29,13 @@ def git(*args):
 
 
 def api(path):
-    return json.loads(subprocess.check_output(["gh", "api", f"repos/{REPO}/{path}"], text=True))
+    for attempt in range(3):
+        try:
+            return json.loads(subprocess.check_output(["gh", "api", f"repos/{REPO}/{path}"], text=True, timeout=45))
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
 
 
 def reviewed_test_changes(changes, corrections):
