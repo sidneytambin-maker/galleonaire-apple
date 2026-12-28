@@ -1,0 +1,442 @@
+[
+  {
+    "id": "lib_001_001",
+    "level": 1,
+    "difficulty": 1,
+    "category": "competitions",
+    "libraryCategory": "book4",
+    "text": "What kind of event is the Yule Ball in Goblet of Fire?",
+    "answers": [
+      "A formal dance",
+      "A broomstick race",
+      "A magical examination",
+      "A duel"
+    ],
+    "correctIndex": 0,
+    "explanation": "The champions open the dancing at the Christmas celebration.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 23",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf23/",
+    "factKey": "gf.christmas.dance",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_002",
+    "level": 1,
+    "difficulty": 1,
+    "category": "characters",
+    "libraryCategory": "book5",
+    "text": "Which cousin does Harry save from a Dementor at the beginning of Order of the Phoenix?",
+    "answers": [
+      "Ron Weasley",
+      "Dudley Dursley",
+      "Draco Malfoy",
+      "Neville Longbottom"
+    ],
+    "correctIndex": 1,
+    "explanation": "Harry drives off the Dementor attacking Dudley.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 1",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op1/",
+    "factKey": "op.dementors.cousin",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_003",
+    "level": 1,
+    "difficulty": 1,
+    "category": "history",
+    "libraryCategory": "book5",
+    "text": "Which newspaper has been discrediting Harry when he reaches Grimmauld Place in Order of the Phoenix?",
+    "answers": [
+      "The Quibbler",
+      "The Hogwarts Herald",
+      "The Daily Prophet",
+      "The London Lantern"
+    ],
+    "correctIndex": 2,
+    "explanation": "His friends explain the newspaper's campaign against his account of events.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 4",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op4/",
+    "factKey": "op.prophet.smear",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_004",
+    "level": 2,
+    "difficulty": 2,
+    "category": "objects",
+    "libraryCategory": "book5",
+    "text": "How do Harry and the Advance Guard travel away from Privet Drive in Order of the Phoenix?",
+    "answers": [
+      "By train",
+      "In a flying car",
+      "Through a fireplace",
+      "On broomsticks"
+    ],
+    "correctIndex": 3,
+    "explanation": "The guards escort Harry through the night on broomsticks.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 3",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op3/",
+    "factKey": "op.guard.transport",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_005",
+    "level": 1,
+    "difficulty": 1,
+    "category": "characters",
+    "libraryCategory": "book6",
+    "text": "Who arrives at Privet Drive to collect Harry in Half-Blood Prince?",
+    "answers": [
+      "Albus Dumbledore",
+      "Minerva McGonagall",
+      "Severus Snape",
+      "Rubeus Hagrid"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dumbledore visits the Dursleys before taking Harry away.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 3",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp3/",
+    "factKey": "hbp.privet.collector",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_006",
+    "level": 3,
+    "difficulty": 3,
+    "category": "competitions",
+    "libraryCategory": "book6",
+    "text": "Who becomes Gryffindor Quidditch captain in Half-Blood Prince?",
+    "answers": [
+      "Ron Weasley",
+      "Harry Potter",
+      "Katie Bell",
+      "Ginny Weasley"
+    ],
+    "correctIndex": 1,
+    "explanation": "Harry receives his captain's badge with his school letter.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 6",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp6/",
+    "factKey": "hbp.gryffindor.captain",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_007",
+    "level": 4,
+    "difficulty": 4,
+    "category": "characters",
+    "libraryCategory": "book6",
+    "text": "What does Harry notice about one of Dumbledore's hands when he visits Privet Drive?",
+    "answers": [
+      "It has turned silver",
+      "It is covered in feathers",
+      "It is blackened and shrivelled",
+      "It has become transparent"
+    ],
+    "correctIndex": 2,
+    "explanation": "The damaged hand is conspicuous during the visit.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 3",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp3/",
+    "factKey": "hbp.dumbledore.hand.appearance",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_008",
+    "level": 1,
+    "difficulty": 1,
+    "category": "creatures",
+    "libraryCategory": "book7",
+    "text": "In the Deathly Hallows novel, where is Hedwig when the escape from Privet Drive comes under attack?",
+    "answers": [
+      "Flying ahead of the guards",
+      "On Harry's shoulder",
+      "In a tree beside the road",
+      "In her cage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Harry is carrying her cage during the aerial escape.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 4",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh4/",
+    "factKey": "dh.hedwig.cage",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_009",
+    "level": 1,
+    "difficulty": 1,
+    "category": "history",
+    "libraryCategory": "book7",
+    "text": "What does Harry plan to do instead of returning to Hogwarts as a pupil in Deathly Hallows?",
+    "answers": [
+      "Search for Horcruxes",
+      "Train as a bank clerk",
+      "Become a professional referee",
+      "Attend a Muggle university"
+    ],
+    "correctIndex": 0,
+    "explanation": "He commits to the search Dumbledore left him.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 6",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh6/",
+    "factKey": "dh.september.plan",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_010",
+    "level": 2,
+    "difficulty": 2,
+    "category": "characters",
+    "libraryCategory": "book7",
+    "text": "How does Harry choose to dig Dobby's grave in Deathly Hallows?",
+    "answers": [
+      "With a Blasting Curse",
+      "With a spade, without magic",
+      "By commanding a dragon",
+      "With a self-digging cauldron"
+    ],
+    "correctIndex": 1,
+    "explanation": "Harry wants to perform the burial work himself.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 24",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh24/",
+    "factKey": "dh.dobby.burial.method",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_011",
+    "level": 2,
+    "difficulty": 2,
+    "category": "characters",
+    "libraryCategory": "book7",
+    "text": "Which member of the travelling trio temporarily leaves after an argument in Deathly Hallows?",
+    "answers": [
+      "Harry Potter",
+      "Hermione Granger",
+      "Ron Weasley",
+      "All three leave separately"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ron walks away from the group after the quarrel.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 15",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh15/",
+    "factKey": "dh.ron.departure",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_012",
+    "level": 3,
+    "difficulty": 3,
+    "category": "characters",
+    "libraryCategory": "book7",
+    "text": "Who drives the flying motorbike carrying the real Harry during the Seven Potters escape?",
+    "answers": [
+      "Remus Lupin",
+      "Arthur Weasley",
+      "Alastor Moody",
+      "Rubeus Hagrid"
+    ],
+    "correctIndex": 3,
+    "explanation": "Harry rides in the sidecar while Hagrid drives.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 4",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh4/",
+    "factKey": "dh.real.harry.escort",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_013",
+    "level": 3,
+    "difficulty": 3,
+    "category": "objects",
+    "libraryCategory": "book7",
+    "text": "What portable shelter do Harry, Ron and Hermione live in while hiding in the countryside in Deathly Hallows?",
+    "answers": [
+      "A tent",
+      "A caravan",
+      "A tree house",
+      "A houseboat"
+    ],
+    "correctIndex": 0,
+    "explanation": "Their enchanted tent provides shelter as they move between hiding places.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 14",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh14/",
+    "factKey": "dh.hiding.shelter",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_014",
+    "level": 5,
+    "difficulty": 5,
+    "category": "spells",
+    "libraryCategory": "book7",
+    "text": "Why does Hermione use a Stinging Jinx on Harry when the Snatchers arrive?",
+    "answers": [
+      "To improve his eyesight",
+      "To make his face harder to recognise",
+      "To wake him from enchanted sleep",
+      "To remove his memories"
+    ],
+    "correctIndex": 1,
+    "explanation": "The swelling disguises Harry's appearance.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 23",
+    "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh23/",
+    "factKey": "dh.face.disguise",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_015",
+    "level": 1,
+    "difficulty": 1,
+    "category": "education",
+    "libraryCategory": "series",
+    "text": "How many novels make up the original Harry Potter series?",
+    "answers": [
+      "Five",
+      "Eight",
+      "Seven",
+      "Ten"
+    ],
+    "correctIndex": 2,
+    "explanation": "The original novel sequence contains seven books.",
+    "source": "Official Harry Potter: First-time reading guide",
+    "sourceURL": "https://www.harrypotter.com/features/handy-guide-to-reading-harry-potter-for-first-time",
+    "factKey": "saga.novels.count",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_016",
+    "level": 2,
+    "difficulty": 2,
+    "category": "education",
+    "libraryCategory": "series",
+    "text": "Who wrote the seven original Harry Potter novels?",
+    "answers": [
+      "J. R. R. Tolkien",
+      "C. S. Lewis",
+      "Roald Dahl",
+      "J. K. Rowling"
+    ],
+    "correctIndex": 3,
+    "explanation": "J. K. Rowling is the author of the original novels.",
+    "source": "Official Harry Potter: Books catalogue",
+    "sourceURL": "https://www.harrypotter.com/discover/books",
+    "factKey": "saga.novels.author",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_017",
+    "level": 2,
+    "difficulty": 2,
+    "category": "education",
+    "libraryCategory": "series",
+    "text": "Which title concludes the original seven-novel sequence?",
+    "answers": [
+      "Harry Potter and the Deathly Hallows",
+      "Harry Potter and the Cursed Child",
+      "Harry Potter and the Half-Blood Prince",
+      "Harry Potter and the Goblet of Fire"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deathly Hallows is the final novel in that sequence.",
+    "source": "Official Harry Potter: Books catalogue",
+    "sourceURL": "https://www.harrypotter.com/discover/books",
+    "factKey": "saga.final.volume",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_018",
+    "level": 3,
+    "difficulty": 3,
+    "category": "education",
+    "libraryCategory": "series",
+    "text": "Which title comes between Goblet of Fire and Half-Blood Prince in the novel sequence?",
+    "answers": [
+      "Harry Potter and the Chamber of Secrets",
+      "Harry Potter and the Order of the Phoenix",
+      "Harry Potter and the Prisoner of Azkaban",
+      "Harry Potter and the Deathly Hallows"
+    ],
+    "correctIndex": 1,
+    "explanation": "Order of the Phoenix is the fifth novel.",
+    "source": "Official Harry Potter: Books catalogue",
+    "sourceURL": "https://www.harrypotter.com/discover/books",
+    "factKey": "saga.fifth.volume",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_019",
+    "level": 3,
+    "difficulty": 3,
+    "category": "education",
+    "libraryCategory": "series",
+    "text": "Which publisher first launched the Harry Potter novels in the United Kingdom?",
+    "answers": [
+      "Faber and Faber",
+      "Penguin",
+      "Bloomsbury",
+      "Oxford University Press"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bloomsbury published the first novel in the UK.",
+    "source": "Official Harry Potter: Books catalogue",
+    "sourceURL": "https://www.harrypotter.com/discover/books",
+    "factKey": "saga.original.publisher",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_020",
+    "level": 4,
+    "difficulty": 4,
+    "category": "education",
+    "libraryCategory": "series",
+    "text": "In which year did the Harry Potter novel series first reach publication in the UK?",
+    "answers": [
+      "1987",
+      "2001",
+      "2007",
+      "1997"
+    ],
+    "correctIndex": 3,
+    "explanation": "The first UK publication was in 1997.",
+    "source": "Official Harry Potter: Books catalogue",
+    "sourceURL": "https://www.harrypotter.com/discover/books",
+    "factKey": "saga.publication.debut",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_021",
+    "level": 5,
+    "difficulty": 5,
+    "category": "education",
+    "libraryCategory": "series",
+    "text": "Unlike the original seven novels, what form does the published Harry Potter and the Cursed Child take?",
+    "answers": [
+      "A playscript",
+      "A collection of sonnets",
+      "A graphic novel",
+      "An illustrated atlas"
+    ],
+    "correctIndex": 0,
+    "explanation": "The published text presents the stage play.",
+    "source": "Official Harry Potter: Books catalogue",
+    "sourceURL": "https://www.harrypotter.com/discover/books",
+    "factKey": "saga.cursed.child.format",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  },
+  {
+    "id": "lib_001_022",
+    "level": 5,
+    "difficulty": 5,
+    "category": "education",
+    "libraryCategory": "series",
+    "text": "Which set forms the Hogwarts Library companion collection?",
+    "answers": [
+      "The first three Harry Potter novels",
+      "Fantastic Beasts, Quidditch Through the Ages, and The Tales of Beedle the Bard",
+      "The final three Harry Potter novels",
+      "The three Fantastic Beasts film screenplays"
+    ],
+    "correctIndex": 1,
+    "explanation": "The collection brings together those three companion books.",
+    "source": "Official Harry Potter: Hogwarts Library Collection",
+    "sourceURL": "https://www.harrypotter.com/collections/hogwarts-library-collection",
+    "factKey": "saga.library.trio",
+    "editorialReason": "Original question filling a verified exact-level Classic shortage; no duplicate fact found."
+  }
+]

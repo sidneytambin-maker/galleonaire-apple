@@ -9,11 +9,56 @@ final class GalleonaireWatchUITests: XCTestCase {
         app.launchArguments = ["--ui-testing", "--reset-test-game"]
         app.launch()
     }
+    func testLibraryStudyResumeAndFinish() throws {
+        tap(app.buttons["newGame"])
+        capture("library-category-cards")
+        tap(element("category-book1")); tap(element("chooseStudy"))
+        XCTAssertTrue(element("studySpoilerNotice").exists)
+        tap(element("beginStudy"))
+        XCTAssertTrue(element("studyQuestion").waitForExistence(timeout: 5))
+        let bank = try QuestionBank.bundled()
+        let first = element("studyQuestion").label
+        let question = try XCTUnwrap(bank.questions.first { first.hasSuffix($0.text) })
+        XCTAssertEqual(question.libraryCategory, .book1)
+        let wrong = try XCTUnwrap((0..<4).first { index in
+            app.buttons["studyAnswer\(index)"].label != question.answers[question.correctIndex]
+        })
+        tap(element("studyAnswer\(wrong)"))
+        XCTAssertTrue(element("studyFeedback").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("studyFeedback").label.contains(question.answers[question.correctIndex]))
+        capture("study-answer-feedback")
+        tap(element("studyNext"))
+        let second = element("studyQuestion").label
+        XCTAssertNotEqual(first, second)
+        let answers = (0..<4).map { app.buttons["studyAnswer\($0)"].label }
+        tap(element("closeLibrary"))
+        app.terminate(); app.launchArguments = ["--ui-testing"]; app.launch()
+        tap(element("resumeStudy"))
+        XCTAssertEqual(element("studyQuestion").label, second)
+        XCTAssertEqual((0..<4).map { app.buttons["studyAnswer\($0)"].label }, answers)
+        let next = try XCTUnwrap(bank.questions.first { second.hasSuffix($0.text) })
+        let correct = try XCTUnwrap((0..<4).first { answers[$0] == next.answers[next.correctIndex] })
+        tap(element("studyAnswer\(correct)"))
+        XCTAssertTrue(element("studyFeedback").label.contains("Correct!"))
+        tap(element("finishStudy"))
+        XCTAssertTrue(element("studyResult").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("studyResult").label.contains("2 questions answered. 1 correct."))
+        tap(app.buttons["Done"])
+        tap(app.buttons["tab-statistics"])
+        reveal(element("overallAccuracy"))
+        XCTAssertTrue(element("overallAccuracy").label.contains("1 correct out of 2 answered"))
+        capture("library-study-statistics")
+    }
+    private func startClassic() {
+        tap(app.buttons["newGame"])
+        tap(element("category-book1"))
+        tap(element("beginClassic"))
+    }
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
     @discardableResult private func reveal(_ element: XCUIElement) -> Bool {
         _ = element.waitForExistence(timeout: 2)
         if element.exists, element.isHittable,
-           element.identifier.hasPrefix("tab-") || ["Save and Close", "Close", "Done"].contains(element.label) { return true }
+           element.identifier.hasPrefix("tab-") || ["Save and Close", "Save and Close Study", "Close Library", "Close", "Done"].contains(element.label) { return true }
         // The key window can be only the scroll indicator. Keep drags above the fixed tabs.
         let window = app.windows.allElementsBoundByIndex.max {
             $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height
@@ -63,7 +108,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
     }
     func testSupportedModelClassicExamAndStatisticsSmoke() {
-        tap(app.buttons["newGame"])
+        startClassic()
         XCTAssertTrue(element("questionText").exists)
         app.terminate()
         app.launchArguments = ["--ui-testing", "--reset-test-game", "--exam-fixture-ready", "--legacy-statistics"]
@@ -126,7 +171,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "answerAccuracy").count, 1)
         XCTAssertTrue(element("answerAccuracy").label.contains("73 correct out of 100 answered"))
         capture("watch-statistics-legacy")
-        tap(element("earlierTopics"))
+        tap(element("topicRecords")); tap(element("earlierTopics"))
         XCTAssertTrue(reveal(element("earlierTopic-Story Details")))
         XCTAssertTrue(element("earlierTopic-Story Details").label.contains("41 correct out of 60 answered"))
         app.terminate(); app.launchArguments = ["--ui-testing"]; app.launch()
@@ -179,7 +224,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         return try XCTUnwrap(QuestionBank.bundled().questions.first { text.hasSuffix($0.text) })
     }
     func testWatchPrizeLadderHasClearProgressLabels() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         tap(app.buttons["Prize Ladder"])
         for level in [1, 5, 10, 15] {
             let rung = element("ladder-level-\(level)")
@@ -205,7 +250,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         XCTAssertTrue(app.buttons["newGame"].isHittable)
         XCTAssertLessThanOrEqual(app.buttons["newGame"].frame.maxY, app.buttons["tab-game"].frame.minY)
         XCTAssertEqual(element("gameHeading").label, "Galleonaire: a magical quiz game")
-        tap(app.buttons["newGame"])
+        startClassic()
         XCTAssertTrue(element("questionText").waitForExistence(timeout: 5))
         capture("watch-question")
         let q = try question()
@@ -220,7 +265,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         capture("watch-automatic-next-question")
     }
     func testWatchWrongAnswerEndsGameWithReachedPrize() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         let q = try question()
         tap(answerButton(q, correct: false))
         XCTAssertTrue(element("gameResult").waitForExistence(timeout: 5))
@@ -233,7 +278,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         capture("watch-answer-result")
     }
     func testWatchMillionPrizeAndReturnToMenu() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         for level in 1...15 {
             XCTAssertTrue(element("questionText").label.contains("Question \(level) of 15."))
             if level == 15 {
@@ -256,7 +301,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         XCTAssertLessThan(tabs[0].frame.minX, tabs[1].frame.minX)
         XCTAssertEqual(tabs[0].frame.minY, tabs[2].frame.minY, accuracy: 1)
         for tab in tabs { XCTAssertGreaterThanOrEqual(tab.frame.width, 44); XCTAssertGreaterThanOrEqual(tab.frame.height, 44) }
-        tap(app.buttons["newGame"])
+        startClassic()
         let old = element("questionText").label
         tap(app.buttons["lifelines"]); tap(app.buttons["lifeline-freePass"])
         XCTAssertTrue(element("questionText").waitForExistence(timeout: 5))
@@ -279,7 +324,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         XCTAssertFalse(element("questionText").exists)
     }
     func testWatchFiftyFiftyRemovesControlsAndAudienceVotesLabelEachAnswer() {
-        tap(app.buttons["newGame"])
+        startClassic()
         tap(app.buttons["lifelines"]); tap(app.buttons["lifeline-fiftyFifty"])
         XCTAssertTrue(element("questionText").waitForExistence(timeout: 5))
         let remaining = (0..<4).filter { app.buttons["answer\($0)"].exists }
@@ -290,7 +335,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         capture("watch-audience-answers")
     }
     func testWatchWalkAwayReturnsToPersistedMenu() {
-        tap(app.buttons["newGame"])
+        startClassic()
         tap(app.buttons["walkAway"])
         tap(app.buttons["Walk Away with 0 galleons"])
         XCTAssertTrue(element("gameResult").waitForExistence(timeout: 5))

@@ -19,6 +19,8 @@ public struct GameStatistics: Codable, Equatable, Sendable {
     public var bestBanked = 0
     public var currentStreak = 0
     public var bestStreak = 0
+    public var currentWinningStreak: Int?
+    public var longestWinningStreak: Int?
     public var lifelines: [String: Int] = [:]
     public var levels: [Int: AnswerRecord] = [:]
     public var categories: [String: AnswerRecord] = [:]
@@ -29,6 +31,8 @@ public struct GameStatistics: Codable, Equatable, Sendable {
         answers.isValid && (0...15).contains(highestLevel) &&
         ([0] + QuestionBank.prizeLadder).contains(bestBanked) &&
         currentStreak >= 0 && currentStreak <= bestStreak && bestStreak <= answers.correct &&
+        (currentWinningStreak ?? 0) >= 0 && (longestWinningStreak ?? 0) >= (currentWinningStreak ?? 0) &&
+        (longestWinningStreak ?? 0) <= gamesWon &&
         lifelines.allSatisfy { Lifeline(rawValue: $0.key) != nil && $0.value >= 0 } &&
         levels.allSatisfy { (1...15).contains($0.key) && $0.value.isValid } &&
         categories.allSatisfy { !$0.key.isEmpty && $0.value.isValid } &&
@@ -46,6 +50,8 @@ public struct GameStatistics: Codable, Equatable, Sendable {
     }
     mutating func finish(won: Bool, banked: Int) {
         gamesFinished += 1
+        currentWinningStreak = won ? (currentWinningStreak ?? 0) + 1 : 0
+        longestWinningStreak = max(longestWinningStreak ?? 0, currentWinningStreak ?? 0)
         if won { gamesWon += 1 }
         bestBanked = max(bestBanked, banked)
     }

@@ -12,6 +12,7 @@ public struct Question: Codable, Equatable, Identifiable, Sendable {
     public let source: String
     public var sourceURL: String? = nil
     public var factKey: String? = nil
+    public var libraryCategory: LibraryCategory? = nil
 }
 
 public enum GameError: Error, LocalizedError, Equatable {
@@ -38,16 +39,21 @@ public struct QuestionBank: Codable, Sendable {
             throw GameError.invalidBank("missing resource")
         }
         let original = try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
-        let exam = try ExamBank.bundled()
-        let existing = Set(original.questions.map(\.id))
-        let additions = exam.items.map(\.question).filter { !existing.contains($0.id) }
-        let corrections = Dictionary(uniqueKeysWithValues: (exam.classicCorrections ?? []).map { ($0.id, $0) })
-        let reviewed = original.questions.map { corrections[$0.id] ?? $0 }
-        let bank = Self(schemaVersion: original.schemaVersion, contentRevision: original.contentRevision,
+        let library = try LibraryBank.bundled()
+        let bank = Self(schemaVersion: original.schemaVersion, contentRevision: 3,
                         previousLevels: original.previousLevels, ladder: original.ladder,
-                        questions: reviewed + additions)
+                        questions: library.questions)
         try bank.validate()
         return bank
+    }
+
+    /// Content shipped before the library audit, used only to freeze a legacy active question.
+    public static func legacyQuestion(_ id: String) throws -> Question? {
+        guard let url = Bundle.module.url(forResource: "questions", withExtension: "json"),
+              let examURL = Bundle.module.url(forResource: "exam-bank", withExtension: "json") else { return nil }
+        let original = try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
+        let exam = try JSONDecoder().decode(ExamBank.self, from: Data(contentsOf: examURL))
+        return exam.classicCorrections?.first { $0.id == id } ?? original.question(id) ?? exam.items.first { $0.id == id }?.question
     }
 
     public func question(_ id: String) -> Question? { questions.first { $0.id == id } }

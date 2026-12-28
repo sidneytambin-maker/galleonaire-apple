@@ -95,6 +95,7 @@ def verify_archive(path, signed=False):
         assert (app / "magical-library.wav").exists(), "Missing background music"
         assert any(app.rglob("questions.json")), "Missing question resource bundle"
         assert any(app.rglob("exam-bank.json")), "Missing reviewed exam resource bundle"
+        assert any(app.rglob("library-bank.json")), "Missing classified library resource bundle"
         assert (app / "PrivacyInfo.xcprivacy").exists(), "Missing privacy manifest"
     (ARTIFACTS / "archive-verification.json").write_text(json.dumps({"phoneBundle": info["CFBundleIdentifier"], "watchBundle": watch_info["CFBundleIdentifier"], "version": info["CFBundleShortVersionString"], "build": info["CFBundleVersion"], "watchEmbedded": True, "signed": signed}, indent=2))
 
@@ -114,9 +115,11 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
         if focused:
             target = "GalleonaireWatchUITests" if platform == "watchOS" else "GalleonaireUITests"
             tests = ["testExamEntryNeutralAnswersSubmissionAndReview",
-                     "testNEWTNextNavigationAndSavedAnswer", "testSupportedModelClassicExamAndStatisticsSmoke"]
+                     "testNEWTNextNavigationAndSavedAnswer", "testSupportedModelClassicExamAndStatisticsSmoke",
+                     "testLibraryStudyResumeAndFinish"]
+            if name == "iPad": tests = ["testLibraryStudyResumeAndFinish"]
             from reuse_validation import reused_focused_tests
-            passed = reused_focused_tests("watch" if platform == "watchOS" else "phone", target, tests)
+            passed = [] if name == "iPad" else reused_focused_tests("watch" if platform == "watchOS" else "phone", target, tests)
             tests = [test for test in tests if test not in passed]
             if not tests:
                 return
@@ -150,6 +153,7 @@ if __name__ == "__main__":
     failures = []
     for stage, name, scheme, platform, device in [
         ("phone", "iPhone", "Galleonaire", "iOS", "iPhone"),
+        ("phone", "iPad", "Galleonaire", "iOS", "iPad"),
         ("watch", "Watch", "GalleonaireWatch", "watchOS", "Apple Watch"),
     ]:
         if args.stage in ["all", stage]:

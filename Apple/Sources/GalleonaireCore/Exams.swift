@@ -79,7 +79,13 @@ public struct ExamBank: Codable, Sendable {
         guard let url = Bundle.module.url(forResource: "exam-bank", withExtension: "json") else {
             throw GameError.invalidBank("missing exam bank")
         }
-        let bank = try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
+        let original = try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
+        let reviewed = Dictionary(uniqueKeysWithValues: try LibraryBank.bundled().questions.map { ($0.id, $0) })
+        let bank = Self(schemaVersion: original.schemaVersion, classifications: original.classifications,
+                        items: original.items.map { item in
+                            ExamItem(question: reviewed[item.id] ?? item.question, subject: item.subject,
+                                     difficulty: item.difficulty, conflictKeys: item.conflictKeys)
+                        }, classicCorrections: original.classicCorrections)
         try bank.validate()
         return bank
     }

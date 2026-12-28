@@ -9,6 +9,56 @@ final class GalleonaireUITests: XCTestCase {
         app.launchArguments = ["--ui-testing", "--reset-test-game"]
         app.launch()
     }
+    func testLibraryStudyResumeAndFinish() throws {
+        defer { XCUIDevice.shared.orientation = .portrait }
+        tap(app.buttons["newGame"])
+        screenshot("library-category-cards")
+        tap(element("category-book1")); tap(element("chooseStudy"))
+        XCTAssertTrue(element("studySpoilerNotice").exists)
+        tap(element("beginStudy"))
+        XCTAssertTrue(element("studyQuestion").waitForExistence(timeout: 5))
+        let bank = try QuestionBank.bundled()
+        let first = element("studyQuestion").label
+        let question = try XCTUnwrap(bank.questions.first { first.hasSuffix($0.text) })
+        XCTAssertEqual(question.libraryCategory, .book1)
+        let wrong = try XCTUnwrap((0..<4).first { index in
+            app.buttons["studyAnswer\(index)"].label != question.answers[question.correctIndex]
+        })
+        tap(element("studyAnswer\(wrong)"))
+        XCTAssertTrue(element("studyFeedback").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("studyFeedback").label.contains(question.answers[question.correctIndex]))
+        screenshot("study-answer-feedback")
+        tap(element("studyNext"))
+        let second = element("studyQuestion").label
+        XCTAssertNotEqual(first, second)
+        let answers = (0..<4).map { app.buttons["studyAnswer\($0)"].label }
+        tap(element("closeLibrary"))
+        app.terminate(); app.launchArguments = ["--ui-testing"]; app.launch()
+        tap(element("resumeStudy"))
+        XCTAssertEqual(element("studyQuestion").label, second)
+        XCTAssertEqual((0..<4).map { app.buttons["studyAnswer\($0)"].label }, answers)
+        let next = try XCTUnwrap(bank.questions.first { second.hasSuffix($0.text) })
+        let correct = try XCTUnwrap((0..<4).first { answers[$0] == next.answers[next.correctIndex] })
+        tap(element("studyAnswer\(correct)"))
+        XCTAssertTrue(element("studyFeedback").label.contains("Correct!"))
+        tap(element("finishStudy"))
+        XCTAssertTrue(element("studyResult").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("studyResult").label.contains("2 questions answered. 1 correct."))
+        tap(app.buttons["Done"])
+        let statisticsTab = app.tabBars.buttons["Statistics"]
+        tap(statisticsTab.exists ? statisticsTab : app.toolbars.buttons["Statistics"].firstMatch)
+        reveal(element("overallAccuracy"))
+        XCTAssertTrue(element("overallAccuracy").label.contains("1 correct out of 2 answered"))
+        screenshot("library-study-statistics")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        try app.performAccessibilityAudit(for: [.sufficientElementDescription, .contrast, .textClipped])
+        screenshot("library-study-statistics-landscape")
+    }
+    private func startClassic() {
+        tap(app.buttons["newGame"])
+        tap(element("category-book1"))
+        tap(element("beginClassic"))
+    }
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
     private func reveal(_ element: XCUIElement) {
         _ = element.waitForExistence(timeout: 2)
@@ -63,7 +113,7 @@ final class GalleonaireUITests: XCTestCase {
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
     }
     func testStatisticsUpdateAndPersistWithoutDecorativeChartElements() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         tap(answerButton(try question()))
         tap(app.tabBars.buttons["Statistics"])
         XCTAssertTrue(element("answerAccuracy").label.contains("1 correct out of 1 answered"))
@@ -74,7 +124,7 @@ final class GalleonaireUITests: XCTestCase {
     }
     func testSupportedModelClassicExamAndStatisticsSmoke() throws {
         defer { XCUIDevice.shared.orientation = .portrait }
-        tap(app.buttons["newGame"])
+        startClassic()
         XCTAssertTrue(element("questionText").exists)
         app.terminate()
         app.launchArguments = ["--ui-testing", "--reset-test-game", "--exam-fixture-ready", "--legacy-statistics",
@@ -151,7 +201,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "answerAccuracy").count, 1)
         XCTAssertTrue(element("answerAccuracy").label.contains("73 correct out of 100 answered"))
         screenshot("iphone-large-statistics-legacy")
-        tap(element("earlierTopics"))
+        tap(element("topicRecords")); tap(element("earlierTopics"))
         reveal(element("earlierTopic-Story Details"))
         XCTAssertTrue(element("earlierTopic-Story Details").label.contains("41 correct out of 60 answered"))
         relaunch()
@@ -226,7 +276,7 @@ final class GalleonaireUITests: XCTestCase {
         tap(tabs[0]); XCTAssertTrue(app.buttons["newGame"].exists)
     }
     func testCorrectAnswerAdvancesImmediatelyWithSeparateVoiceOverFeedback() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         let q = try question()
         for i in 0..<4 { XCTAssertGreaterThan(app.buttons["answer\(i)"].label.count, 3) }
         screenshot("iphone-question")
@@ -248,7 +298,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(element("questionText").label.contains("Question 3 of 15."))
     }
     func testLossCanReturnToMenuAndStaysThereAfterRelaunch() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         let q = try question()
         tap(answerButton(q, correct: false))
         XCTAssertTrue(element("gameResult").waitForExistence(timeout: 5))
@@ -260,7 +310,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertFalse(element("gameResult").exists)
     }
     func testMillionGalleonsHasCelebrationAndReturnsToMenu() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         for level in 1...15 {
             XCTAssertTrue(element("questionText").label.contains("Question \(level) of 15."))
             if level == 15 {
@@ -281,7 +331,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Highest prize reached: 1,000,000 galleons"].exists)
     }
     func testWalkAwayCancelThenFinishAndReturnToMenu() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         tap(answerButton(try question()))
         tap(app.buttons["walkAway"])
         tap(app.alerts.buttons["Cancel"])
@@ -294,7 +344,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Highest prize reached: 100 galleons"].exists)
     }
     func testFiftyFiftyRemovesButtonsAndAudienceVotesAreInsideRemainingAnswers() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         let q = try question()
         tap(app.buttons["lifelines"]); tap(app.buttons["lifeline-fiftyFifty"])
         XCTAssertTrue(element("questionText").waitForExistence(timeout: 5))
@@ -311,7 +361,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(element("questionText").label.contains("Question 2 of 15."))
     }
     func testSwapQuestionAndTabsPreserveTheCurrentGame() {
-        tap(app.buttons["newGame"])
+        startClassic()
         let old = element("questionText").label
         tap(app.buttons["lifelines"]); tap(app.buttons["lifeline-freePass"])
         XCTAssertTrue(element("questionText").waitForExistence(timeout: 5))
@@ -327,14 +377,14 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertFalse(element("questionText").exists)
     }
     func testFreshLaunchDiscardsUnfinishedGameButKeepsHighestPrize() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         tap(answerButton(try question()))
         XCTAssertTrue(element("questionText").label.contains("Question 2 of 15."))
         relaunch()
         XCTAssertTrue(app.buttons["newGame"].exists)
         XCTAssertFalse(element("questionText").exists)
         XCTAssertTrue(app.staticTexts["Highest prize reached: 100 galleons"].exists)
-        tap(app.buttons["newGame"])
+        startClassic()
         XCTAssertTrue(element("questionText").label.hasPrefix("Question 1 of 15."))
     }
     func testVolumeSlidersExposeFullRangeAndPersist() {
@@ -362,7 +412,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertEqual(app.sliders["effectsVolume"].value as? String, "100%")
     }
     func testPrizeLadderHasOneClearSpokenItemPerRung() throws {
-        tap(app.buttons["newGame"])
+        startClassic()
         tap(app.buttons["Prize Ladder"])
         for level in 1...15 {
             let rung = element("ladder-level-\(level)")
@@ -379,7 +429,7 @@ final class GalleonaireUITests: XCTestCase {
         app.terminate()
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
-        tap(app.buttons["newGame"])
+        startClassic()
         tap(app.buttons["lifelines"])
         for name in ["fiftyFifty", "audience", "freePass"] {
             let control = app.buttons["lifeline-\(name)"]
@@ -405,7 +455,7 @@ final class GalleonaireUITests: XCTestCase {
         app.launch()
         try app.performAccessibilityAudit(for: [.textClipped])
         screenshot("iphone-large-text-home")
-        tap(app.buttons["newGame"])
+        startClassic()
         XCTAssertTrue(element("questionText").exists)
     }
     func testEverySoundHasItsOwnPreviewButton() {
@@ -421,7 +471,7 @@ final class GalleonaireUITests: XCTestCase {
         app.terminate()
         app.launchArguments = ["--ui-testing", "--reset-test-game", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
-        tap(app.buttons["newGame"])
+        startClassic()
         XCTAssertTrue(element("questionText").exists)
         for i in 0..<4 {
             let answer = app.buttons["answer\(i)"]

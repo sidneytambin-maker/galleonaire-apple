@@ -1,0 +1,8239 @@
+{
+  "originalCount": 1500,
+  "finalCount": 1522,
+  "additions": 22,
+  "replacements": [
+    {
+      "id": "ga_02_64",
+      "reason": "Inverse of Hermione-Crookshanks ownership question; replaced with Hogsmeade permission fact at unchanged difficulty."
+    }
+  ],
+  "categories": [
+    {
+      "category": "book1",
+      "original": 205,
+      "added": 0,
+      "final": 205,
+      "levels": {
+        "1": 51,
+        "2": 39,
+        "3": 22,
+        "4": 11,
+        "5": 16,
+        "6": 17,
+        "7": 9,
+        "8": 7,
+        "9": 4,
+        "10": 5,
+        "11": 4,
+        "12": 4,
+        "13": 8,
+        "14": 4,
+        "15": 4
+      }
+    },
+    {
+      "category": "book2",
+      "original": 131,
+      "added": 0,
+      "final": 131,
+      "levels": {
+        "1": 8,
+        "2": 11,
+        "3": 14,
+        "4": 9,
+        "5": 15,
+        "6": 8,
+        "7": 7,
+        "8": 13,
+        "9": 6,
+        "10": 3,
+        "11": 10,
+        "12": 4,
+        "13": 5,
+        "14": 12,
+        "15": 6
+      }
+    },
+    {
+      "category": "book3",
+      "original": 135,
+      "added": 0,
+      "final": 135,
+      "levels": {
+        "1": 2,
+        "2": 4,
+        "3": 14,
+        "4": 13,
+        "5": 16,
+        "6": 9,
+        "7": 10,
+        "8": 10,
+        "9": 10,
+        "10": 8,
+        "11": 6,
+        "12": 6,
+        "13": 8,
+        "14": 15,
+        "15": 4
+      }
+    },
+    {
+      "category": "book4",
+      "original": 151,
+      "added": 1,
+      "final": 152,
+      "levels": {
+        "1": 2,
+        "2": 3,
+        "3": 10,
+        "4": 18,
+        "5": 10,
+        "6": 12,
+        "7": 12,
+        "8": 7,
+        "9": 11,
+        "10": 10,
+        "11": 8,
+        "12": 10,
+        "13": 8,
+        "14": 19,
+        "15": 12
+      }
+    },
+    {
+      "category": "book5",
+      "original": 132,
+      "added": 3,
+      "final": 135,
+      "levels": {
+        "1": 2,
+        "2": 2,
+        "3": 3,
+        "4": 6,
+        "5": 6,
+        "6": 10,
+        "7": 13,
+        "8": 7,
+        "9": 10,
+        "10": 11,
+        "11": 8,
+        "12": 15,
+        "13": 9,
+        "14": 22,
+        "15": 11
+      }
+    },
+    {
+      "category": "book6",
+      "original": 103,
+      "added": 3,
+      "final": 106,
+      "levels": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 4,
+        "6": 6,
+        "7": 6,
+        "8": 12,
+        "9": 12,
+        "10": 12,
+        "11": 7,
+        "12": 14,
+        "13": 6,
+        "14": 13,
+        "15": 6
+      }
+    },
+    {
+      "category": "book7",
+      "original": 137,
+      "added": 7,
+      "final": 144,
+      "levels": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 3,
+        "7": 9,
+        "8": 15,
+        "9": 19,
+        "10": 26,
+        "11": 14,
+        "12": 15,
+        "13": 8,
+        "14": 19,
+        "15": 6
+      }
+    },
+    {
+      "category": "series",
+      "original": 373,
+      "added": 8,
+      "final": 381,
+      "levels": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 3,
+        "8": 15,
+        "9": 12,
+        "10": 15,
+        "11": 13,
+        "12": 25,
+        "13": 43,
+        "14": 135,
+        "15": 108
+      }
+    },
+    {
+      "category": "movies",
+      "original": 133,
+      "added": 0,
+      "final": 133,
+      "levels": {
+        "1": 3,
+        "2": 7,
+        "3": 3,
+        "4": 8,
+        "5": 3,
+        "6": 6,
+        "7": 6,
+        "8": 6,
+        "9": 12,
+        "10": 8,
+        "11": 6,
+        "12": 9,
+        "13": 22,
+        "14": 23,
+        "15": 11
+      }
+    }
+  ],
+  "changes": [
+    {
+      "questionID": "ga_01_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Invitation and all named classmates occur in this book."
+    },
+    {
+      "questionID": "ga_01_02",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry's Sorting and four house names."
+    },
+    {
+      "questionID": "ga_01_03",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Broomstick sport; replace later-game distractors."
+    },
+    {
+      "questionID": "ga_01_04",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "London boarding platform; remove Knight Bus distractor."
+    },
+    {
+      "questionID": "ga_01_05",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hedwig's snowy-owl species and birthday gift."
+    },
+    {
+      "questionID": "ga_01_06",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "School train name; remove later transport distractors."
+    },
+    {
+      "questionID": "ga_01_07",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Ron meets Harry on the train; replace Cedric distractor."
+    },
+    {
+      "questionID": "ga_01_08",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Inherited cloak; replace later magical-object distractors."
+    },
+    {
+      "questionID": "ga_01_09",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Wand shop; replace Borgin and Burkes distractor."
+    },
+    {
+      "questionID": "ga_01_10",
+      "fields": [
+        "source"
+      ],
+      "decision": "Crookshanks introduced in the Magical Menagerie."
+    },
+    {
+      "questionID": "ga_01_11",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Molly's first name is established here; correct first-book source and later-name distractors."
+    },
+    {
+      "questionID": "ga_01_12",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Dursley address; replace later-location distractors."
+    },
+    {
+      "questionID": "ga_01_13",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Hermione introduces herself; replace Lovegood distractor."
+    },
+    {
+      "questionID": "ga_01_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Draco's Sorting."
+    },
+    {
+      "questionID": "ga_01_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hagrid's first-year groundskeeping role."
+    },
+    {
+      "questionID": "ga_01_16",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dobby identifies himself as a house-elf."
+    },
+    {
+      "questionID": "ga_01_17",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Dumbledore's headmaster role; replace later teachers."
+    },
+    {
+      "questionID": "ga_01_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Sorting function, no later knowledge needed."
+    },
+    {
+      "questionID": "ga_01_21",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lightning-shaped scar described in the opening."
+    },
+    {
+      "questionID": "ga_01_22",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Muggle definition; remove later-role terminology from options."
+    },
+    {
+      "questionID": "ga_01_23",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Eleventh birthday at the hut; date is 31 July."
+    },
+    {
+      "questionID": "ga_01_24",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Four houses named in the Sorting ceremony."
+    },
+    {
+      "questionID": "ga_01_25",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Uncle Vernon's name; replace later first names."
+    },
+    {
+      "questionID": "ga_01_26",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lily is named in the opening; remove Narcissa distractor."
+    },
+    {
+      "questionID": "ga_01_27",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "The Burrow and family home; remove later homes from options."
+    },
+    {
+      "questionID": "ga_01_28",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Levitation incantation in Charms; replace later-spell distractors."
+    },
+    {
+      "questionID": "ga_01_29",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "The operating joke shop in Diagon Alley; earlier mail-order name is not needed."
+    },
+    {
+      "questionID": "ga_01_31",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Harry's age when Hagrid explains his magic."
+    },
+    {
+      "questionID": "ga_01_32",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Boy Who Lived nickname; remove Half-Blood Prince distractor."
+    },
+    {
+      "questionID": "ga_01_33",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sock frees Dobby; clothing alternatives reveal nothing later."
+    },
+    {
+      "questionID": "ga_01_34",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hedwig carries post; no later story in explanation."
+    },
+    {
+      "questionID": "ga_01_35",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hagrid reveals his giant mother to Maxime."
+    },
+    {
+      "questionID": "ga_01_36",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Enchanted ceiling follows outside sky."
+    },
+    {
+      "questionID": "ga_01_37",
+      "fields": [
+        "text",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Harry's first Weasley Christmas jumper; scope to this Christmas rather than a series tradition."
+    },
+    {
+      "questionID": "ga_01_38",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Arthur is named at the Burrow; later first names removed."
+    },
+    {
+      "questionID": "ga_01_39",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Fawkes' burning day and rebirth."
+    },
+    {
+      "questionID": "ga_01_40",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Filch's cat; replace Crookshanks distractor."
+    },
+    {
+      "questionID": "ga_01_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "Cupboard sleeping arrangement before receiving a bedroom."
+    },
+    {
+      "questionID": "ga_01_42",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "James is named by Dumbledore; replace Remus distractor."
+    },
+    {
+      "questionID": "ga_01_43",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Petunia's identity as Lily's sister; replace Arabella distractor."
+    },
+    {
+      "questionID": "ga_01_44",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hagrid's birthday cake."
+    },
+    {
+      "questionID": "ga_01_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "Halloween mountain troll in the girls' bathroom."
+    },
+    {
+      "questionID": "ga_01_46",
+      "fields": [
+        "source"
+      ],
+      "decision": "Zoo snake escapes through vanished glass."
+    },
+    {
+      "questionID": "ga_01_47",
+      "fields": [
+        "source"
+      ],
+      "decision": "Aunt Marge's inflation, including cause."
+    },
+    {
+      "questionID": "ga_01_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dudley's pig tail following attempted transformation."
+    },
+    {
+      "questionID": "ga_01_49",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "First school broom model; replace later broom models."
+    },
+    {
+      "questionID": "ga_01_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione's parents' dentistry profession."
+    },
+    {
+      "questionID": "ga_01_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry's round glasses."
+    },
+    {
+      "questionID": "ga_01_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry's black hair."
+    },
+    {
+      "questionID": "ga_01_53",
+      "fields": [
+        "text",
+        "explanation",
+        "source"
+      ],
+      "decision": "Crest animal; narrow stem to what the letter explicitly describes."
+    },
+    {
+      "questionID": "ga_01_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Goblins at Gringotts counters."
+    },
+    {
+      "questionID": "ga_01_55",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dumbledore's silver beard."
+    },
+    {
+      "questionID": "ga_01_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron's red hair at his introduction."
+    },
+    {
+      "questionID": "ga_01_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Quills used for class notes."
+    },
+    {
+      "questionID": "ga_01_58",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Hagrid's euphemism; remove Half-Blood Prince distractor."
+    },
+    {
+      "questionID": "ga_01_59",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Portrait movement; no later portrait identities disclosed."
+    },
+    {
+      "questionID": "ga_01_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "First journey's September date."
+    },
+    {
+      "questionID": "ga_01_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Brick wall opens behind the Leaky Cauldron."
+    },
+    {
+      "questionID": "ga_01_62",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Voldemort's murder of Harry's parents; replace later named antagonists."
+    },
+    {
+      "questionID": "ga_01_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Pink umbrella used for magic."
+    },
+    {
+      "questionID": "ga_01_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Train trolley supplies sweets."
+    },
+    {
+      "questionID": "ga_01_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hooch's first flying lesson."
+    },
+    {
+      "questionID": "ga_01_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dobby warns against returning to Hogwarts."
+    },
+    {
+      "questionID": "ga_01_67",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Food appears after the welcome."
+    },
+    {
+      "questionID": "ga_02_01",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Ginny identified as Ron's sister; replace Luna and Cho distractors."
+    },
+    {
+      "questionID": "ga_02_02",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "First-year Potions teacher; replace Lupin and Lockhart distractors."
+    },
+    {
+      "questionID": "ga_02_03",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry's first Snitch catch in his mouth."
+    },
+    {
+      "questionID": "ga_02_04",
+      "fields": [
+        "source"
+      ],
+      "decision": "Gringotts bank name; shop distractors are in this book."
+    },
+    {
+      "questionID": "ga_02_05",
+      "fields": [
+        "source"
+      ],
+      "decision": "Map name and moving occupants; identity of its creators is not disclosed."
+    },
+    {
+      "questionID": "ga_02_06",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Gryffindor head; use the staff titles available in the text."
+    },
+    {
+      "questionID": "ga_02_07",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Norbert is a dragon; remove later creature names."
+    },
+    {
+      "questionID": "ga_02_08",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Chocolate Frog cards; use first-book sweet distractors."
+    },
+    {
+      "questionID": "ga_02_09",
+      "fields": [
+        "source"
+      ],
+      "decision": "George's injury after the seven-Potters flight."
+    },
+    {
+      "questionID": "ga_02_11",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Dudley's cousin relationship; remove Colin distractor."
+    },
+    {
+      "questionID": "ga_02_12",
+      "fields": [
+        "source"
+      ],
+      "decision": "Neville's toad Trevor on the train."
+    },
+    {
+      "questionID": "ga_02_13",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Scabbers' pet name without later identity; remove Crookshanks and Errol."
+    },
+    {
+      "questionID": "ga_02_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Fat Friar's house stated before Sorting."
+    },
+    {
+      "questionID": "ga_02_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Bookshop in the Lockhart signing scene, without later events."
+    },
+    {
+      "questionID": "ga_02_16",
+      "fields": [
+        "source"
+      ],
+      "decision": "Reparo repairs Bill's table leg; checked against official Mending Charm entry and chapter reference."
+    },
+    {
+      "questionID": "ga_02_17",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Beaters and Bludgers; replace Gobstone distractor."
+    },
+    {
+      "questionID": "ga_02_18",
+      "fields": [
+        "text",
+        "answers",
+        "source"
+      ],
+      "decision": "Caretaker role; narrow to first year and remove later names."
+    },
+    {
+      "questionID": "ga_02_21",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Gryffindor lion on the end-of-year banner."
+    },
+    {
+      "questionID": "ga_02_22",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hufflepuff badger explicitly engraved on the founder's cup; no later Horcrux destruction revealed."
+    },
+    {
+      "questionID": "ga_02_23",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Chasers use the Quaffle, separate from the goal value."
+    },
+    {
+      "questionID": "ga_02_24",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Snitch catch point value."
+    },
+    {
+      "questionID": "ga_02_25",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Seven-player team composition."
+    },
+    {
+      "questionID": "ga_02_26",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Quaffle goal point value."
+    },
+    {
+      "questionID": "ga_02_27",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Arthur's enchanted Ford Anglia."
+    },
+    {
+      "questionID": "ga_02_28",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "House number, distinct from the street-name question."
+    },
+    {
+      "questionID": "ga_02_29",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Honeydukes sweetshop, without later knowledge."
+    },
+    {
+      "questionID": "ga_02_30",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Fawkes' healing tears cure basilisk venom."
+    },
+    {
+      "questionID": "ga_02_31",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ron's Gryffindor Keeper selection."
+    },
+    {
+      "questionID": "ga_02_32",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ron's chess ability; remove later-game distractors."
+    },
+    {
+      "questionID": "ga_02_33",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hagrid's new teaching subject."
+    },
+    {
+      "questionID": "ga_02_34",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hermione's Sorting, distinct from Harry's."
+    },
+    {
+      "questionID": "ga_02_35",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sirius' godfather relationship is revealed in this book."
+    },
+    {
+      "questionID": "ga_02_36",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Holly wood at Ollivanders; no later wand allegiances."
+    },
+    {
+      "questionID": "ga_02_37",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sorting venue."
+    },
+    {
+      "questionID": "ga_02_38",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Unicorn growth stages; adult colour checked against chapter and creature reference."
+    },
+    {
+      "questionID": "ga_02_39",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Harry James Potter's full name at the disciplinary hearing."
+    },
+    {
+      "questionID": "ga_02_40",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Peeves is a poltergeist; remove later-being distractors."
+    },
+    {
+      "questionID": "ga_02_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron's chess sacrifice below the trapdoor."
+    },
+    {
+      "questionID": "ga_02_42",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hagrid leads the first-years across the lake."
+    },
+    {
+      "questionID": "ga_02_43",
+      "fields": [
+        "source"
+      ],
+      "decision": "Music puts Fluffy to sleep."
+    },
+    {
+      "questionID": "ga_02_44",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Fat Lady guards Gryffindor; replace later portrait names."
+    },
+    {
+      "questionID": "ga_02_45",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Colin's camera; replace his later-introduced brother Dennis."
+    },
+    {
+      "questionID": "ga_02_46",
+      "fields": [
+        "source"
+      ],
+      "decision": "Silver Sickles at Gringotts."
+    },
+    {
+      "questionID": "ga_02_47",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Cornish pixies released in Lockhart's lesson; remove later creature distractors."
+    },
+    {
+      "questionID": "ga_02_48",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Devil's Snare obstacle; remove later plants from options."
+    },
+    {
+      "questionID": "ga_02_49",
+      "fields": [
+        "source"
+      ],
+      "decision": "Winged key opens the locked door."
+    },
+    {
+      "questionID": "ga_02_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Three-school tournament structure."
+    },
+    {
+      "questionID": "ga_02_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "King's Cross station, distinct from the platform number."
+    },
+    {
+      "questionID": "ga_02_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hagrid buys Hedwig; distinct from owl species and name."
+    },
+    {
+      "questionID": "ga_02_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Disappearing glass, separate tested detail from the escaped animal."
+    },
+    {
+      "questionID": "ga_02_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Vernon snatches the first letter."
+    },
+    {
+      "questionID": "ga_02_55",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Passing through the solid station barrier."
+    },
+    {
+      "questionID": "ga_02_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron's Sorting occurs after Harry's."
+    },
+    {
+      "questionID": "ga_02_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Neville's broken wrist."
+    },
+    {
+      "questionID": "ga_02_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Troll's club, separate from creature identity."
+    },
+    {
+      "questionID": "ga_02_59",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Garden gnomes; remove Doxies and Bowtruckles distractors."
+    },
+    {
+      "questionID": "ga_02_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dropped pudding; no film-specific victim claim."
+    },
+    {
+      "questionID": "ga_02_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Closed platform barrier prompts car journey."
+    },
+    {
+      "questionID": "ga_02_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Spellotape repair of Ron's wand."
+    },
+    {
+      "questionID": "ga_02_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Lockhart signing books."
+    },
+    {
+      "questionID": "ga_02_64",
+      "fields": [
+        "text",
+        "answers",
+        "correctIndex",
+        "explanation",
+        "source",
+        "sourceURL",
+        "factKey"
+      ],
+      "decision": "Replace inverse Crookshanks ownership duplicate with signed Hogsmeade permission; retain ID and level."
+    },
+    {
+      "questionID": "ga_02_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Four champions instead of three."
+    },
+    {
+      "questionID": "ga_02_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Luna's upside-down reading."
+    },
+    {
+      "questionID": "ga_02_67",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Snape takes Defence; Slughorn teaches Potions in this same book."
+    },
+    {
+      "questionID": "ga_03_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Aragog is a giant spider; correct species and no later funeral."
+    },
+    {
+      "questionID": "ga_03_02",
+      "fields": [
+        "source"
+      ],
+      "decision": "Wand chooses wizard; no later wand ownership rules."
+    },
+    {
+      "questionID": "ga_03_03",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hagrid assigns biting textbook."
+    },
+    {
+      "questionID": "ga_03_05",
+      "fields": [
+        "source"
+      ],
+      "decision": "Flitwick teaches Charms."
+    },
+    {
+      "questionID": "ga_03_06",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Alohomora opens the corridor door; remove later incantations."
+    },
+    {
+      "questionID": "ga_03_07",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Remembrall gift; remove later magical objects."
+    },
+    {
+      "questionID": "ga_03_08",
+      "fields": [
+        "source"
+      ],
+      "decision": "Sprout's Mandrake lesson establishes Herbology."
+    },
+    {
+      "questionID": "ga_03_09",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry's Seeker position and all positions explained."
+    },
+    {
+      "questionID": "ga_03_11",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "McGonagall teaches Transfiguration; replace later subject distractor."
+    },
+    {
+      "questionID": "ga_03_12",
+      "fields": [
+        "source"
+      ],
+      "decision": "Nox extinguishes the wands in the Shrieking Shack."
+    },
+    {
+      "questionID": "ga_03_13",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Fang is described as a boarhound; replace later creatures."
+    },
+    {
+      "questionID": "ga_03_14",
+      "fields": [
+        "text",
+        "answers",
+        "source"
+      ],
+      "decision": "Snape heads Slytherin; use staff titles known in first book."
+    },
+    {
+      "questionID": "ga_03_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Birthday Sneakoscope and its warning function."
+    },
+    {
+      "questionID": "ga_03_16",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Explicit Charing Cross Road location in Gringotts approach; correct earlier overly broad source."
+    },
+    {
+      "questionID": "ga_03_17",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Binns teaches the Chamber history; replace later staff names."
+    },
+    {
+      "questionID": "ga_03_18",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Ron receives his mother's shouted reprimand; remove ambiguous smoke alternative."
+    },
+    {
+      "questionID": "ga_03_21",
+      "fields": [
+        "text",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Harry's green eyes described; narrow novels wording."
+    },
+    {
+      "questionID": "ga_03_22",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Harry's stag Patronus is revealed."
+    },
+    {
+      "questionID": "ga_03_23",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lupin supplies chocolate after train Dementor."
+    },
+    {
+      "questionID": "ga_03_24",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Stupefy is used as a Stunning Spell after the World Cup."
+    },
+    {
+      "questionID": "ga_03_25",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Floo travel demonstrated; replace later powder names."
+    },
+    {
+      "questionID": "ga_03_26",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Flying car hits Whomping Willow."
+    },
+    {
+      "questionID": "ga_03_27",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hagrid gives his full name; neutral alternative first names."
+    },
+    {
+      "questionID": "ga_03_31",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ron has Cannons bedroom posters; remove later team names."
+    },
+    {
+      "questionID": "ga_03_32",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Harry's wand core specified by Ollivander; remove Veela distractor."
+    },
+    {
+      "questionID": "ga_03_34",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ron's full name in Dumbledore's will."
+    },
+    {
+      "questionID": "ga_03_35",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Order's founding explained by Sirius."
+    },
+    {
+      "questionID": "ga_03_36",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hermione's Muggle-born background explained; remove later half-giant term."
+    },
+    {
+      "questionID": "ga_03_37",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hagrid identifies the carriage-pulling Thestrals."
+    },
+    {
+      "questionID": "ga_03_38",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dumbledore explains the mirror's deepest-desire effect."
+    },
+    {
+      "questionID": "ga_03_39",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Flamel research gives Stone's transmutation property."
+    },
+    {
+      "questionID": "ga_03_40",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hagrid teaches unicorn foals and colour changes."
+    },
+    {
+      "questionID": "ga_03_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "First task Horntail; all alternative breeds also appear here."
+    },
+    {
+      "questionID": "ga_03_42",
+      "fields": [
+        "source"
+      ],
+      "decision": "Lockhart removes Harry's arm bones."
+    },
+    {
+      "questionID": "ga_03_43",
+      "fields": [
+        "source"
+      ],
+      "decision": "Seventeen-year entry minimum announced."
+    },
+    {
+      "questionID": "ga_03_44",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione's Yule Ball partner Krum."
+    },
+    {
+      "questionID": "ga_03_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "Wood's Keeper position; separate from Harry's position."
+    },
+    {
+      "questionID": "ga_03_46",
+      "fields": [
+        "source"
+      ],
+      "decision": "Plain black work robes on shopping list."
+    },
+    {
+      "questionID": "ga_03_47",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Stan is conductor; replace later character Amos."
+    },
+    {
+      "questionID": "ga_03_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Detention quill cuts Harry's hand."
+    },
+    {
+      "questionID": "ga_03_49",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Madam Malkin fits robes; replace later shops."
+    },
+    {
+      "questionID": "ga_03_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Stroking textbook spine stops biting."
+    },
+    {
+      "questionID": "ga_03_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron's corned-beef sandwiches."
+    },
+    {
+      "questionID": "ga_03_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry pairs with Ron in Potions."
+    },
+    {
+      "questionID": "ga_03_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hannah first in alphabetical Sorting."
+    },
+    {
+      "questionID": "ga_03_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron volunteers as Harry's second."
+    },
+    {
+      "questionID": "ga_03_55",
+      "fields": [
+        "text",
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry's emerald jumper; use Mrs Weasley as known here."
+    },
+    {
+      "questionID": "ga_03_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Book Hermione uses flames against Devil's Snare; distinct from film."
+    },
+    {
+      "questionID": "ga_03_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hermione scores full marks in Lockhart's quiz."
+    },
+    {
+      "questionID": "ga_03_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Deathday banquet's decomposing food."
+    },
+    {
+      "questionID": "ga_03_59",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Polyjuice recipe textbook; remove later Advanced Potion-Making option."
+    },
+    {
+      "questionID": "ga_03_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Approximately one hour matches this dose; no absolute later-duration claim."
+    },
+    {
+      "questionID": "ga_03_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Lupin asleep on train."
+    },
+    {
+      "questionID": "ga_03_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry first approaches Buckbeak."
+    },
+    {
+      "questionID": "ga_03_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Neville imagines grandmother's clothes."
+    },
+    {
+      "questionID": "ga_03_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "World Cup Portkey is an old boot."
+    },
+    {
+      "questionID": "ga_03_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Insulting badges also support Cedric."
+    },
+    {
+      "questionID": "ga_03_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Sorting Hat urges unity."
+    },
+    {
+      "questionID": "ga_03_67",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Snape assigns Sectumsempra detentions."
+    },
+    {
+      "questionID": "ga_04_01",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Pensieve introduced; replace later object name."
+    },
+    {
+      "questionID": "ga_04_02",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Buckbeak's species; remove later creatures."
+    },
+    {
+      "questionID": "ga_04_03",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Lumos used in forest; remove later incantations."
+    },
+    {
+      "questionID": "ga_04_04",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Hogsmeade permission form; remove later village option."
+    },
+    {
+      "questionID": "ga_04_06",
+      "fields": [
+        "source"
+      ],
+      "decision": "Crouch junior confesses Goblet entry."
+    },
+    {
+      "questionID": "ga_04_07",
+      "fields": [
+        "source"
+      ],
+      "decision": "Bezoar saves poisoned Ron."
+    },
+    {
+      "questionID": "ga_04_09",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Order headquarters at number twelve; remove later houses."
+    },
+    {
+      "questionID": "ga_04_11",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Durmstrang ship arrival; replace supplementary schools."
+    },
+    {
+      "questionID": "ga_04_12",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Beauxbatons carriage arrival; replace supplementary schools."
+    },
+    {
+      "questionID": "ga_04_13",
+      "fields": [
+        "source"
+      ],
+      "decision": "Goblet selects Fleur for Beauxbatons."
+    },
+    {
+      "questionID": "ga_04_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Goblet selects Krum for Durmstrang."
+    },
+    {
+      "questionID": "ga_04_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Krum represents Bulgaria."
+    },
+    {
+      "questionID": "ga_04_16",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Duelling Club disarming spell; remove later incantations."
+    },
+    {
+      "questionID": "ga_04_17",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Mirror shows Harry his parents; remove later objects."
+    },
+    {
+      "questionID": "ga_04_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Lupin's Boggart lesson; other creatures also covered in third year."
+    },
+    {
+      "questionID": "ga_04_21",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Apparition explained before Portkey journey; replace later mind-magic terms."
+    },
+    {
+      "questionID": "ga_04_22",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sirius's dog transformation established."
+    },
+    {
+      "questionID": "ga_04_23",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Tonks explains her inborn Metamorphmagus ability."
+    },
+    {
+      "questionID": "ga_04_24",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hermione reveals Rita's beetle form."
+    },
+    {
+      "questionID": "ga_04_25",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "McGonagall demonstrates her cat form and Animagus concept."
+    },
+    {
+      "questionID": "ga_04_26",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Rita's interview quill; remove supplementary and later quills."
+    },
+    {
+      "questionID": "ga_04_28",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Harry gives twins prize money; no later shop outcome required."
+    },
+    {
+      "questionID": "ga_04_29",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Colloportus seals doors during Ministry escape."
+    },
+    {
+      "questionID": "ga_04_30",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hermione's Body-Bind on Neville; replace later spells."
+    },
+    {
+      "questionID": "ga_04_31",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hermione Jean named in Dumbledore's will."
+    },
+    {
+      "questionID": "ga_04_32",
+      "fields": [
+        "explanation"
+      ],
+      "decision": "Supplementary wand core; separate wood and core facts, explanation narrowed."
+    },
+    {
+      "questionID": "ga_04_33",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Filch revealed as Squib; remove later Animagus term."
+    },
+    {
+      "questionID": "ga_04_34",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Chocolate Frog card credits twelve uses of dragon's blood."
+    },
+    {
+      "questionID": "ga_04_35",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Molly enjoys Celestina on Christmas wireless."
+    },
+    {
+      "questionID": "ga_04_36",
+      "fields": [
+        "text",
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Arthur's Muggle artefacts work; remove later office distractors and vague chronology."
+    },
+    {
+      "questionID": "ga_04_37",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ginny's Bat-Bogey Hex leads to Slughorn's invitation."
+    },
+    {
+      "questionID": "ga_04_38",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Cedric introduced as Hufflepuff captain."
+    },
+    {
+      "questionID": "ga_04_39",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Firenze explains unicorn-blood curse."
+    },
+    {
+      "questionID": "ga_04_40",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Pettigrew's rat form revealed."
+    },
+    {
+      "questionID": "ga_04_41",
+      "fields": [
+        "text",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Correct source: owl is named Pigwidgeon in Goblet, not at end of Azkaban; Ginny names it."
+    },
+    {
+      "questionID": "ga_04_42",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Bill and Fleur wedding; remove supplementary Percy marriage distractor."
+    },
+    {
+      "questionID": "ga_04_43",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Firenze rescues Harry; replace later Magorian name."
+    },
+    {
+      "questionID": "ga_04_44",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry attends Ball with Parvati."
+    },
+    {
+      "questionID": "ga_04_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "Neville's initial Boggart Snape; distinct from clothes used to defeat it."
+    },
+    {
+      "questionID": "ga_04_46",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Rita interviews Harry; replace later Amelia Bones name."
+    },
+    {
+      "questionID": "ga_04_47",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ireland wins despite Krum's Snitch catch."
+    },
+    {
+      "questionID": "ga_04_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron's lake hostage assignment."
+    },
+    {
+      "questionID": "ga_04_49",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Trelawney identifies Grim; replace supplementary creature distractors."
+    },
+    {
+      "questionID": "ga_04_50",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Arthur's hospital visit; replace supplementary St Oswald's institution."
+    },
+    {
+      "questionID": "ga_04_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Scabbers previously Percy's; no later identity reveal."
+    },
+    {
+      "questionID": "ga_04_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Snape deducts first point for cheek."
+    },
+    {
+      "questionID": "ga_04_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hermione burns Snape's robes; motive limited to her belief."
+    },
+    {
+      "questionID": "ga_04_54",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Draco serves detention; use Nott surname as introduced here."
+    },
+    {
+      "questionID": "ga_04_55",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Seeker skill helps catch key; remove later Parseltongue terminology."
+    },
+    {
+      "questionID": "ga_04_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Arthur fights Lucius in bookshop."
+    },
+    {
+      "questionID": "ga_04_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Lucius funds Slytherin brooms."
+    },
+    {
+      "questionID": "ga_04_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dobby admits rigging Bludger."
+    },
+    {
+      "questionID": "ga_04_59",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Penelope petrified with Hermione; remove later pupils."
+    },
+    {
+      "questionID": "ga_04_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Backfire collapses tunnel."
+    },
+    {
+      "questionID": "ga_04_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Firebolt displayed at Quality Quidditch Supplies."
+    },
+    {
+      "questionID": "ga_04_62",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Willow destroys Nimbus; remove later Skrewt distractor."
+    },
+    {
+      "questionID": "ga_04_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Map activation oath; no literal long quotation."
+    },
+    {
+      "questionID": "ga_04_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ireland's leprechaun mascots."
+    },
+    {
+      "questionID": "ga_04_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Bulgaria's Veela mascots."
+    },
+    {
+      "questionID": "ga_04_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Detention sentence; distinct from quill effect."
+    },
+    {
+      "questionID": "ga_04_67",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron dates Lavender."
+    },
+    {
+      "questionID": "ga_05_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "First task dragons; no other-book alternatives."
+    },
+    {
+      "questionID": "ga_05_02",
+      "fields": [
+        "source"
+      ],
+      "decision": "Time-Turner use and rescue explained in this book."
+    },
+    {
+      "questionID": "ga_05_03",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Gryffindor ghost Nick; remove later Grey Lady name."
+    },
+    {
+      "questionID": "ga_05_04",
+      "fields": [
+        "source"
+      ],
+      "decision": "Honeydukes floating sherbet sweets."
+    },
+    {
+      "questionID": "ga_05_06",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Dementor-guarded Azkaban; remove later prison and village names."
+    },
+    {
+      "questionID": "ga_05_07",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Gillyweed permits underwater breathing; remove cross-version explanation."
+    },
+    {
+      "questionID": "ga_05_08",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Trelawney prophecy identified; remove Snape eavesdropper identity revealed in next book."
+    },
+    {
+      "questionID": "ga_05_09",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Regulus younger brother established by family tapestry conversation."
+    },
+    {
+      "questionID": "ga_05_11",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Fudge chairs hearing; remove later Ministers."
+    },
+    {
+      "questionID": "ga_05_12",
+      "fields": [
+        "source"
+      ],
+      "decision": "Moody leads Advance Guard."
+    },
+    {
+      "questionID": "ga_05_13",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione's otter in DA practice."
+    },
+    {
+      "questionID": "ga_05_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron's terrier Patronus; chapter reference cross-checked against Lexicon Patronus entry."
+    },
+    {
+      "questionID": "ga_05_15",
+      "fields": [
+        "text",
+        "explanation",
+        "source"
+      ],
+      "decision": "Marcus Flint captain; narrow early-years wording to first year."
+    },
+    {
+      "questionID": "ga_05_16",
+      "fields": [
+        "source"
+      ],
+      "decision": "Omnioculars replay and slow action."
+    },
+    {
+      "questionID": "ga_05_17",
+      "fields": [
+        "source"
+      ],
+      "decision": "Merpeople guard hostages."
+    },
+    {
+      "questionID": "ga_05_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Maze grown on Quidditch pitch."
+    },
+    {
+      "questionID": "ga_05_21",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "First Floo arrival Knockturn Alley; remove later village."
+    },
+    {
+      "questionID": "ga_05_22",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Grunnings makes drills."
+    },
+    {
+      "questionID": "ga_05_23",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Petunia and Lily are sisters."
+    },
+    {
+      "questionID": "ga_05_24",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Romilda's chocolates accidentally eaten by Ron."
+    },
+    {
+      "questionID": "ga_05_25",
+      "fields": [
+        "text",
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sherbet lemons in British edition; specify edition and remove later sweets."
+    },
+    {
+      "questionID": "ga_05_26",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hospital earwax bean."
+    },
+    {
+      "questionID": "ga_05_27",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dudley eats Ton-Tongue Toffee."
+    },
+    {
+      "questionID": "ga_05_28",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Floo flames emerald green."
+    },
+    {
+      "questionID": "ga_05_29",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Madame Maxime leads visiting school; replace supplementary founder distractor."
+    },
+    {
+      "questionID": "ga_05_31",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Moony is Lupin; distinct map-owner relationship."
+    },
+    {
+      "questionID": "ga_05_32",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Prongs is James; distinct map-owner relationship."
+    },
+    {
+      "questionID": "ga_05_33",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Padfoot is Sirius; distinct map-owner relationship."
+    },
+    {
+      "questionID": "ga_05_34",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Wormtail is Pettigrew; distinct map-owner relationship."
+    },
+    {
+      "questionID": "ga_05_35",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Stone produces life elixir; remove later named potions."
+    },
+    {
+      "questionID": "ga_05_36",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Flamel creates Stone; remove later names."
+    },
+    {
+      "questionID": "ga_05_37",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hippogriff greeting bow."
+    },
+    {
+      "questionID": "ga_05_38",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lupin explains soul-removing Kiss."
+    },
+    {
+      "questionID": "ga_05_39",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dementors drain happiness; distinct from Kiss."
+    },
+    {
+      "questionID": "ga_05_40",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Boggart takes greatest-fear form."
+    },
+    {
+      "questionID": "ga_05_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "Diary pierced with fang; no later Horcrux term."
+    },
+    {
+      "questionID": "ga_05_42",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Fawkes delivers Hat; remove later Time-Turner."
+    },
+    {
+      "questionID": "ga_05_43",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Nick's five-hundredth Deathday; remove later Grey Lady name."
+    },
+    {
+      "questionID": "ga_05_44",
+      "fields": [
+        "source"
+      ],
+      "decision": "Snape's Unbreakable Vow."
+    },
+    {
+      "questionID": "ga_05_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry becomes Goyle."
+    },
+    {
+      "questionID": "ga_05_46",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron becomes Crabbe; separate participant."
+    },
+    {
+      "questionID": "ga_05_47",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Cedric gives bathroom advice at end of Ball; correct chapter from 25."
+    },
+    {
+      "questionID": "ga_05_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "McGonagall confiscates broom."
+    },
+    {
+      "questionID": "ga_05_49",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry uses Neville's name on bus."
+    },
+    {
+      "questionID": "ga_05_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Seventeen Sickles per Galleon."
+    },
+    {
+      "questionID": "ga_05_51",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Tom the barman; neutral alternative names."
+    },
+    {
+      "questionID": "ga_05_52",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Griphook escorts vault visit; replace later goblins."
+    },
+    {
+      "questionID": "ga_05_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Grandmother sends Neville's Remembrall; distinct from object's function."
+    },
+    {
+      "questionID": "ga_05_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry hides from Filch and Snape and finds mirror."
+    },
+    {
+      "questionID": "ga_05_55",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Quirrell's skin burns; book effect, not film disintegration."
+    },
+    {
+      "questionID": "ga_05_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Mandrake earmuffs."
+    },
+    {
+      "questionID": "ga_05_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Mud brings Harry to Filch's office."
+    },
+    {
+      "questionID": "ga_05_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Diary on bathroom floor."
+    },
+    {
+      "questionID": "ga_05_59",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Flying car rescues pair; remove later Knight Bus."
+    },
+    {
+      "questionID": "ga_05_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Florean Fortescue helps homework."
+    },
+    {
+      "questionID": "ga_05_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Sirius carries knife at Ron's bed."
+    },
+    {
+      "questionID": "ga_05_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Prongs suggests washing hair; distinct from alias identity."
+    },
+    {
+      "questionID": "ga_05_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "First fourth-year creature lesson introduces Skrewts."
+    },
+    {
+      "questionID": "ga_05_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry summons Firebolt."
+    },
+    {
+      "questionID": "ga_05_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Umbridge forbids practical spells."
+    },
+    {
+      "questionID": "ga_05_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Crush bean with silver dagger; retain ingredient spelling."
+    },
+    {
+      "questionID": "ga_05_67",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Polyjuice makes decoys."
+    },
+    {
+      "questionID": "ga_06_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Direct basilisk gaze kills; distinct from reflected petrification."
+    },
+    {
+      "questionID": "ga_06_02",
+      "fields": [
+        "answers",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Madam Pomfrey treats pupils; use titles rather than supplementary first names."
+    },
+    {
+      "questionID": "ga_06_03",
+      "fields": [
+        "source"
+      ],
+      "decision": "Accio summons broom; all alternative incantations established by this book."
+    },
+    {
+      "questionID": "ga_06_04",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Sir Cadogan replacement; remove later portraits."
+    },
+    {
+      "questionID": "ga_06_05",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Wolfsbane preserves human mind during transformation; replace later potion."
+    },
+    {
+      "questionID": "ga_06_06",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Wood joins Puddlemere reserves; replace supplementary Harpies option."
+    },
+    {
+      "questionID": "ga_06_07",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Mature Mandrake cry fatal; remove later plants."
+    },
+    {
+      "questionID": "ga_06_08",
+      "fields": [
+        "source"
+      ],
+      "decision": "Twins give Harry map."
+    },
+    {
+      "questionID": "ga_06_09",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Crouch's mother replaces son; remove Bellatrix's later full name."
+    },
+    {
+      "questionID": "ga_06_11",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Hermione brews Polyjuice in bathroom; remove later potions."
+    },
+    {
+      "questionID": "ga_06_12",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Accidental cat hair; replace later Kneazle term."
+    },
+    {
+      "questionID": "ga_06_13",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Mandrake draught cures petrification; remove later dragon pox term."
+    },
+    {
+      "questionID": "ga_06_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Justin and Nick discovered petrified."
+    },
+    {
+      "questionID": "ga_06_15",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Diary possesses Ginny; remove later Time-Turner option."
+    },
+    {
+      "questionID": "ga_06_16",
+      "fields": [
+        "source"
+      ],
+      "decision": "Lockhart's Memory Charm backfires."
+    },
+    {
+      "questionID": "ga_06_17",
+      "fields": [
+        "text",
+        "answers",
+        "source"
+      ],
+      "decision": "Stone gargoyle guards office; remove later portraits and statues."
+    },
+    {
+      "questionID": "ga_06_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Fever Fudge and Snackbox products; all alternatives same book."
+    },
+    {
+      "questionID": "ga_06_20",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Newt's textbook on school list; explanation limited to book evidence."
+    },
+    {
+      "questionID": "ga_06_21",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Charlie works with dragons in Romania."
+    },
+    {
+      "questionID": "ga_06_22",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Luna introduced as Ravenclaw."
+    },
+    {
+      "questionID": "ga_06_23",
+      "fields": [
+        "text",
+        "answers",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Neville's good Herbology result offsets poor Potions; narrow scope."
+    },
+    {
+      "questionID": "ga_06_24",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lupin's werewolf condition; remove later transformation terms."
+    },
+    {
+      "questionID": "ga_06_26",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Knight Bus has beds at night."
+    },
+    {
+      "questionID": "ga_06_27",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Knight Bus has three decks."
+    },
+    {
+      "questionID": "ga_06_28",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Portkey arrangement establishes Ottery St Catchpole area; omit unsupported county detail."
+    },
+    {
+      "questionID": "ga_06_30",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Niffler lesson shows attraction to treasure."
+    },
+    {
+      "questionID": "ga_06_31",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Aguamenti produces water in cave."
+    },
+    {
+      "questionID": "ga_06_32",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Diffindo cuts Cedric's bag; incantations all established by book end."
+    },
+    {
+      "questionID": "ga_06_33",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Reductor curse in maze preparation."
+    },
+    {
+      "questionID": "ga_06_34",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Engorgio enlarges spider in Moody's lesson."
+    },
+    {
+      "questionID": "ga_06_35",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Silencing Charm practised on animals."
+    },
+    {
+      "questionID": "ga_06_36",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ron's new willow wand described; remove extra core fact from explanation."
+    },
+    {
+      "questionID": "ga_06_37",
+      "fields": [
+        "text",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ginny plays Chaser and replaces Harry as Seeker within this book."
+    },
+    {
+      "questionID": "ga_06_38",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Cedric dates Cho; remove later Luna option."
+    },
+    {
+      "questionID": "ga_06_39",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Myrtle's second-floor bathroom."
+    },
+    {
+      "questionID": "ga_06_40",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Floating candles in Great Hall."
+    },
+    {
+      "questionID": "ga_06_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "Map closing phrase distinct from activation oath."
+    },
+    {
+      "questionID": "ga_06_42",
+      "fields": [
+        "source"
+      ],
+      "decision": "Neville awarded ten House points."
+    },
+    {
+      "questionID": "ga_06_43",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry's blood in restoration potion."
+    },
+    {
+      "questionID": "ga_06_44",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Draco's failed duel appointment; use surnames for henchmen."
+    },
+    {
+      "questionID": "ga_06_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ginny proposes DA name."
+    },
+    {
+      "questionID": "ga_06_46",
+      "fields": [
+        "text",
+        "source"
+      ],
+      "decision": "Twins steal map from Filch's office; avoid assuming who originally confiscated it."
+    },
+    {
+      "questionID": "ga_06_47",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Serpensortia conjures snake; remove film-only incantation distractor."
+    },
+    {
+      "questionID": "ga_06_48",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Quibbler interview published; chapter 25 interview, 26 publication."
+    },
+    {
+      "questionID": "ga_06_49",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron sees Head Boy appointment."
+    },
+    {
+      "questionID": "ga_06_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Camera protects Colin from direct gaze."
+    },
+    {
+      "questionID": "ga_06_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Lily's willow wand."
+    },
+    {
+      "questionID": "ga_06_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Quills added while cauldron heated."
+    },
+    {
+      "questionID": "ga_06_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hagrid's carved flute gift."
+    },
+    {
+      "questionID": "ga_06_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Norbert bites Ron."
+    },
+    {
+      "questionID": "ga_06_55",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hermione takes rook's place; narrow explanation to avoid revealing other chess answers."
+    },
+    {
+      "questionID": "ga_06_57",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hermione steals ingredients; correct chapter 10 to 11."
+    },
+    {
+      "questionID": "ga_06_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Snape and Lockhart demonstrate duel."
+    },
+    {
+      "questionID": "ga_06_59",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron's spider Boggart."
+    },
+    {
+      "questionID": "ga_06_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Sirius damages Fat Lady portrait."
+    },
+    {
+      "questionID": "ga_06_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry first tries first-broom-ride memory."
+    },
+    {
+      "questionID": "ga_06_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Snape exposes Lupin to Slytherins."
+    },
+    {
+      "questionID": "ga_06_63",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Twins grow beards at Age Line; correct chapter from 17."
+    },
+    {
+      "questionID": "ga_06_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron attends Ball with Padma; remove other partner detail from explanation."
+    },
+    {
+      "questionID": "ga_06_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dobby uses room to help Winky recover."
+    },
+    {
+      "questionID": "ga_06_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Draco threatens Borgin using Greyback's name."
+    },
+    {
+      "questionID": "ga_06_67",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dolohov and Rowle cafe attack."
+    },
+    {
+      "questionID": "ga_07_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Defence group's chosen name."
+    },
+    {
+      "questionID": "ga_07_02",
+      "fields": [
+        "source"
+      ],
+      "decision": "Felix Felicis secures Slughorn's memory."
+    },
+    {
+      "questionID": "ga_07_03",
+      "fields": [
+        "source"
+      ],
+      "decision": "Snape reveals Prince identity."
+    },
+    {
+      "questionID": "ga_07_04",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Fawkes is phoenix; replace later creatures."
+    },
+    {
+      "questionID": "ga_07_06",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dumbledore awards final points."
+    },
+    {
+      "questionID": "ga_07_07",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Fluffy's name; remove later Aragog name."
+    },
+    {
+      "questionID": "ga_07_08",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dobby tells Harry about room; remove film comparison."
+    },
+    {
+      "questionID": "ga_07_09",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Rita's Daily Prophet reporting; replace later Quibbler option."
+    },
+    {
+      "questionID": "ga_07_10",
+      "fields": [
+        "explanation"
+      ],
+      "decision": "Film Neville finds room; remove book comparison."
+    },
+    {
+      "questionID": "ga_07_11",
+      "fields": [
+        "text",
+        "explanation",
+        "source"
+      ],
+      "decision": "Zacharias challenges Harry; specify opening meeting for clear question."
+    },
+    {
+      "questionID": "ga_07_12",
+      "fields": [
+        "source"
+      ],
+      "decision": "First discussion at Hog's Head."
+    },
+    {
+      "questionID": "ga_07_13",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Marietta betrays group; remove film-only account."
+    },
+    {
+      "questionID": "ga_07_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "DA learns Patronus for Dementors."
+    },
+    {
+      "questionID": "ga_07_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Spinning circular room in Ministry."
+    },
+    {
+      "questionID": "ga_07_16",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Harry discovers two-way mirror; remove later Deluminator name."
+    },
+    {
+      "questionID": "ga_07_17",
+      "fields": [
+        "source"
+      ],
+      "decision": "Bellatrix's curse sends Sirius through veil; no film Killing Curse claim."
+    },
+    {
+      "questionID": "ga_07_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Centaurs carry Umbridge away."
+    },
+    {
+      "questionID": "ga_07_20",
+      "fields": [
+        "explanation"
+      ],
+      "decision": "Cho's film Veritaserum disclosure; remove book comparison."
+    },
+    {
+      "questionID": "ga_07_21",
+      "fields": [
+        "text"
+      ],
+      "decision": "Pickett is Fantastic Beasts film character; label film scope explicitly."
+    },
+    {
+      "questionID": "ga_07_22",
+      "fields": [
+        "text"
+      ],
+      "decision": "Teddy is Fantastic Beasts film Niffler, named in official companion profile."
+    },
+    {
+      "questionID": "ga_07_24",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sirius confirms Firebolt gift."
+    },
+    {
+      "questionID": "ga_07_25",
+      "fields": [
+        "text"
+      ],
+      "decision": "Official profile identifies dirigible-plum earrings; novels initially describe radishes."
+    },
+    {
+      "questionID": "ga_07_26",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Spectrespecs on train; confirmed official appearance listing."
+    },
+    {
+      "questionID": "ga_07_27",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Portkey travel explained."
+    },
+    {
+      "questionID": "ga_07_29",
+      "fields": [
+        "text",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Eagle door knocker and Ravenclaw room; narrow broad books wording."
+    },
+    {
+      "questionID": "ga_07_31",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Arthur states ambition about aeroplanes; chapter verified."
+    },
+    {
+      "questionID": "ga_07_32",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Arthur tells Dursleys he collects plugs; chapter verified."
+    },
+    {
+      "questionID": "ga_07_35",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lupin identifies friends as in same house; all Gryffindor."
+    },
+    {
+      "questionID": "ga_07_36",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sirius's Gryffindor Sorting shown in Snape's memory."
+    },
+    {
+      "questionID": "ga_07_37",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ferula bandages Ron; remove later incantations."
+    },
+    {
+      "questionID": "ga_07_38",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Bagman lowers amplified voice with Quietus; remove later Aguamenti."
+    },
+    {
+      "questionID": "ga_07_39",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hermione turns staircase into slide."
+    },
+    {
+      "questionID": "ga_07_41",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Snape's logic puzzle; use teachers' titles."
+    },
+    {
+      "questionID": "ga_07_42",
+      "fields": [
+        "source"
+      ],
+      "decision": "Weird Sisters at Ball."
+    },
+    {
+      "questionID": "ga_07_43",
+      "fields": [
+        "source"
+      ],
+      "decision": "Sphinx asks maze riddle."
+    },
+    {
+      "questionID": "ga_07_44",
+      "fields": [
+        "source"
+      ],
+      "decision": "Grawp is Hagrid's half-brother."
+    },
+    {
+      "questionID": "ga_07_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "First card Dumbledore; other wizards named on cards in this chapter."
+    },
+    {
+      "questionID": "ga_07_46",
+      "fields": [
+        "source"
+      ],
+      "decision": "Boggart simulates Dementor for lessons."
+    },
+    {
+      "questionID": "ga_07_47",
+      "fields": [
+        "source"
+      ],
+      "decision": "Riddle's memory shows Hagrid hiding spider; name explained within same book."
+    },
+    {
+      "questionID": "ga_07_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron takes knight's position."
+    },
+    {
+      "questionID": "ga_07_49",
+      "fields": [
+        "source"
+      ],
+      "decision": "Twins leave portable swamp."
+    },
+    {
+      "questionID": "ga_07_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dumbledore warns against dwelling on dreams."
+    },
+    {
+      "questionID": "ga_07_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Miranda Goshawk textbook author."
+    },
+    {
+      "questionID": "ga_07_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Snake engraved on tap."
+    },
+    {
+      "questionID": "ga_07_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Unicorn blood silver."
+    },
+    {
+      "questionID": "ga_07_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Stone retrieval depends on finding without using."
+    },
+    {
+      "questionID": "ga_07_55",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Car ejects occupants and luggage."
+    },
+    {
+      "questionID": "ga_07_56",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Justin misinterprets snake command; remove later Killing Curse term."
+    },
+    {
+      "questionID": "ga_07_57",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Hair on Millicent's robes; remove later Cho distractor."
+    },
+    {
+      "questionID": "ga_07_58",
+      "fields": [
+        "text",
+        "explanation",
+        "source"
+      ],
+      "decision": "Arithmancy and Runes are two of three additional electives; correct implication these are the only two."
+    },
+    {
+      "questionID": "ga_07_59",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Firebolt arrives with no sender identification."
+    },
+    {
+      "questionID": "ga_07_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Scabbers found in Hagrid's hut."
+    },
+    {
+      "questionID": "ga_07_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Enter name and school."
+    },
+    {
+      "questionID": "ga_07_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hagrid could lift father at six."
+    },
+    {
+      "questionID": "ga_07_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry also rescues Gabrielle."
+    },
+    {
+      "questionID": "ga_07_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Percy advises Ron to distance himself."
+    },
+    {
+      "questionID": "ga_07_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Rita unpaid for interview."
+    },
+    {
+      "questionID": "ga_07_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Slughorn's armchair disguise."
+    },
+    {
+      "questionID": "ga_07_67",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Kingsley's warning Patronus."
+    },
+    {
+      "questionID": "ga_08_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Long-term Janus Thickey ward."
+    },
+    {
+      "questionID": "ga_08_02",
+      "fields": [
+        "source"
+      ],
+      "decision": "Protean Charm synchronises DA coins."
+    },
+    {
+      "questionID": "ga_08_03",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Neighbour identified as Arabella; replace later family names."
+    },
+    {
+      "questionID": "ga_08_04",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Winky belongs to Crouch; replace later elves."
+    },
+    {
+      "questionID": "ga_08_06",
+      "fields": [
+        "source"
+      ],
+      "decision": "Veil in Department of Mysteries."
+    },
+    {
+      "questionID": "ga_08_07",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Veritaserum truth potion; remove later potion names."
+    },
+    {
+      "questionID": "ga_08_08",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Lee's biased commentary; replace later pupils."
+    },
+    {
+      "questionID": "ga_08_09",
+      "fields": [
+        "text",
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Correct contemporary name to Put-Outer; Deluminator name revealed only in book seven."
+    },
+    {
+      "questionID": "ga_08_11",
+      "fields": [
+        "source"
+      ],
+      "decision": "Wizengamot trial."
+    },
+    {
+      "questionID": "ga_08_12",
+      "fields": [
+        "source"
+      ],
+      "decision": "Foe-Glass in training room."
+    },
+    {
+      "questionID": "ga_08_13",
+      "fields": [
+        "source"
+      ],
+      "decision": "Barman revealed as Aberforth; not fifth-book identity knowledge."
+    },
+    {
+      "questionID": "ga_08_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Amortentia's sheen."
+    },
+    {
+      "questionID": "ga_08_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Prince's Advanced Potion-Making."
+    },
+    {
+      "questionID": "ga_08_16",
+      "fields": [
+        "source"
+      ],
+      "decision": "Neville invited to train lunch."
+    },
+    {
+      "questionID": "ga_08_17",
+      "fields": [
+        "source"
+      ],
+      "decision": "Sectumsempra annotation for enemies."
+    },
+    {
+      "questionID": "ga_08_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry injures Draco."
+    },
+    {
+      "questionID": "ga_08_26",
+      "fields": [
+        "text",
+        "explanation"
+      ],
+      "decision": "Explicitly qualify Rowling archive: ebony there, ash in novel; do not mark novel readers wrong."
+    },
+    {
+      "questionID": "ga_08_31",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Room of Requirement seventh-floor entrance."
+    },
+    {
+      "questionID": "ga_08_32",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Three passes to enter room; distinct from location."
+    },
+    {
+      "questionID": "ga_08_33",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Barnabas tapestry opposite door."
+    },
+    {
+      "questionID": "ga_08_34",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hippogriff horse and eagle anatomy."
+    },
+    {
+      "questionID": "ga_08_35",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Buckbeak injures Draco."
+    },
+    {
+      "questionID": "ga_08_38",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Miniature Puffskeins in joke shop."
+    },
+    {
+      "questionID": "ga_08_39",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ginny's pet Arnold."
+    },
+    {
+      "questionID": "ga_08_40",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dementor chill in train."
+    },
+    {
+      "questionID": "ga_08_41",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Recipe book from Restricted Section; remove book-title answer disclosure in explanation."
+    },
+    {
+      "questionID": "ga_08_42",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Myrtle identifies own death; correct chapter 9 source."
+    },
+    {
+      "questionID": "ga_08_43",
+      "fields": [
+        "source"
+      ],
+      "decision": "Draught of Living Death classroom contest."
+    },
+    {
+      "questionID": "ga_08_44",
+      "fields": [
+        "source"
+      ],
+      "decision": "Headless Hunt rejects Nick."
+    },
+    {
+      "questionID": "ga_08_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "Willow protects Lupin's passage."
+    },
+    {
+      "questionID": "ga_08_46",
+      "fields": [
+        "text",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Cabinet connection revealed at tower; remove inaccurate claim Harry sees Draco examining it in chapter 6."
+    },
+    {
+      "questionID": "ga_08_47",
+      "fields": [
+        "source"
+      ],
+      "decision": "Vault 713 package."
+    },
+    {
+      "questionID": "ga_08_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Wand price seven Galleons."
+    },
+    {
+      "questionID": "ga_08_49",
+      "fields": [
+        "source"
+      ],
+      "decision": "Special Services awards."
+    },
+    {
+      "questionID": "ga_08_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione's exam Boggart."
+    },
+    {
+      "questionID": "ga_08_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hagrid suffers cart motion sickness."
+    },
+    {
+      "questionID": "ga_08_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "First match opponent Slytherin."
+    },
+    {
+      "questionID": "ga_08_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hermione immobilises Neville."
+    },
+    {
+      "questionID": "ga_08_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Nick's cake dated 1492."
+    },
+    {
+      "questionID": "ga_08_55",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Sleeping-draught cakes; remove later Stunning Spell term."
+    },
+    {
+      "questionID": "ga_08_56",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Factual correction: book Fawkes uses beak, not film talons; checked against published school extract."
+    },
+    {
+      "questionID": "ga_08_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Seven mapped passages."
+    },
+    {
+      "questionID": "ga_08_58",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Cup decider against Slytherin; replace later Beauxbatons and school/house mismatch."
+    },
+    {
+      "questionID": "ga_08_59",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "McGonagall arranges Ministry permission."
+    },
+    {
+      "questionID": "ga_08_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "First-task marks total forty."
+    },
+    {
+      "questionID": "ga_08_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Crouch's confused demand for Dumbledore."
+    },
+    {
+      "questionID": "ga_08_62",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Hermione threatens to expose unregistered status; remove later Horcrux distractor."
+    },
+    {
+      "questionID": "ga_08_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Snake viewpoint in attack vision."
+    },
+    {
+      "questionID": "ga_08_64",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Dobby warns DA; remove later Hokey."
+    },
+    {
+      "questionID": "ga_08_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Marvolo claims Peverell arms; remove later Hallows identification from explanation."
+    },
+    {
+      "questionID": "ga_08_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron recovering from Splinching."
+    },
+    {
+      "questionID": "ga_08_67",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry's wand broken escaping Nagini."
+    },
+    {
+      "questionID": "ga_09_01",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Bagman formerly Wimbourne Beater; replace supplementary Harpies."
+    },
+    {
+      "questionID": "ga_09_02",
+      "fields": [
+        "source"
+      ],
+      "decision": "Erumpent horn at Lovegoods'."
+    },
+    {
+      "questionID": "ga_09_03",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Andromeda is Tonks's mother; replace later Augusta first name."
+    },
+    {
+      "questionID": "ga_09_04",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Zonko's joke shop; replace later Puddifoot establishment."
+    },
+    {
+      "questionID": "ga_09_05",
+      "fields": [
+        "explanation"
+      ],
+      "decision": "Film Goyle starts Fiendfyre; remove book comparison."
+    },
+    {
+      "questionID": "ga_09_06",
+      "fields": [
+        "source"
+      ],
+      "decision": "Algie's Mimbulus gift."
+    },
+    {
+      "questionID": "ga_09_07",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Fidelius explanation; remove later charm names."
+    },
+    {
+      "questionID": "ga_09_08",
+      "fields": [
+        "text",
+        "explanation",
+        "sourceURL"
+      ],
+      "decision": "Newt's Hufflepuff house shown by scarf in Fantastic Beasts and confirmed official film article."
+    },
+    {
+      "questionID": "ga_09_09",
+      "fields": [
+        "source"
+      ],
+      "decision": "Cedric faces Swedish Short-Snout."
+    },
+    {
+      "questionID": "ga_09_11",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ministry replacement statue slogan."
+    },
+    {
+      "questionID": "ga_09_12",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron impersonates Cattermole."
+    },
+    {
+      "questionID": "ga_09_13",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry impersonates Runcorn."
+    },
+    {
+      "questionID": "ga_09_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Umbridge wears locket."
+    },
+    {
+      "questionID": "ga_09_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Yaxley grabs Hermione."
+    },
+    {
+      "questionID": "ga_09_16",
+      "fields": [
+        "source"
+      ],
+      "decision": "Forest of World Cup campsite after escape."
+    },
+    {
+      "questionID": "ga_09_17",
+      "fields": [
+        "source"
+      ],
+      "decision": "Bag holds expanded supplies."
+    },
+    {
+      "questionID": "ga_09_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Kreacher leads house-elves."
+    },
+    {
+      "questionID": "ga_09_22",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Grindelwald's Durmstrang expulsion in biography extract; replace supplementary schools."
+    },
+    {
+      "questionID": "ga_09_31",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dumbledore states full name at hearing."
+    },
+    {
+      "questionID": "ga_09_32",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Trelawney teaches Divination."
+    },
+    {
+      "questionID": "ga_09_35",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Voldemort concealed by turban."
+    },
+    {
+      "questionID": "ga_09_36",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Firenze explains centaur reading of sky."
+    },
+    {
+      "questionID": "ga_09_37",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Erumpent horn's explosive fluid explained by Hermione."
+    },
+    {
+      "questionID": "ga_09_39",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dumbledore claims socks; distinguish claim from truth and remove Elder Wand option."
+    },
+    {
+      "questionID": "ga_09_40",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Laughter defeats Boggart."
+    },
+    {
+      "questionID": "ga_09_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "Lupin takes map from Snape."
+    },
+    {
+      "questionID": "ga_09_42",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione writes Pipes."
+    },
+    {
+      "questionID": "ga_09_43",
+      "fields": [
+        "source"
+      ],
+      "decision": "Three Time-Turner turns."
+    },
+    {
+      "questionID": "ga_09_44",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Neville lists passwords; omit later-in-book thief detail irrelevant to answer."
+    },
+    {
+      "questionID": "ga_09_45",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Ollivander weighs wands; remove supplementary first name."
+    },
+    {
+      "questionID": "ga_09_46",
+      "fields": [
+        "source"
+      ],
+      "decision": "Mrs Cole runs orphanage."
+    },
+    {
+      "questionID": "ga_09_47",
+      "fields": [
+        "source"
+      ],
+      "decision": "Vision during History OWL."
+    },
+    {
+      "questionID": "ga_09_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Rooster crow lethal to basilisk."
+    },
+    {
+      "questionID": "ga_09_49",
+      "fields": [
+        "source"
+      ],
+      "decision": "Kwikspell correspondence course."
+    },
+    {
+      "questionID": "ga_09_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Missing toe corresponds to severed finger."
+    },
+    {
+      "questionID": "ga_09_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Emeric Switch textbook author."
+    },
+    {
+      "questionID": "ga_09_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Smallest bottle moves forwards."
+    },
+    {
+      "questionID": "ga_09_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry hides in cabinet; no later cabinet identity disclosure."
+    },
+    {
+      "questionID": "ga_09_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Fifty-four Lockhart quiz questions."
+    },
+    {
+      "questionID": "ga_09_55",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Valentine dwarfs."
+    },
+    {
+      "questionID": "ga_09_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Rat tonic recommendation."
+    },
+    {
+      "questionID": "ga_09_57",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Hufflepuff wins Dementor match; remove later school option."
+    },
+    {
+      "questionID": "ga_09_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Moony's nose insult, distinct from Prongs's hair insult."
+    },
+    {
+      "questionID": "ga_09_59",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron interrupts fireplace conversation."
+    },
+    {
+      "questionID": "ga_09_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Second-task one-hour limit."
+    },
+    {
+      "questionID": "ga_09_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Skrewt's vulnerable underside."
+    },
+    {
+      "questionID": "ga_09_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Figg gives testimony; do not certify her actual ability to see Dementors."
+    },
+    {
+      "questionID": "ga_09_63",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sneak appears when betrayal revealed; correct chapter 18 reference."
+    },
+    {
+      "questionID": "ga_09_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Arthur tries stitches."
+    },
+    {
+      "questionID": "ga_09_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Clockwise stir after seven anticlockwise."
+    },
+    {
+      "questionID": "ga_09_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Parents moved to Australia."
+    },
+    {
+      "questionID": "ga_09_67",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hermione's voice in Deluminator."
+    },
+    {
+      "questionID": "ga_10_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hokey framed for Hepzibah's death."
+    },
+    {
+      "questionID": "ga_10_02",
+      "fields": [
+        "source"
+      ],
+      "decision": "Merope sells locket for ten Galleons."
+    },
+    {
+      "questionID": "ga_10_03",
+      "fields": [
+        "source"
+      ],
+      "decision": "Libatius Borage author; separate from textbook title."
+    },
+    {
+      "questionID": "ga_10_04",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Bowtruckles inhabit wand-wood trees in Grubbly-Plank lesson."
+    },
+    {
+      "questionID": "ga_10_06",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Diary identified as Horcrux; remove later diadem."
+    },
+    {
+      "questionID": "ga_10_07",
+      "fields": [
+        "source"
+      ],
+      "decision": "Amortentia infatuation rather than love."
+    },
+    {
+      "questionID": "ga_10_08",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Xenophilius first named at wedding; correct earlier book-five source."
+    },
+    {
+      "questionID": "ga_10_09",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione inherits Beedle book."
+    },
+    {
+      "questionID": "ga_10_11",
+      "fields": [
+        "source"
+      ],
+      "decision": "Amycus teaches Dark Arts."
+    },
+    {
+      "questionID": "ga_10_12",
+      "fields": [
+        "source"
+      ],
+      "decision": "Alecto teaches Muggle Studies."
+    },
+    {
+      "questionID": "ga_10_13",
+      "fields": [
+        "source"
+      ],
+      "decision": "Neville summons DA with coins."
+    },
+    {
+      "questionID": "ga_10_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Room refuge against Carrows."
+    },
+    {
+      "questionID": "ga_10_15",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Library basilisk page gives chicken egg and toad recipe."
+    },
+    {
+      "questionID": "ga_10_16",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Greyback mauls Bill; replace later full names."
+    },
+    {
+      "questionID": "ga_10_17",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry hides Prince's book."
+    },
+    {
+      "questionID": "ga_10_26",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sorting song describes Gryffindor taking Hat off his own head."
+    },
+    {
+      "questionID": "ga_10_31",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Orchideous during wand weighing; remove later Portus and Tergeo."
+    },
+    {
+      "questionID": "ga_10_32",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dumbledore makes Portkey with Portus."
+    },
+    {
+      "questionID": "ga_10_33",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Liberacorpus releases suspended Ron."
+    },
+    {
+      "questionID": "ga_10_34",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Prior Incantato tests Harry's wand."
+    },
+    {
+      "questionID": "ga_10_36",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Unicorn horn develops at four."
+    },
+    {
+      "questionID": "ga_10_40",
+      "fields": [
+        "answers",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Firenze expelled for accepting Hogwarts teaching post; make reason specific."
+    },
+    {
+      "questionID": "ga_10_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "Crouch disappears while Harry fetches help."
+    },
+    {
+      "questionID": "ga_10_42",
+      "fields": [
+        "source"
+      ],
+      "decision": "Luna commentates McLaggen match."
+    },
+    {
+      "questionID": "ga_10_43",
+      "fields": [
+        "source"
+      ],
+      "decision": "Lupin's orb Boggart is moon."
+    },
+    {
+      "questionID": "ga_10_44",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Frank and wife tortured; fix possessive answers and remove later Aurors and Alice's later-revealed first name."
+    },
+    {
+      "questionID": "ga_10_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ghoul disguised as spattergroit-stricken Ron."
+    },
+    {
+      "questionID": "ga_10_46",
+      "fields": [
+        "source"
+      ],
+      "decision": "Slughorn extracts Acromantula venom."
+    },
+    {
+      "questionID": "ga_10_47",
+      "fields": [
+        "source"
+      ],
+      "decision": "Morsmordre conjures Mark."
+    },
+    {
+      "questionID": "ga_10_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Fifty points each deducted."
+    },
+    {
+      "questionID": "ga_10_49",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Department-store entrance on first visit; correct chapter."
+    },
+    {
+      "questionID": "ga_10_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Slughorn's memory reveals seven-part plan."
+    },
+    {
+      "questionID": "ga_10_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Phyllida Spore Herbology author."
+    },
+    {
+      "questionID": "ga_10_52",
+      "fields": [
+        "text",
+        "explanation",
+        "source"
+      ],
+      "decision": "Remove mirror name from stem to avoid giving away inscription answer; retain level."
+    },
+    {
+      "questionID": "ga_10_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Borgin's Hand of Glory."
+    },
+    {
+      "questionID": "ga_10_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Diary absorbs ink."
+    },
+    {
+      "questionID": "ga_10_55",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dormitory ransacked and diary missing; Ginny later confesses."
+    },
+    {
+      "questionID": "ga_10_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Second Patronus memory House Championship."
+    },
+    {
+      "questionID": "ga_10_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Cadogan admits Sirius with password list."
+    },
+    {
+      "questionID": "ga_10_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Executioner's axe."
+    },
+    {
+      "questionID": "ga_10_59",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry's wand used for Dark Mark."
+    },
+    {
+      "questionID": "ga_10_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Cedric's unicorn core."
+    },
+    {
+      "questionID": "ga_10_61",
+      "fields": [
+        "answers",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Witch Weekly love-triangle story; correct chapter and remove later Quibbler."
+    },
+    {
+      "questionID": "ga_10_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Educational Decree 24."
+    },
+    {
+      "questionID": "ga_10_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Half cow lures Thestrals."
+    },
+    {
+      "questionID": "ga_10_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hermione Confunds McLaggen."
+    },
+    {
+      "questionID": "ga_10_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Poisoned mead."
+    },
+    {
+      "questionID": "ga_10_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron destroys locket with sword."
+    },
+    {
+      "questionID": "ga_10_67",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Three Brothers story title; Peverell association discussed in same book."
+    },
+    {
+      "questionID": "ga_11_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Helga owned cup."
+    },
+    {
+      "questionID": "ga_11_02",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ignotus associated with cloak."
+    },
+    {
+      "questionID": "ga_11_03",
+      "fields": [
+        "source"
+      ],
+      "decision": "Pettigrew actual Secret-Keeper."
+    },
+    {
+      "questionID": "ga_11_04",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ariana portrait passage."
+    },
+    {
+      "questionID": "ga_11_06",
+      "fields": [
+        "source"
+      ],
+      "decision": "Regulus Arcturus Black initials."
+    },
+    {
+      "questionID": "ga_11_07",
+      "fields": [
+        "source"
+      ],
+      "decision": "Draco assigned to kill Dumbledore."
+    },
+    {
+      "questionID": "ga_11_08",
+      "fields": [
+        "source"
+      ],
+      "decision": "Mirror shard summons help."
+    },
+    {
+      "questionID": "ga_11_09",
+      "fields": [
+        "source"
+      ],
+      "decision": "Mary married to Reg."
+    },
+    {
+      "questionID": "ga_11_11",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dumbledore explains borrowed cloak."
+    },
+    {
+      "questionID": "ga_11_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hallows triangle circle line symbol."
+    },
+    {
+      "questionID": "ga_11_16",
+      "fields": [
+        "source"
+      ],
+      "decision": "Luna captive at Manor."
+    },
+    {
+      "questionID": "ga_11_17",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron takes Wormtail's wand."
+    },
+    {
+      "questionID": "ga_11_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Silver hand strangles Wormtail."
+    },
+    {
+      "questionID": "ga_11_28",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Woodlice distract Bowtruckles in lesson."
+    },
+    {
+      "questionID": "ga_11_30",
+      "fields": [
+        "text"
+      ],
+      "decision": "Occamy space-fitting ability demonstrated in Fantastic Beasts; explicitly scope film."
+    },
+    {
+      "questionID": "ga_11_31",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dolores Jane named at hearing; verified chapter."
+    },
+    {
+      "questionID": "ga_11_37",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lockhart claims five consecutive smile awards."
+    },
+    {
+      "questionID": "ga_11_38",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lockhart admits Memory Charm fraud."
+    },
+    {
+      "questionID": "ga_11_39",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dumbledore identifies Cassandra ancestry; verified chapter."
+    },
+    {
+      "questionID": "ga_11_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "One-eyed witch passage."
+    },
+    {
+      "questionID": "ga_11_42",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Binns explains Chamber; remove film comparison."
+    },
+    {
+      "questionID": "ga_11_43",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Mosag mate; replace later Murcus name."
+    },
+    {
+      "questionID": "ga_11_44",
+      "fields": [
+        "source"
+      ],
+      "decision": "Crouch senior controls son."
+    },
+    {
+      "questionID": "ga_11_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "Lupin broadcasts as Romulus."
+    },
+    {
+      "questionID": "ga_11_46",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Caput Draconis password; remove later password and incantation."
+    },
+    {
+      "questionID": "ga_11_47",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Dippet headmaster in diary; replace later portraits."
+    },
+    {
+      "questionID": "ga_11_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Voldemort requests Defence post."
+    },
+    {
+      "questionID": "ga_11_49",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry's wand eleven inches."
+    },
+    {
+      "questionID": "ga_11_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Kingsley alias Royal."
+    },
+    {
+      "questionID": "ga_11_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Quentin Trimble textbook author."
+    },
+    {
+      "questionID": "ga_11_52",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Hufflepuff second match; remove later school option."
+    },
+    {
+      "questionID": "ga_11_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Musical saws at Deathday."
+    },
+    {
+      "questionID": "ga_11_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Snake advances on Justin."
+    },
+    {
+      "questionID": "ga_11_55",
+      "fields": [
+        "text",
+        "explanation",
+        "source"
+      ],
+      "decision": "Aragog refuses rather than lacks ability to name monster; clarify wording."
+    },
+    {
+      "questionID": "ga_11_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ernie drives bus; remove conductor identity disclosure in explanation."
+    },
+    {
+      "questionID": "ga_11_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Thirteen-diner superstition."
+    },
+    {
+      "questionID": "ga_11_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Sirius signs Hogsmeade permission."
+    },
+    {
+      "questionID": "ga_11_59",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dobby's one-Galleon weekly wage."
+    },
+    {
+      "questionID": "ga_11_60",
+      "fields": [
+        "answers",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Bubotuber hate-mail injury; correct chapter and remove later Murtlap term."
+    },
+    {
+      "questionID": "ga_11_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Krum controlled in maze."
+    },
+    {
+      "questionID": "ga_11_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry finds Molly with Boggart."
+    },
+    {
+      "questionID": "ga_11_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Arthur on first-floor creature injuries ward."
+    },
+    {
+      "questionID": "ga_11_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Hermione's second named smell new parchment."
+    },
+    {
+      "questionID": "ga_11_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Poison in Hepzibah's cocoa."
+    },
+    {
+      "questionID": "ga_11_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Molly and Arthur's watch gift."
+    },
+    {
+      "questionID": "ga_12_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Morfin is Merope's brother."
+    },
+    {
+      "questionID": "ga_12_02",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dumbledore destroys ring Horcrux; omit sword method confirmed later."
+    },
+    {
+      "questionID": "ga_12_03",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Regulus orders Kreacher to take and destroy locket."
+    },
+    {
+      "questionID": "ga_12_04",
+      "fields": [
+        "source"
+      ],
+      "decision": "Mundungus steals locket."
+    },
+    {
+      "questionID": "ga_12_07",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ravenclaw's lost diadem."
+    },
+    {
+      "questionID": "ga_12_09",
+      "fields": [
+        "source"
+      ],
+      "decision": "Katie's cursed opal necklace."
+    },
+    {
+      "questionID": "ga_12_11",
+      "fields": [
+        "source"
+      ],
+      "decision": "Voldemort opens Hogwarts tomb."
+    },
+    {
+      "questionID": "ga_12_12",
+      "fields": [
+        "source"
+      ],
+      "decision": "Thief's Downfall dispels disguises."
+    },
+    {
+      "questionID": "ga_12_13",
+      "fields": [
+        "source"
+      ],
+      "decision": "Gemino and Flagrante vault curses."
+    },
+    {
+      "questionID": "ga_12_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Cup stolen from vault."
+    },
+    {
+      "questionID": "ga_12_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione impersonates Bellatrix."
+    },
+    {
+      "questionID": "ga_12_17",
+      "fields": [
+        "source"
+      ],
+      "decision": "Trio escape on dragon."
+    },
+    {
+      "questionID": "ga_12_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Griphook requests sword."
+    },
+    {
+      "questionID": "ga_12_27",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Xenophilius explains Demiguise-hair cloaks."
+    },
+    {
+      "questionID": "ga_12_35",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lupin identifies Greyback and father's insult."
+    },
+    {
+      "questionID": "ga_12_40",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Nick's full name on Deathday cake and correspondence."
+    },
+    {
+      "questionID": "ga_12_41",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Draco quoted on Hagrid injuries; use Nott surname."
+    },
+    {
+      "questionID": "ga_12_42",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Twycross begins Apparition course; correct chapter."
+    },
+    {
+      "questionID": "ga_12_43",
+      "fields": [
+        "source"
+      ],
+      "decision": "Seven riddle bottles."
+    },
+    {
+      "questionID": "ga_12_44",
+      "fields": [
+        "source"
+      ],
+      "decision": "Campsite manager Roberts."
+    },
+    {
+      "questionID": "ga_12_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "Fleur's Veela hair core."
+    },
+    {
+      "questionID": "ga_12_46",
+      "fields": [
+        "source"
+      ],
+      "decision": "Wendell and Monica assumed identities."
+    },
+    {
+      "questionID": "ga_12_47",
+      "fields": [
+        "source"
+      ],
+      "decision": "Parvati warned about red-haired man."
+    },
+    {
+      "questionID": "ga_12_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Perkins lends tents."
+    },
+    {
+      "questionID": "ga_12_49",
+      "fields": [
+        "source"
+      ],
+      "decision": "Crouch uses Weatherby for Percy."
+    },
+    {
+      "questionID": "ga_12_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Tofty offers Patronus bonus mark."
+    },
+    {
+      "questionID": "ga_12_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Arsenius Jigger Potions author."
+    },
+    {
+      "questionID": "ga_12_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Cloak left on tower."
+    },
+    {
+      "questionID": "ga_12_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Draco becomes Seeker; preserve existing difficulty despite straightforward fact."
+    },
+    {
+      "questionID": "ga_12_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron removes tight shoes."
+    },
+    {
+      "questionID": "ga_12_55",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Acorn means unexpected gold."
+    },
+    {
+      "questionID": "ga_12_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Staffroom Boggart lesson."
+    },
+    {
+      "questionID": "ga_12_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Seven-year Cup wait."
+    },
+    {
+      "questionID": "ga_12_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Krum's hornbeam wand."
+    },
+    {
+      "questionID": "ga_12_59",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dobby monthly day off."
+    },
+    {
+      "questionID": "ga_12_60",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Cedric Bubble-Head Charm; replace later charms."
+    },
+    {
+      "questionID": "ga_12_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Black tapestry Toujours Pur."
+    },
+    {
+      "questionID": "ga_12_62",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Purge and Dowse shop; replace later Twilfitt."
+    },
+    {
+      "questionID": "ga_12_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Gaunts speak Parseltongue."
+    },
+    {
+      "questionID": "ga_12_64",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Amy Benson and Dennis Bishop cave trip; remove later children distractor."
+    },
+    {
+      "questionID": "ga_12_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Watch belonged to Fabian."
+    },
+    {
+      "questionID": "ga_12_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Clankers frighten dragon."
+    },
+    {
+      "questionID": "ga_13_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Cadmus associated with Stone."
+    },
+    {
+      "questionID": "ga_13_02",
+      "fields": [
+        "source"
+      ],
+      "decision": "Baron kills Helena."
+    },
+    {
+      "questionID": "ga_13_04",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Bathilda author on school list; replace later names."
+    },
+    {
+      "questionID": "ga_13_05",
+      "fields": [
+        "explanation"
+      ],
+      "decision": "Crabbe omitted from adaptation scene; remove unnecessary Goyle disclosure."
+    },
+    {
+      "questionID": "ga_13_06",
+      "fields": [
+        "source"
+      ],
+      "decision": "Kingsley modifies Marietta's memory."
+    },
+    {
+      "questionID": "ga_13_07",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione claims Penelope identity."
+    },
+    {
+      "questionID": "ga_13_09",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ginny's professional career supplied after novels, not epilogue; correct source."
+    },
+    {
+      "questionID": "ga_13_11",
+      "fields": [
+        "source"
+      ],
+      "decision": "Trelawney identifies Snape as eavesdropper."
+    },
+    {
+      "questionID": "ga_13_12",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hog's Head prophecy location."
+    },
+    {
+      "questionID": "ga_13_13",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Dumbledore interviews Trelawney; remove later Slughorn."
+    },
+    {
+      "questionID": "ga_13_15",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Marvolo maternal grandfather; remove supplementary Corvinus."
+    },
+    {
+      "questionID": "ga_13_16",
+      "fields": [
+        "source"
+      ],
+      "decision": "Tom Riddle senior father."
+    },
+    {
+      "questionID": "ga_13_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Morfin framed for Riddle murders."
+    },
+    {
+      "questionID": "ga_13_30",
+      "fields": [
+        "text"
+      ],
+      "decision": "Frank named Thunderbird in Fantastic Beasts."
+    },
+    {
+      "questionID": "ga_13_38",
+      "fields": [
+        "text",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Scorpius named in epilogue; remove mother's supplementary name from stem."
+    },
+    {
+      "questionID": "ga_13_40",
+      "fields": [
+        "text",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Trelawney remembers nothing after Harry's witnessed trance; narrow to that event."
+    },
+    {
+      "questionID": "ga_13_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "Traveller gives Aragog egg."
+    },
+    {
+      "questionID": "ga_13_42",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Marchbanks examined Dumbledore; replace Augusta's later first name."
+    },
+    {
+      "questionID": "ga_13_43",
+      "fields": [
+        "source"
+      ],
+      "decision": "Final Gryffindor 482 points."
+    },
+    {
+      "questionID": "ga_13_44",
+      "fields": [
+        "source"
+      ],
+      "decision": "Lavender's rabbit Binky."
+    },
+    {
+      "questionID": "ga_13_45",
+      "fields": [
+        "source"
+      ],
+      "decision": "Pewter cauldron material."
+    },
+    {
+      "questionID": "ga_13_46",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Susan Splinches leg in first lesson; correct chapter."
+    },
+    {
+      "questionID": "ga_13_47",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hinkypunk in exam bog."
+    },
+    {
+      "questionID": "ga_13_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Norbert collection Saturday midnight."
+    },
+    {
+      "questionID": "ga_13_49",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hospital return just before midnight."
+    },
+    {
+      "questionID": "ga_13_50",
+      "fields": [
+        "source"
+      ],
+      "decision": "Diary memory June thirteenth."
+    },
+    {
+      "questionID": "ga_13_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Vault sucks unauthorised intruder inside."
+    },
+    {
+      "questionID": "ga_13_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron tries to turn Scabbers yellow."
+    },
+    {
+      "questionID": "ga_13_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Lockhart's favourite lilac."
+    },
+    {
+      "questionID": "ga_13_54",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Hermione duels Millicent; replace later Daphne name."
+    },
+    {
+      "questionID": "ga_13_55",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Basic Knight Bus fare eleven Sickles."
+    },
+    {
+      "questionID": "ga_13_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Lavender prediction October sixteenth."
+    },
+    {
+      "questionID": "ga_13_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Padfoot mocks Snape's professorship."
+    },
+    {
+      "questionID": "ga_13_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Krum dragon-heartstring core."
+    },
+    {
+      "questionID": "ga_13_59",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Hagrid's mother Fridwulfa; replace supplementary Gormlaith."
+    },
+    {
+      "questionID": "ga_13_60",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Grindylows stop Fleur; replace supplementary Kelpie."
+    },
+    {
+      "questionID": "ga_13_61",
+      "fields": [
+        "text",
+        "explanation",
+        "source"
+      ],
+      "decision": "Smethwyck in charge of ward; distinguish from trainee Pye who also treats Arthur."
+    },
+    {
+      "questionID": "ga_13_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Alice gives gum wrapper."
+    },
+    {
+      "questionID": "ga_13_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Stolen yo-yo in Riddle's box."
+    },
+    {
+      "questionID": "ga_13_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Riddle employed by Borgin and Burkes."
+    },
+    {
+      "questionID": "ga_13_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry's wedding alias Barny."
+    },
+    {
+      "questionID": "ga_13_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Shell Cottage near Tinworth."
+    },
+    {
+      "questionID": "ga_14_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Antioch and Elder Wand."
+    },
+    {
+      "questionID": "ga_14_02",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Gregorovitch interrogated; replace supplementary Gervaise."
+    },
+    {
+      "questionID": "ga_14_03",
+      "fields": [
+        "source"
+      ],
+      "decision": "Bob Ogden visits Gaunts."
+    },
+    {
+      "questionID": "ga_14_04",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dumbledore's mother Kendra."
+    },
+    {
+      "questionID": "ga_14_06",
+      "fields": [
+        "source"
+      ],
+      "decision": "Aberforth describes Ariana attack."
+    },
+    {
+      "questionID": "ga_14_07",
+      "fields": [
+        "text",
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry took several wands from Draco; specify wand whose allegiance helps him to remove two-valid-answer ambiguity."
+    },
+    {
+      "questionID": "ga_14_08",
+      "fields": [
+        "source"
+      ],
+      "decision": "Brains attack Ron."
+    },
+    {
+      "questionID": "ga_14_09",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione destroys cup."
+    },
+    {
+      "questionID": "ga_14_11",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dumbledore wins Elder Wand from Grindelwald."
+    },
+    {
+      "questionID": "ga_14_12",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Grindelwald identified as thief; omit supplementary Gregorovitch first name."
+    },
+    {
+      "questionID": "ga_14_13",
+      "fields": [
+        "source"
+      ],
+      "decision": "Grindelwald in Nurmengard."
+    },
+    {
+      "questionID": "ga_14_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Voldemort wrongly believes Snape wand master."
+    },
+    {
+      "questionID": "ga_14_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry has final wand allegiance."
+    },
+    {
+      "questionID": "ga_14_16",
+      "fields": [
+        "source"
+      ],
+      "decision": "Narcissa falsely reports Harry dead."
+    },
+    {
+      "questionID": "ga_14_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Snape sends doe."
+    },
+    {
+      "questionID": "ga_14_26",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Slughorn recalls Draco's grandfather Abraxas."
+    },
+    {
+      "questionID": "ga_14_27",
+      "fields": [
+        "text"
+      ],
+      "decision": "Demiguise precognition explained in Fantastic Beasts; label scope."
+    },
+    {
+      "questionID": "ga_14_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "Adalbert Waffling author."
+    },
+    {
+      "questionID": "ga_14_42",
+      "fields": [
+        "source"
+      ],
+      "decision": "Teapot into tortoise examination."
+    },
+    {
+      "questionID": "ga_14_43",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Patrick leads Hunt; replace later Cadogan."
+    },
+    {
+      "questionID": "ga_14_44",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Purple Kwikspell envelope."
+    },
+    {
+      "questionID": "ga_14_45",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "McGonagall drinks Gillywater."
+    },
+    {
+      "questionID": "ga_14_46",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Numerology and Grammatica; replace later textbook distractors."
+    },
+    {
+      "questionID": "ga_14_47",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Agatha eel-farm bet; replace later Amelia Bones."
+    },
+    {
+      "questionID": "ga_14_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Cedric wand twelve and quarter inches."
+    },
+    {
+      "questionID": "ga_14_49",
+      "fields": [
+        "source"
+      ],
+      "decision": "Tiberius Ogden tells Tofty."
+    },
+    {
+      "questionID": "ga_14_50",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Twelve-week Apparition course; correct chapter."
+    },
+    {
+      "questionID": "ga_14_51",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ollivanders founded 382 BC."
+    },
+    {
+      "questionID": "ga_14_52",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Ron has about five hundred cards."
+    },
+    {
+      "questionID": "ga_14_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Lockhart claims harmony as ideal gift."
+    },
+    {
+      "questionID": "ga_14_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Slytherin password Pure-blood."
+    },
+    {
+      "questionID": "ga_14_55",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Thirteen-Sickle hot-chocolate fare."
+    },
+    {
+      "questionID": "ga_14_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Witch statue on third floor."
+    },
+    {
+      "questionID": "ga_14_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Cho's Comet Two Sixty."
+    },
+    {
+      "questionID": "ga_14_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Krum wand ten and quarter inches."
+    },
+    {
+      "questionID": "ga_14_59",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Beauxbatons lacks suits of armour."
+    },
+    {
+      "questionID": "ga_14_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Second-task forty-five points."
+    },
+    {
+      "questionID": "ga_14_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Augustus Pye suggests stitches."
+    },
+    {
+      "questionID": "ga_14_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Defence exam before Snape memory bullying."
+    },
+    {
+      "questionID": "ga_14_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Billy Stubbs's rabbit."
+    },
+    {
+      "questionID": "ga_14_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Riddle's crystallised pineapple gift."
+    },
+    {
+      "questionID": "ga_14_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Muriel claims 107."
+    },
+    {
+      "questionID": "ga_14_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Dobby grave inscription."
+    },
+    {
+      "questionID": "ga_15_01",
+      "fields": [
+        "source"
+      ],
+      "decision": "Xenophilius explains Hallows."
+    },
+    {
+      "questionID": "ga_15_02",
+      "fields": [
+        "source"
+      ],
+      "decision": "Fiendfyre destroys diadem."
+    },
+    {
+      "questionID": "ga_15_03",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione impersonates Mafalda."
+    },
+    {
+      "questionID": "ga_15_04",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron inherits Deluminator."
+    },
+    {
+      "questionID": "ga_15_06",
+      "fields": [
+        "source"
+      ],
+      "decision": "Doge writes obituary."
+    },
+    {
+      "questionID": "ga_15_07",
+      "fields": [
+        "text",
+        "answers",
+        "source"
+      ],
+      "decision": "Fountain of Magical Brethren; remove later takeover and replacement monument spoiler."
+    },
+    {
+      "questionID": "ga_15_08",
+      "fields": [
+        "source"
+      ],
+      "decision": "Charity Burbage killed."
+    },
+    {
+      "questionID": "ga_15_09",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry Imperiuses Bogrod."
+    },
+    {
+      "questionID": "ga_15_11",
+      "fields": [
+        "source"
+      ],
+      "decision": "Kendra and Ariana grave text."
+    },
+    {
+      "questionID": "ga_15_12",
+      "fields": [
+        "source"
+      ],
+      "decision": "Potter grave text."
+    },
+    {
+      "questionID": "ga_15_13",
+      "fields": [
+        "source"
+      ],
+      "decision": "Nurmengard Greater Good motto."
+    },
+    {
+      "questionID": "ga_15_14",
+      "fields": [
+        "source"
+      ],
+      "decision": "Rita writes biography."
+    },
+    {
+      "questionID": "ga_15_15",
+      "fields": [
+        "source"
+      ],
+      "decision": "Nagini in Bathilda's body."
+    },
+    {
+      "questionID": "ga_15_16",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron saves Harry from pool."
+    },
+    {
+      "questionID": "ga_15_17",
+      "fields": [
+        "source"
+      ],
+      "decision": "Locket's mocking visions."
+    },
+    {
+      "questionID": "ga_15_18",
+      "fields": [
+        "source"
+      ],
+      "decision": "Flitwick's Protego Horribilis."
+    },
+    {
+      "questionID": "ga_15_36",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Garlic turban rumour, clearly distinguished from fact."
+    },
+    {
+      "questionID": "ga_15_40",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Snape recognises Draco's Occlumency."
+    },
+    {
+      "questionID": "ga_15_41",
+      "fields": [
+        "source"
+      ],
+      "decision": "Size-two cauldron."
+    },
+    {
+      "questionID": "ga_15_42",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron missing Agrippa and Ptolemy."
+    },
+    {
+      "questionID": "ga_15_43",
+      "fields": [
+        "source"
+      ],
+      "decision": "Forty-five execution blows."
+    },
+    {
+      "questionID": "ga_15_44",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Madam Nettles from Topsham; replace later Budleigh Babberton."
+    },
+    {
+      "questionID": "ga_15_45",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Didsbury testimonial yak."
+    },
+    {
+      "questionID": "ga_15_46",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ice Mice chatter and squeak."
+    },
+    {
+      "questionID": "ga_15_47",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ludo's brother Otto."
+    },
+    {
+      "questionID": "ga_15_48",
+      "fields": [
+        "source"
+      ],
+      "decision": "Fleur wand nine and half inches."
+    },
+    {
+      "questionID": "ga_15_49",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Growth instead of Colour-Change Charm."
+    },
+    {
+      "questionID": "ga_15_50",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Magick Moste Evile warning; remove later Secrets of Darkest Art."
+    },
+    {
+      "questionID": "ga_15_51",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Dragon-hide gloves; replace later creature terms."
+    },
+    {
+      "questionID": "ga_15_52",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Dumbledore chamber music and bowling; replace later Gobstones term."
+    },
+    {
+      "questionID": "ga_15_53",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Deathday date October thirty-first."
+    },
+    {
+      "questionID": "ga_15_54",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry starts with Rictusempra."
+    },
+    {
+      "questionID": "ga_15_55",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Fifteen-Sickle full-comfort fare."
+    },
+    {
+      "questionID": "ga_15_56",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Filch knows four passages."
+    },
+    {
+      "questionID": "ga_15_57",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Wizard revelation memory drives Boggart back."
+    },
+    {
+      "questionID": "ga_15_58",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Cedric ash wand."
+    },
+    {
+      "questionID": "ga_15_59",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry orders goulash."
+    },
+    {
+      "questionID": "ga_15_60",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Prefects' bathroom Pine-fresh password."
+    },
+    {
+      "questionID": "ga_15_61",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Janus Thickey room 49."
+    },
+    {
+      "questionID": "ga_15_62",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Werewolf exam question discussed."
+    },
+    {
+      "questionID": "ga_15_63",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Riddle's stolen mouth organ."
+    },
+    {
+      "questionID": "ga_15_64",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Slughorn second Felix dose at fifty-seven."
+    },
+    {
+      "questionID": "ga_15_65",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Kingsley's lynx Patronus."
+    },
+    {
+      "questionID": "ga_15_66",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "Harry uses Draco's wand for headstone."
+    },
+    {
+      "questionID": "ex_t017",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hedgehog to pincushion; chapter cross-checked."
+    },
+    {
+      "questionID": "ex_t018",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Guinea fowl to guinea pig; chapter cross-checked."
+    },
+    {
+      "questionID": "ex_t019",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Human Transfiguration taught sixth year."
+    },
+    {
+      "questionID": "ex_t021",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Neville vanishes desk leg."
+    },
+    {
+      "questionID": "ex_t022",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Mice follow snails in practice."
+    },
+    {
+      "questionID": "ex_t023",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "McGonagall's non-being answer."
+    },
+    {
+      "questionID": "ex_t024",
+      "fields": [
+        "source"
+      ],
+      "decision": "Rabbits into slippers."
+    },
+    {
+      "questionID": "ex_t025",
+      "fields": [
+        "source"
+      ],
+      "decision": "Owl into opera glasses diagram."
+    },
+    {
+      "questionID": "ex_t026",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Inanimatus homework; retain uncertainty of effect and remove later spell options."
+    },
+    {
+      "questionID": "ex_s008",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Incarcerous binds Magorian."
+    },
+    {
+      "questionID": "ex_e007",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ehwaz means partnership; examination confusion."
+    },
+    {
+      "questionID": "ex_s009",
+      "fields": [
+        "source"
+      ],
+      "decision": "Imagined Umbridge dismissal powers Patronus."
+    },
+    {
+      "questionID": "ex_f041",
+      "fields": [
+        "source"
+      ],
+      "decision": "Final-film platform recreation; fix corrupted source title encoding."
+    },
+    {
+      "questionID": "ex_q032",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Moran receives Troy's Quaffle in Porskoff Ploy."
+    },
+    {
+      "questionID": "ex_t029",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Duro hardens tapestry."
+    },
+    {
+      "questionID": "ex_t030",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lockhart claims Homorphus; not a confirmed werewolf cure, remove later charms."
+    },
+    {
+      "questionID": "ex_t031",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Densaugeo enlarges Hermione's teeth."
+    },
+    {
+      "questionID": "ex_s011",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Avis produces birds; remove later incantations."
+    },
+    {
+      "questionID": "ex_s012",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Deprimo breaches floor."
+    },
+    {
+      "questionID": "ex_s013",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Impervius suggestion for raining office."
+    },
+    {
+      "questionID": "ex_s014",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Deletrius erases wand echo; replace later Evanesco."
+    },
+    {
+      "questionID": "ex_s015",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Flagrate marks doors; replace later incantations."
+    },
+    {
+      "questionID": "ex_s016",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Langlock silences Peeves by fixing tongue; replace later Obscuro."
+    },
+    {
+      "questionID": "ex_b013",
+      "fields": [
+        "text"
+      ],
+      "decision": "Hippocampus Tadfoal in companion creature book; explicit book qualifier."
+    },
+    {
+      "questionID": "ex_o003",
+      "fields": [
+        "text"
+      ],
+      "decision": "Clapham Common accidental Portkey; use British Muggle terminology."
+    },
+    {
+      "questionID": "ex_t014",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Rita's spectacle markings on beetle."
+    },
+    {
+      "questionID": "ex_q011",
+      "fields": [
+        "answers",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sloper hits Angelina; replace later replacement Beaters."
+    },
+    {
+      "questionID": "ex_s007",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Bletchley's eyebrow jinx on Alicia."
+    },
+    {
+      "questionID": "ex_n24_001",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Zoo companion; remove later pupil distractor."
+    },
+    {
+      "questionID": "ex_n24_002",
+      "fields": [
+        "source"
+      ],
+      "decision": "Mrs Mason fear of birds."
+    },
+    {
+      "questionID": "ex_n24_003",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Marge dog sitter; remove later Frank distractor."
+    },
+    {
+      "questionID": "ex_n24_004",
+      "fields": [
+        "source"
+      ],
+      "decision": "Amos department."
+    },
+    {
+      "questionID": "ex_n24_005",
+      "fields": [
+        "source"
+      ],
+      "decision": "Rita gives interview age."
+    },
+    {
+      "questionID": "ex_n24_006",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Grubbly-Plank inspection first name."
+    },
+    {
+      "questionID": "ex_n24_007",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ginny reveals Percy relationship."
+    },
+    {
+      "questionID": "ex_n24_008",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hepzibah ancestry claim."
+    },
+    {
+      "questionID": "ex_n24_009",
+      "fields": [
+        "source"
+      ],
+      "decision": "Eileen school team."
+    },
+    {
+      "questionID": "ex_n24_010",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dorcas in photograph."
+    },
+    {
+      "questionID": "ex_n24_011",
+      "fields": [
+        "source"
+      ],
+      "decision": "Caradoc disappearance."
+    },
+    {
+      "questionID": "ex_n24_012",
+      "fields": [
+        "source"
+      ],
+      "decision": "Edgar and Amelia sibling relationship."
+    },
+    {
+      "questionID": "ex_n24_013",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Andromeda sisters; remove supplementary family names."
+    },
+    {
+      "questionID": "ex_n24_014",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dursley escorts."
+    },
+    {
+      "questionID": "ex_n24_015",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dirk former office."
+    },
+    {
+      "questionID": "ex_n24_016",
+      "fields": [
+        "source"
+      ],
+      "decision": "Potterwatch Gornuk report."
+    },
+    {
+      "questionID": "ex_n24_018",
+      "fields": [
+        "source"
+      ],
+      "decision": "Seamus parentage."
+    },
+    {
+      "questionID": "ex_n24_019",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ted reason for flight."
+    },
+    {
+      "questionID": "ex_n24_020",
+      "fields": [
+        "source"
+      ],
+      "decision": "Rookwood role in trial."
+    },
+    {
+      "questionID": "ex_n24_021",
+      "fields": [
+        "source"
+      ],
+      "decision": "Wolfsbane inventor."
+    },
+    {
+      "questionID": "ex_n24_022",
+      "fields": [
+        "source"
+      ],
+      "decision": "Sugar spoils Wolfsbane."
+    },
+    {
+      "questionID": "ex_n24_023",
+      "fields": [
+        "source"
+      ],
+      "decision": "Draught of Peace effect."
+    },
+    {
+      "questionID": "ex_n24_024",
+      "fields": [
+        "source"
+      ],
+      "decision": "Felix brewing duration."
+    },
+    {
+      "questionID": "ex_n24_025",
+      "fields": [
+        "source"
+      ],
+      "decision": "Doxycide colour."
+    },
+    {
+      "questionID": "ex_n24_026",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Swelling antidote; replace later named potion distractors."
+    },
+    {
+      "questionID": "ex_n24_027",
+      "fields": [
+        "source"
+      ],
+      "decision": "Skele-Gro effect is distinct from Fleur administering it to Griphook."
+    },
+    {
+      "questionID": "ex_n24_028",
+      "fields": [
+        "source"
+      ],
+      "decision": "Pepperup steam side effect."
+    },
+    {
+      "questionID": "ex_n24_029",
+      "fields": [
+        "source"
+      ],
+      "decision": "Arthur hourly medicine."
+    },
+    {
+      "questionID": "ex_n24_030",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "First-year exam potion; remove later named recipes."
+    },
+    {
+      "questionID": "ex_n24_031",
+      "fields": [
+        "source"
+      ],
+      "decision": "Stewed horned slugs."
+    },
+    {
+      "questionID": "ex_n24_032",
+      "fields": [
+        "source"
+      ],
+      "decision": "Stinksap defence."
+    },
+    {
+      "questionID": "ex_n24_033",
+      "fields": [
+        "source"
+      ],
+      "decision": "Gurdyroot resemblance."
+    },
+    {
+      "questionID": "ex_n24_034",
+      "fields": [
+        "source"
+      ],
+      "decision": "Bubotuber smell."
+    },
+    {
+      "questionID": "ex_n24_035",
+      "fields": [
+        "source"
+      ],
+      "decision": "Adolescent Mandrake parties."
+    },
+    {
+      "questionID": "ex_n24_036",
+      "fields": [
+        "source"
+      ],
+      "decision": "Snargaluff appearance."
+    },
+    {
+      "questionID": "ex_n24_037",
+      "fields": [
+        "source"
+      ],
+      "decision": "Shrivelfig peeling."
+    },
+    {
+      "questionID": "ex_n24_039",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Aconite synonyms; remove later plant distractors."
+    },
+    {
+      "questionID": "ex_n24_040",
+      "fields": [
+        "source"
+      ],
+      "decision": "Bezoar animal source; compare inverse remedy facts."
+    },
+    {
+      "questionID": "ex_n24_041",
+      "fields": [
+        "source"
+      ],
+      "decision": "Lacewing stewing time."
+    },
+    {
+      "questionID": "ex_n24_042",
+      "fields": [
+        "source"
+      ],
+      "decision": "Fluxweed harvest phase."
+    },
+    {
+      "questionID": "ex_n24_043",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dittany for Splinching."
+    },
+    {
+      "questionID": "ex_n24_045",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Relashio underwater; replace later incantation."
+    },
+    {
+      "questionID": "ex_n24_046",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Impediment Jinx effect during task preparation."
+    },
+    {
+      "questionID": "ex_n24_047",
+      "fields": [
+        "source"
+      ],
+      "decision": "Furnunculus effect."
+    },
+    {
+      "questionID": "ex_n24_048",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dancing legs spell."
+    },
+    {
+      "questionID": "ex_n24_049",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Diary invisible ink attempt; replace later spells."
+    },
+    {
+      "questionID": "ex_n24_050",
+      "fields": [
+        "source"
+      ],
+      "decision": "Incendio fireplace."
+    },
+    {
+      "questionID": "ex_n24_051",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Evanesco; replace later Aguamenti name."
+    },
+    {
+      "questionID": "ex_n24_052",
+      "fields": [
+        "source"
+      ],
+      "decision": "Bagman amplification."
+    },
+    {
+      "questionID": "ex_n24_053",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Revival spell; explain edition spelling."
+    },
+    {
+      "questionID": "ex_n24_054",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Legilimens; remove later Prince spell names."
+    },
+    {
+      "questionID": "ex_n24_055",
+      "fields": [
+        "source"
+      ],
+      "decision": "Levicorpus suspension."
+    },
+    {
+      "questionID": "ex_n24_056",
+      "fields": [
+        "source"
+      ],
+      "decision": "Statue animation incantation."
+    },
+    {
+      "questionID": "ex_n24_057",
+      "fields": [
+        "source"
+      ],
+      "decision": "Dragon eye curse."
+    },
+    {
+      "questionID": "ex_n24_058",
+      "fields": [
+        "source"
+      ],
+      "decision": "Imperius effect."
+    },
+    {
+      "questionID": "ex_n24_059",
+      "fields": [
+        "source"
+      ],
+      "decision": "Cruciatus effect."
+    },
+    {
+      "questionID": "ex_n24_060",
+      "fields": [
+        "source"
+      ],
+      "decision": "Shield Charm effect."
+    },
+    {
+      "questionID": "ex_n24_061",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Leg-Locker name; remove later incantations."
+    },
+    {
+      "questionID": "ex_n24_062",
+      "fields": [
+        "source"
+      ],
+      "decision": "Nonverbal duelling advantage."
+    },
+    {
+      "questionID": "ex_n24_063",
+      "fields": [
+        "source"
+      ],
+      "decision": "Moody curse precautions."
+    },
+    {
+      "questionID": "ex_n24_064",
+      "fields": [
+        "source"
+      ],
+      "decision": "Taboo consequences."
+    },
+    {
+      "questionID": "ex_n24_065",
+      "fields": [
+        "source"
+      ],
+      "decision": "Secret-Keeper inheritance."
+    },
+    {
+      "questionID": "ex_n24_066",
+      "fields": [
+        "source"
+      ],
+      "decision": "Conjured cave water vanishes."
+    },
+    {
+      "questionID": "ex_n24_067",
+      "fields": [
+        "source"
+      ],
+      "decision": "Broken Vow consequence."
+    },
+    {
+      "questionID": "ex_n24_068",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione rainproofs glasses."
+    },
+    {
+      "questionID": "ex_n24_069",
+      "fields": [
+        "source"
+      ],
+      "decision": "Match to needle exercise."
+    },
+    {
+      "questionID": "ex_n24_070",
+      "fields": [
+        "source"
+      ],
+      "decision": "Desk to pig demonstration."
+    },
+    {
+      "questionID": "ex_n24_071",
+      "fields": [
+        "source"
+      ],
+      "decision": "Draco ferret transformation."
+    },
+    {
+      "questionID": "ex_n24_072",
+      "fields": [
+        "source"
+      ],
+      "decision": "Trevor larval stage."
+    },
+    {
+      "questionID": "ex_n24_074",
+      "fields": [
+        "source"
+      ],
+      "decision": "Teddy inherited ability."
+    },
+    {
+      "questionID": "ex_n24_075",
+      "fields": [
+        "source"
+      ],
+      "decision": "Bill rare steak preference."
+    },
+    {
+      "questionID": "ex_n24_076",
+      "fields": [
+        "source"
+      ],
+      "decision": "Tonks emotion and ability."
+    },
+    {
+      "questionID": "ex_n24_078",
+      "fields": [
+        "source"
+      ],
+      "decision": "Crouch body concealment."
+    },
+    {
+      "questionID": "ex_n24_079",
+      "fields": [
+        "source"
+      ],
+      "decision": "Mouldy bread attempt."
+    },
+    {
+      "questionID": "ex_n24_080",
+      "fields": [
+        "source"
+      ],
+      "decision": "Wine gums proposed switch."
+    },
+    {
+      "questionID": "ex_n24_082",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Untransfiguration reverses form; careers advice."
+    },
+    {
+      "questionID": "ex_n24_106",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Doxy black hair also described during cleaning."
+    },
+    {
+      "questionID": "ex_n24_107",
+      "fields": [
+        "source"
+      ],
+      "decision": "Astronomy timetable."
+    },
+    {
+      "questionID": "ex_n24_108",
+      "fields": [
+        "source"
+      ],
+      "decision": "First-year greenhouse only identified retrospectively here."
+    },
+    {
+      "questionID": "ex_n24_109",
+      "fields": [
+        "source"
+      ],
+      "decision": "Astronomy exam time."
+    },
+    {
+      "questionID": "ex_n24_110",
+      "fields": [
+        "source"
+      ],
+      "decision": "Harry Potions result."
+    },
+    {
+      "questionID": "ex_n24_111",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hermione Defence result."
+    },
+    {
+      "questionID": "ex_n24_112",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ron Apparition test eyebrow."
+    },
+    {
+      "questionID": "ex_n24_113",
+      "fields": [
+        "source"
+      ],
+      "decision": "Auror entry qualifications."
+    },
+    {
+      "questionID": "ex_n24_114",
+      "fields": [
+        "source"
+      ],
+      "decision": "Auror training duration."
+    },
+    {
+      "questionID": "ex_n24_115",
+      "fields": [
+        "source"
+      ],
+      "decision": "Divination exam equipment."
+    },
+    {
+      "questionID": "ex_n24_116",
+      "fields": [
+        "source"
+      ],
+      "decision": "Defence obstacle course."
+    },
+    {
+      "questionID": "ex_n24_117",
+      "fields": [
+        "text",
+        "source"
+      ],
+      "decision": "Hermione drops Divination; specify class walkout to distinguish Muggle Studies later."
+    },
+    {
+      "questionID": "ex_n24_118",
+      "fields": [
+        "source"
+      ],
+      "decision": "Vector Arithmancy."
+    },
+    {
+      "questionID": "ex_n24_119",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sinistra Astronomy homework; distractors all present."
+    },
+    {
+      "questionID": "ex_n24_120",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Kettleburn predecessor; replace later Merrythought."
+    },
+    {
+      "questionID": "ex_n24_121",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Dursley false school; replace later hospital reference."
+    },
+    {
+      "questionID": "ex_n24_122",
+      "fields": [
+        "source"
+      ],
+      "decision": "Slinkhard textbook."
+    },
+    {
+      "questionID": "ex_n24_123",
+      "fields": [
+        "source"
+      ],
+      "decision": "Charms required reading."
+    },
+    {
+      "questionID": "ex_n24_124",
+      "fields": [
+        "source"
+      ],
+      "decision": "Compulsory school attendance."
+    },
+    {
+      "questionID": "ex_n24_125",
+      "fields": [
+        "source"
+      ],
+      "decision": "Exam quills; generic charms not later revelations."
+    },
+    {
+      "questionID": "ex_n24_126",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ernie revision hours."
+    },
+    {
+      "questionID": "ex_n24_137",
+      "fields": [
+        "source"
+      ],
+      "decision": "Wendelin number in novel explicitly distinguished."
+    },
+    {
+      "questionID": "ex_n24_138",
+      "fields": [
+        "source"
+      ],
+      "decision": "Hearing defence witnesses."
+    },
+    {
+      "questionID": "ex_n24_139",
+      "fields": [
+        "source"
+      ],
+      "decision": "Kingsley Prime Minister protection."
+    },
+    {
+      "questionID": "ex_n24_140",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "SPEW acronym; remove Elder Wand distractor."
+    },
+    {
+      "questionID": "ex_n24_141",
+      "fields": [
+        "source"
+      ],
+      "decision": "Paper memo replacement reason."
+    },
+    {
+      "questionID": "ex_n24_142",
+      "fields": [
+        "source"
+      ],
+      "decision": "Wizarding adulthood."
+    },
+    {
+      "questionID": "ex_n24_143",
+      "fields": [
+        "source"
+      ],
+      "decision": "Detection cannot identify household caster."
+    },
+    {
+      "questionID": "ex_n24_144",
+      "fields": [
+        "source"
+      ],
+      "decision": "Unforgivable penalty."
+    },
+    {
+      "questionID": "ex_n24_145",
+      "fields": [
+        "source"
+      ],
+      "decision": "Scrimgeour previous office."
+    },
+    {
+      "questionID": "ex_n24_146",
+      "fields": [
+        "source"
+      ],
+      "decision": "Obliviators at campsite."
+    },
+    {
+      "questionID": "ex_n24_151",
+      "fields": [
+        "source"
+      ],
+      "decision": "Decoy Detonator purpose."
+    },
+    {
+      "questionID": "ex_n24_152",
+      "fields": [
+        "source"
+      ],
+      "decision": "Foe-Glass image proximity."
+    },
+    {
+      "questionID": "ex_n24_153",
+      "fields": [
+        "source"
+      ],
+      "decision": "Probity Probe detection."
+    },
+    {
+      "questionID": "ex_n24_154",
+      "fields": [
+        "source"
+      ],
+      "decision": "Revealer appearance."
+    },
+    {
+      "questionID": "ex_n24_155",
+      "fields": [
+        "source"
+      ],
+      "decision": "Clanker conditioning."
+    },
+    {
+      "questionID": "ex_n24_156",
+      "fields": [
+        "source"
+      ],
+      "decision": "Mokeskin owner retrieval."
+    },
+    {
+      "questionID": "ex_n24_157",
+      "fields": [
+        "source"
+      ],
+      "decision": "Kitchen pear opening."
+    },
+    {
+      "questionID": "ex_n24_158",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ravenclaw question entry."
+    },
+    {
+      "questionID": "ex_n24_159",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ministry telephone code."
+    },
+    {
+      "questionID": "ex_n24_160",
+      "fields": [
+        "source"
+      ],
+      "decision": "Gaunt location."
+    },
+    {
+      "questionID": "ex_n24_161",
+      "fields": [
+        "source"
+      ],
+      "decision": "Potter memorial transformation."
+    },
+    {
+      "questionID": "ex_n24_162",
+      "fields": [
+        "source"
+      ],
+      "decision": "Courtroom number."
+    },
+    {
+      "questionID": "ex_n24_164",
+      "fields": [
+        "source"
+      ],
+      "decision": "Krum castle description."
+    },
+    {
+      "questionID": "ex_n24_171",
+      "fields": [
+        "source"
+      ],
+      "decision": "Wronski Feint observed."
+    },
+    {
+      "questionID": "ex_n24_177",
+      "fields": [
+        "source"
+      ],
+      "decision": "Fleur dragon."
+    },
+    {
+      "questionID": "ex_n24_178",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Krum dragon; remove companion-only dragon distractors."
+    },
+    {
+      "questionID": "ex_n24_179",
+      "fields": [
+        "source"
+      ],
+      "decision": "World Cup exact score."
+    },
+    {
+      "questionID": "ex_n24_180",
+      "fields": [
+        "explanation",
+        "source"
+      ],
+      "decision": "World Cup referee; repair encoding."
+    },
+    {
+      "questionID": "ex_n24_181",
+      "fields": [
+        "source"
+      ],
+      "decision": "Thewlis Lupin casting."
+    },
+    {
+      "questionID": "ex_n24_182",
+      "fields": [
+        "source"
+      ],
+      "decision": "Thompson Trelawney casting."
+    },
+    {
+      "questionID": "ex_n24_183",
+      "fields": [
+        "source"
+      ],
+      "decision": "French portrait casting film specified."
+    },
+    {
+      "questionID": "ex_n24_184",
+      "fields": [
+        "answers",
+        "explanation",
+        "source"
+      ],
+      "decision": "Tavare innkeeper casting; repair accent encoding."
+    },
+    {
+      "questionID": "ex_n24_185",
+      "fields": [
+        "source"
+      ],
+      "decision": "Henderson Myrtle casting."
+    },
+    {
+      "questionID": "ex_n24_186",
+      "fields": [
+        "source"
+      ],
+      "decision": "Jones Dobby English voice."
+    },
+    {
+      "questionID": "ex_n24_187",
+      "fields": [
+        "source"
+      ],
+      "decision": "Glover Aragog English voice."
+    },
+    {
+      "questionID": "ex_n24_188",
+      "fields": [
+        "source"
+      ],
+      "decision": "Jones Pomfrey casting."
+    },
+    {
+      "questionID": "ex_n24_189",
+      "fields": [
+        "source"
+      ],
+      "decision": "Richardson Rita casting."
+    },
+    {
+      "questionID": "ex_n24_190",
+      "fields": [
+        "source"
+      ],
+      "decision": "Doyle Goblet score composer."
+    },
+    {
+      "questionID": "ex_n24_191",
+      "fields": [
+        "answers",
+        "source"
+      ],
+      "decision": "Bjelac Karkaroff casting; repair distractor accent encoding."
+    },
+    {
+      "questionID": "ex_n24_192",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ianevski Krum casting."
+    },
+    {
+      "questionID": "ex_n24_193",
+      "fields": [
+        "source"
+      ],
+      "decision": "O'Hara Runcorn casting."
+    },
+    {
+      "questionID": "ex_n24_194",
+      "fields": [
+        "source"
+      ],
+      "decision": "Day editing credit film specified."
+    },
+    {
+      "questionID": "ex_n24_195",
+      "fields": [
+        "source"
+      ],
+      "decision": "Weir casting credit film specified."
+    },
+    {
+      "questionID": "ex_n24_196",
+      "fields": [
+        "source"
+      ],
+      "decision": "Serra cinematography credit film specified."
+    },
+    {
+      "questionID": "ex_p008",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Peppermint euphoria adjustment."
+    },
+    {
+      "questionID": "ex_p009",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Armadillo bile recipe."
+    },
+    {
+      "questionID": "ex_p010",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Rat spleen ingredient."
+    },
+    {
+      "questionID": "ex_p011",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Harry omits hellebore."
+    },
+    {
+      "questionID": "ex_p012",
+      "fields": [
+        "text",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Puffer-fish eyes preparation in lesson."
+    },
+    {
+      "questionID": "ex_p013",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Fleur tends Griphook."
+    },
+    {
+      "questionID": "ex_p014",
+      "fields": [
+        "text",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Snape three-drop threat; remove supplementary resistance claim."
+    },
+    {
+      "questionID": "ex_p015",
+      "fields": [
+        "text",
+        "answers",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Abyssinian Shrivelfigs pruned in Herbology."
+    },
+    {
+      "questionID": "ex_p016",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Geranium exam bite."
+    },
+    {
+      "questionID": "ex_p017",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Flitterbloom confusion; remove later Gurdyroot distractor."
+    },
+    {
+      "questionID": "ex_p018",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Bubotuber acne treatment."
+    },
+    {
+      "questionID": "ex_p019",
+      "fields": [
+        "text",
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Tentacula seeds bought for Snackboxes."
+    },
+    {
+      "questionID": "ex_p021",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Lee passes Murtlap remedy to twins; chapter confirmed against Lexicon OP25 cross-reference to OP26."
+    },
+    {
+      "questionID": "ex_p023",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Broken Invigoration sample."
+    },
+    {
+      "questionID": "ex_q021",
+      "fields": [
+        "answers"
+      ],
+      "decision": "2014 Albus favourite; repair Flores accent."
+    },
+    {
+      "questionID": "ex_q022",
+      "fields": [
+        "answers",
+        "explanation"
+      ],
+      "decision": "2014 final score; repair punctuation."
+    },
+    {
+      "questionID": "ex_s035",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Bedazzling Hex cloak explanation."
+    },
+    {
+      "questionID": "ex_s036",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hogsmeade alarm charm."
+    },
+    {
+      "questionID": "ex_s038",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sirius bedroom sticking charms."
+    },
+    {
+      "questionID": "ex_s039",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Canary attack direction distinct from conjuring."
+    },
+    {
+      "questionID": "ex_p029",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Salamander blood instead of juice."
+    },
+    {
+      "questionID": "ex_p030",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hagrid scale-rot treatment verified."
+    },
+    {
+      "questionID": "ex_p031",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Snargaluff reference book."
+    },
+    {
+      "questionID": "ex_p032",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Pod tubers appearance."
+    },
+    {
+      "questionID": "ex_p033",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hannah Calming Draught."
+    },
+    {
+      "questionID": "ex_p037",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Bouncing Bulb injury; remove later plants."
+    },
+    {
+      "questionID": "ex_t032",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Mouse exam transformation."
+    },
+    {
+      "questionID": "ex_t033",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Beetle to button exercise."
+    },
+    {
+      "questionID": "ex_t034",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Iguana exam Vanishing."
+    },
+    {
+      "questionID": "ex_t035",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hannah ferret flamingos."
+    },
+    {
+      "questionID": "ex_t036",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Seamus silenced banshee; remove unrelated screenplay source."
+    },
+    {
+      "questionID": "ex_t037",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dean mousetrap Boggart."
+    },
+    {
+      "questionID": "ex_t038",
+      "fields": [
+        "explanation",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Parvati mummy reversal; omit film comparison in explanation."
+    },
+    {
+      "questionID": "ex_t040",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Menagerie rabbit top hat; remove unrelated Beedle source."
+    },
+    {
+      "questionID": "ex_t043",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Prime Minister teacup gerbil."
+    },
+    {
+      "questionID": "ex_t044",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Cedric Labrador breed distinct from object transformed."
+    },
+    {
+      "questionID": "ex_t045",
+      "fields": [
+        "source"
+      ],
+      "decision": "Krum partial shark extent."
+    },
+    {
+      "questionID": "ex_t047",
+      "fields": [
+        "source"
+      ],
+      "decision": "Ringlet nose hair example."
+    },
+    {
+      "questionID": "ex_s040",
+      "fields": [
+        "source"
+      ],
+      "decision": "Flitwick accidental Banishing landing."
+    },
+    {
+      "questionID": "ex_e009",
+      "fields": [
+        "source"
+      ],
+      "decision": "Library lamps time."
+    },
+    {
+      "questionID": "ex_s018",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Portrait blindfold."
+    },
+    {
+      "questionID": "ex_s019",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Ron handkerchief cleaning."
+    },
+    {
+      "questionID": "ex_s020",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Christmas tree moving spell; replace later Descendo."
+    },
+    {
+      "questionID": "ex_s021",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Snape transport spell; replace later Levicorpus."
+    },
+    {
+      "questionID": "ex_s022",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Peeves gum spell; replace later Relashio."
+    },
+    {
+      "questionID": "ex_s023",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Tent assembly incantation."
+    },
+    {
+      "questionID": "ex_s024",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Rowle cafe table explosion."
+    },
+    {
+      "questionID": "ex_s025",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Sidecar Blasting Curse."
+    },
+    {
+      "questionID": "ex_s026",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Attic hatch spell."
+    },
+    {
+      "questionID": "ex_s027",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Gringotts passage Gouging Spell."
+    },
+    {
+      "questionID": "ex_s028",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Muffliato buzzing."
+    },
+    {
+      "questionID": "ex_s029",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Arthur indoor rain advice."
+    },
+    {
+      "questionID": "ex_s030",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Human presence check."
+    },
+    {
+      "questionID": "ex_s031",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Dungbomb door test."
+    },
+    {
+      "questionID": "ex_s032",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Hedwig cage cleaning; replace later Tergeo."
+    },
+    {
+      "questionID": "ex_s033",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "One-eyed witch opening; replace later Descendo."
+    },
+    {
+      "questionID": "ex_s034",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Finite ends dancing legs; replace later Liberacorpus."
+    },
+    {
+      "questionID": "ex_p026",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Belby airway spell."
+    },
+    {
+      "questionID": "ex_p027",
+      "fields": [
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Demelza mouth healing."
+    },
+    {
+      "questionID": "ex_p028",
+      "fields": [
+        "answers",
+        "source",
+        "sourceURL"
+      ],
+      "decision": "Poison ingredient analysis; replace later Gouging Spell name."
+    }
+  ],
+  "editorialNotes": [
+    "All 1500 entries individually reviewed including answers, explanations and source scope; no category was inferred by keyword.",
+    "Whole Series includes cross-book knowledge, series bibliography and official supplementary lore not contained in a single main novel.",
+    "Movies includes the existing Fantastic Beasts film questions; original IDs and difficulty are retained.",
+    "Reviewed 16 same-answer and 335 weighted prompt-similarity candidate pairs. Different characters, properties and events are distinct facts, not automatically duplicates.",
+    "Original bank frozen for reconciliation; existing attempts retain their own content snapshots.",
+    "External reference pages may contain wider-series spoilers; only the selected book content is presented in play."
+  ]
+}

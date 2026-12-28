@@ -36,6 +36,8 @@ jobs:
       - if: matrix.stage == 'unit'
         run: python3 Scripts/exam_bank.py --check
       - if: matrix.stage == 'unit'
+        run: python3 Scripts/build_library_bank.py --check
+      - if: matrix.stage == 'unit'
         run: python3 -m unittest discover -s Scripts -p 'test_*.py' -v
       - run: brew install xcodegen
       - env:

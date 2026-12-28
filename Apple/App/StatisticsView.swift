@@ -5,20 +5,40 @@ struct StatisticsView: View {
     @EnvironmentObject private var store: GameStore
     @EnvironmentObject private var exams: ExamStore
     private var stats: GameStatistics { store.engine?.archive.statistics ?? GameStatistics() }
+    private var progress: PlayerProgress { store.progress }
     @AccessibilityFocusState private var heading: Bool
     var body: some View {
         NavigationStack {
             List {
                 Text("Statistics").font(.title2.bold()).foregroundStyle(Palette.gold)
                     .accessibilityAddTraits(.isHeader).accessibilityIdentifier("tabHeading").accessibilityFocused($heading)
+                Section("Your progress") {
+                    accuracy("Overall accuracy", record: progress.overall.answers).accessibilityIdentifier("overallAccuracy")
+                    summary("Answers", "\(progress.overall.answers.answered) answered. \(progress.overall.answers.correct) correct. \(progress.overall.answers.answered - progress.overall.answers.correct) incorrect.")
+                    summary("Consecutive correct answers", "Current: \(progress.overall.currentStreak). Longest: \(progress.overall.bestStreak).")
+                    let days = progress.overall.dailyStreak()
+                    summary("Daily playing streak", "Current: \(days.current) days. Longest: \(days.longest) days.")
+                    summary("Learning achievements", "\(progress.mastered) questions mastered. \(progress.practice) ready for more practice.")
+                    Text("Master a question with two consecutive correct answers across Classic and Study. A wrong answer marks it for practice. Daily streaks and mastery are recorded from this update; earlier totals are retained. Exams have separate records.").font(.caption)
+                }.listRowBackground(Palette.panel)
+                Section("Unlimited Study") {
+                    accuracy("Study accuracy", record: progress.study.answers)
+                    summary("Sessions completed", "\(progress.studySessionsCompleted)")
+                    summary("Study answer streak", "Current: \(progress.study.currentStreak). Longest: \(progress.study.bestStreak).")
+                    let days = progress.study.dailyStreak()
+                    summary("Study daily streak", "Current: \(days.current) days. Longest: \(days.longest) days.")
+                }.listRowBackground(Palette.panel)
                 Section("Classic record") {
                     classicAccuracy
                     summary("Games and wins", "\(stats.gamesStarted) started. \(stats.gamesFinished) finished. \(stats.gamesWon) won.")
                     summary("Prizes", "Highest prize reached: \(galleons(store.highScore)). Highest prize banked: \(galleons(stats.bestBanked)).")
                     summary("Answer streaks", "Current: \(stats.currentStreak). Best: \(stats.bestStreak).")
+                    summary("Winning streak", "Current: \(stats.currentWinningStreak ?? 0). Longest since this update: \(stats.longestWinningStreak ?? 0).")
+                    let days = progress.classic.dailyStreak()
+                    summary("Classic daily streak", "Current: \(days.current) days. Longest: \(days.longest) days.")
                     NavigationLink("Classic Details: Lifelines and Prize Levels") {
                         TabContent(title: "Classic Details") {
-                            Text("Records begin with the statistics update; earlier games are not guessed. Highest prize reached retains your older record. A prize is banked when you win, lose or walk away. Closed and restarted games are not finished. Streaks continue across games and end with an incorrect answer.")
+                            Text("Records begin with the statistics update; earlier games are not guessed. Highest prize reached retains your older record. A prize is banked when you win, lose or walk away. Closing saves a game; restarting abandons it without banking a prize. Correct-answer streaks continue across games and end with an incorrect answer. Restarting an unfinished game ends a Classic winning streak.")
                             Section("Lifelines") {
                                 summary("Total used", "\(stats.lifelinesUsed)")
                                 ForEach(Lifeline.allCases) { line in summary(line.name, "\(stats.lifelines[line.rawValue, default: 0])") }
@@ -31,7 +51,27 @@ struct StatisticsView: View {
                         }
                     }
                 }.listRowBackground(Palette.panel)
-                Section("Topic performance") {
+                Section("Books and movies") {
+                    ForEach(LibraryCategory.allCases) { category in
+                        let classic = progress.classic.categories[category, default: AnswerRecord()]
+                        let study = progress.study.categories[category, default: AnswerRecord()]
+                        let combined = AnswerRecord(answered: classic.answered + study.answered, correct: classic.correct + study.correct)
+                        NavigationLink {
+                            TabContent(title: category.name) {
+                                accuracy("Classic", record: classic)
+                                accuracy("Unlimited Study", record: study)
+                            }
+                        } label: { accuracy(category.name, record: combined) }
+                            .accessibilityIdentifier("libraryStats-\(category.rawValue)")
+                    }
+                    let classified = progress.classic.categories.values.reduce(0) { $0 + $1.answered }
+                    if classified < stats.answers.answered {
+                        summary("Earlier Classic answers", "\(stats.answers.answered - classified) answers predate book tracking. They remain in Classic and overall totals; their book categories cannot be reconstructed reliably.")
+                    }
+                }.listRowBackground(Palette.panel)
+                NavigationLink("Earlier Topic Records and Subject Breakdown") {
+                    List {
+                Section("Earlier topics and subjects") {
                     let topics = TopicPerformance.grouped(stats.categories)
                     ForEach(ExamSubject.allCases) { subject in
                         accuracy(subject.name, record: topics.subjects[subject, default: AnswerRecord()])
@@ -50,6 +90,8 @@ struct StatisticsView: View {
                         }.accessibilityIdentifier("earlierTopics")
                     }
                 }.listRowBackground(Palette.panel)
+                    }.examStyle().navigationTitle("Topic Records")
+                }.listRowBackground(Palette.panel).accessibilityIdentifier("topicRecords")
                 Section("Exam results") {
                     Text("Best results on this device. Exam marks are separate from Classic records.").font(.caption)
                     ForEach(ExamSubject.allCases) { subject in

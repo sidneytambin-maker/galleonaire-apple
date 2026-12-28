@@ -1,0 +1,1893 @@
+{
+  "ga_01_03": {
+    "answers": [
+      "Marbles",
+      "Draughts",
+      "Wizard chess",
+      "Quidditch"
+    ]
+  },
+  "ga_01_04": {
+    "answers": [
+      "Gringotts platform",
+      "Hogsmeade station",
+      "Platform nine and three quarters",
+      "The Leaky Cauldron's courtyard"
+    ]
+  },
+  "ga_01_06": {
+    "answers": [
+      "Ministry Metro",
+      "London Flyer",
+      "Castle Express",
+      "Hogwarts Express"
+    ]
+  },
+  "ga_01_07": {
+    "answers": [
+      "Dean Thomas",
+      "Seamus Finnigan",
+      "Ron Weasley",
+      "Oliver Wood"
+    ]
+  },
+  "ga_01_08": {
+    "answers": [
+      "A silver whistle",
+      "A golden key",
+      "A Remembrall",
+      "An Invisibility Cloak"
+    ]
+  },
+  "ga_01_09": {
+    "answers": [
+      "Eeylops Owl Emporium",
+      "Flourish and Blotts",
+      "Madam Malkin's",
+      "Ollivanders"
+    ]
+  },
+  "ga_01_11": {
+    "answers": [
+      "Molly Weasley",
+      "Petunia Dursley",
+      "Minerva McGonagall",
+      "Poppy Pomfrey"
+    ],
+    "explanation": "Molly Weasley is Ron's mother. Her name is used during Harry's visit to the Burrow."
+  },
+  "ga_01_12": {
+    "answers": [
+      "Willow Lane",
+      "Oak Avenue",
+      "Elm Street",
+      "Privet Drive"
+    ]
+  },
+  "ga_01_13": {
+    "answers": [
+      "Abbott",
+      "Granger",
+      "Patil",
+      "Brown"
+    ]
+  },
+  "ga_01_17": {
+    "answers": [
+      "Severus Snape",
+      "Minerva McGonagall",
+      "Filius Flitwick",
+      "Albus Dumbledore"
+    ]
+  },
+  "ga_01_22": {
+    "answers": [
+      "Wizards",
+      "Goblins",
+      "Muggles",
+      "Prefects"
+    ]
+  },
+  "ga_01_25": {
+    "answers": [
+      "James",
+      "Albus",
+      "Argus",
+      "Vernon"
+    ]
+  },
+  "ga_01_26": {
+    "answers": [
+      "Minerva",
+      "Petunia",
+      "Poppy",
+      "Lily"
+    ]
+  },
+  "ga_01_27": {
+    "answers": [
+      "The Rookery",
+      "The Burrow",
+      "The Hollow",
+      "The Orchard"
+    ]
+  },
+  "ga_01_28": {
+    "answers": [
+      "Locomotor Mortis",
+      "Alohomora",
+      "Wingardium Leviosa",
+      "Petrificus Totalus"
+    ]
+  },
+  "ga_01_32": {
+    "answers": [
+      "The Chosen Prefect",
+      "The Boy Who Lived",
+      "The Bloody Baron",
+      "The Wand Keeper"
+    ]
+  },
+  "ga_01_37": {
+    "text": "At Harry's first Hogwarts Christmas, what does Mrs Weasley send him that she knitted herself?",
+    "explanation": "Mrs Weasley sends Harry a hand-knitted jumper, including him in the family's Christmas gifts."
+  },
+  "ga_01_38": {
+    "answers": [
+      "Gilderoy",
+      "Albus",
+      "Argus",
+      "Arthur"
+    ]
+  },
+  "ga_01_40": {
+    "answers": [
+      "Fluffy",
+      "Mrs Norris",
+      "Hedwig",
+      "Trevor"
+    ]
+  },
+  "ga_01_42": {
+    "answers": [
+      "Vernon",
+      "Albus",
+      "James",
+      "Sirius"
+    ]
+  },
+  "ga_01_43": {
+    "answers": [
+      "Marge",
+      "Minerva",
+      "Petunia",
+      "Poppy"
+    ]
+  },
+  "ga_01_49": {
+    "answers": [
+      "Nimbus Two Thousand",
+      "Nimbus One Thousand",
+      "Shooting Star",
+      "Comet Two Sixty"
+    ]
+  },
+  "ga_01_53": {
+    "text": "Which of these animals appears on the Hogwarts crest described on Harry's first school letter?",
+    "explanation": "The letter's crest includes a lion, an eagle, a badger and a snake around the letter H."
+  },
+  "ga_01_58": {
+    "answers": [
+      "You-Know-Who",
+      "The Dark Baron",
+      "The Wand Keeper",
+      "The Fat Friar"
+    ]
+  },
+  "ga_01_62": {
+    "answers": [
+      "Severus Snape",
+      "Quirinus Quirrell",
+      "Argus Filch",
+      "Voldemort"
+    ]
+  },
+  "ga_02_01": {
+    "answers": [
+      "Hannah",
+      "Susan",
+      "Ginny",
+      "Lavender"
+    ]
+  },
+  "ga_02_02": {
+    "answers": [
+      "Pomona Sprout",
+      "Filius Flitwick",
+      "Minerva McGonagall",
+      "Severus Snape"
+    ]
+  },
+  "ga_02_06": {
+    "answers": [
+      "Madam Hooch",
+      "Professor Sprout",
+      "Professor Flitwick",
+      "Professor McGonagall"
+    ]
+  },
+  "ga_02_07": {
+    "answers": [
+      "Dragon",
+      "Giant squid",
+      "Three-headed dog",
+      "Unicorn"
+    ]
+  },
+  "ga_02_08": {
+    "answers": [
+      "Chocolate Frogs",
+      "Pumpkin Pasties",
+      "Liquorice Wands",
+      "Cauldron Cakes"
+    ]
+  },
+  "ga_02_11": {
+    "answers": [
+      "Dudley Dursley",
+      "Neville Longbottom",
+      "Dean Thomas",
+      "Seamus Finnigan"
+    ]
+  },
+  "ga_02_13": {
+    "answers": [
+      "Fang",
+      "Scabbers",
+      "Trevor",
+      "Hedwig"
+    ]
+  },
+  "ga_02_17": {
+    "answers": [
+      "Quaffle",
+      "Golden Snitch",
+      "Remembrall",
+      "Bludger"
+    ]
+  },
+  "ga_02_18": {
+    "text": "Who is the Hogwarts caretaker during Harry's first year?",
+    "answers": [
+      "Argus Filch",
+      "Rubeus Hagrid",
+      "Dedalus Diggle",
+      "Filius Flitwick"
+    ]
+  },
+  "ga_02_32": {
+    "answers": [
+      "Wizard Chess",
+      "Draughts",
+      "Marbles",
+      "Quidditch"
+    ]
+  },
+  "ga_02_40": {
+    "answers": [
+      "Ghost",
+      "Goblin",
+      "Poltergeist",
+      "Centaur"
+    ]
+  },
+  "ga_02_44": {
+    "answers": [
+      "The Fat Lady",
+      "A painted knight",
+      "A painted mermaid",
+      "A painted monk"
+    ]
+  },
+  "ga_02_45": {
+    "answers": [
+      "Neville Longbottom",
+      "Justin Finch-Fletchley",
+      "Colin Creevey",
+      "Ernie Macmillan"
+    ]
+  },
+  "ga_02_47": {
+    "answers": [
+      "Cornish pixies",
+      "Garden gnomes",
+      "Bats",
+      "Spiders"
+    ]
+  },
+  "ga_02_48": {
+    "answers": [
+      "Devil's Snare",
+      "Stinging nettles",
+      "Venus flytrap",
+      "Poison ivy"
+    ]
+  },
+  "ga_02_59": {
+    "answers": [
+      "Gnomes",
+      "Pixies",
+      "Rats",
+      "Spiders"
+    ]
+  },
+  "ga_02_64": {
+    "text": "Who sends Harry signed permission to visit Hogsmeade at the end of Prisoner of Azkaban?",
+    "answers": [
+      "Vernon Dursley",
+      "Remus Lupin",
+      "Sirius Black",
+      "Cornelius Fudge"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sirius sends his permission as Harry's godfather.",
+    "factKey": "sirius.hogsmeade.permission"
+  },
+  "ga_03_06": {
+    "answers": [
+      "Wingardium Leviosa",
+      "Alohomora",
+      "Petrificus Totalus",
+      "Locomotor Mortis"
+    ]
+  },
+  "ga_03_07": {
+    "answers": [
+      "A silver whistle",
+      "Remembrall",
+      "A pocket sundial",
+      "A golden compass"
+    ]
+  },
+  "ga_03_11": {
+    "answers": [
+      "Transfiguration",
+      "Charms",
+      "Herbology",
+      "Astronomy"
+    ]
+  },
+  "ga_03_13": {
+    "answers": [
+      "Terrier",
+      "Boarhound",
+      "Collie",
+      "Spaniel"
+    ]
+  },
+  "ga_03_14": {
+    "answers": [
+      "Professor Flitwick",
+      "Professor Sprout",
+      "Severus Snape",
+      "Professor Binns"
+    ],
+    "text": "Who is head of Slytherin house during Harry's first year?"
+  },
+  "ga_03_17": {
+    "answers": [
+      "Professor McGonagall",
+      "Professor Flitwick",
+      "Professor Sprout",
+      "Professor Binns"
+    ]
+  },
+  "ga_03_25": {
+    "answers": [
+      "Floo Powder",
+      "Flour",
+      "Baking powder",
+      "Chalk dust"
+    ]
+  },
+  "ga_03_27": {
+    "answers": [
+      "Ralph",
+      "Richard",
+      "Robert",
+      "Rubeus"
+    ]
+  },
+  "ga_03_31": {
+    "answers": [
+      "Chudley Cannons",
+      "Ottery Owls",
+      "London Lions",
+      "Hogwarts Harriers"
+    ]
+  },
+  "ga_03_32": {
+    "answers": [
+      "Unicorn hair",
+      "Dragon heartstring",
+      "Fairy dust",
+      "Phoenix feather"
+    ]
+  },
+  "ga_03_36": {
+    "answers": [
+      "Pure-blood",
+      "Muggle-born",
+      "Squib",
+      "Ghost"
+    ]
+  },
+  "ga_03_47": {
+    "answers": [
+      "Ernie Prang",
+      "Stan Shunpike",
+      "Tom",
+      "Madam Rosmerta"
+    ]
+  },
+  "ga_03_49": {
+    "answers": [
+      "Madam Malkin's",
+      "Ollivanders",
+      "Eeylops Owl Emporium",
+      "Flourish and Blotts"
+    ]
+  },
+  "ga_03_59": {
+    "answers": [
+      "Magical Theory",
+      "Moste Potente Potions",
+      "Magical Drafts and Potions",
+      "One Thousand Magical Herbs and Fungi"
+    ]
+  },
+  "ga_04_01": {
+    "answers": [
+      "Remembrall",
+      "Time-Turner",
+      "Sneakoscope",
+      "Pensieve"
+    ]
+  },
+  "ga_04_02": {
+    "answers": [
+      "A dragon",
+      "A centaur",
+      "A Hippogriff",
+      "A phoenix"
+    ]
+  },
+  "ga_04_03": {
+    "answers": [
+      "Alohomora",
+      "Rictusempra",
+      "Wingardium Leviosa",
+      "Lumos"
+    ]
+  },
+  "ga_04_04": {
+    "answers": [
+      "Ottery St Catchpole",
+      "Godric's Hollow",
+      "Little Whinging",
+      "Hogsmeade"
+    ]
+  },
+  "ga_04_09": {
+    "answers": [
+      "Number twelve Grimmauld Place",
+      "Hogwarts",
+      "The Burrow",
+      "The Hog's Head"
+    ]
+  },
+  "ga_03_16": {
+    "explanation": "The Gringotts journey in Deathly Hallows identifies the Leaky Cauldron's location on Charing Cross Road."
+  },
+  "ga_03_18": {
+    "answers": [
+      "Shouts Molly's message",
+      "Turns into a frog",
+      "Displays a silent written message",
+      "Unlocks the dormitory"
+    ]
+  },
+  "ga_03_21": {
+    "text": "In Philosopher's Stone, what colour are Harry's eyes?",
+    "explanation": "Harry is described as having bright green eyes."
+  },
+  "ga_03_55": {
+    "text": "In the first book, Harry Potter and the Philosopher's Stone, what colour is the first Christmas jumper Mrs Weasley sends Harry?"
+  },
+  "ga_04_11": {
+    "answers": [
+      "Durmstrang",
+      "Beauxbatons",
+      "Hogwarts",
+      "St Brutus's"
+    ]
+  },
+  "ga_04_12": {
+    "answers": [
+      "Durmstrang",
+      "Hogwarts",
+      "St Brutus's",
+      "Beauxbatons"
+    ]
+  },
+  "ga_04_16": {
+    "answers": [
+      "Expelliarmus",
+      "Alohomora",
+      "Wingardium Leviosa",
+      "Rictusempra"
+    ]
+  },
+  "ga_04_17": {
+    "answers": [
+      "Remembrall",
+      "Invisibility Cloak",
+      "Sorting Hat",
+      "Mirror of Erised"
+    ]
+  },
+  "ga_04_21": {
+    "answers": [
+      "Apparition",
+      "Transfiguration",
+      "Arithmancy",
+      "Divination"
+    ]
+  },
+  "ga_04_26": {
+    "answers": [
+      "Ordinary pencil",
+      "Quick-Quotes Quill",
+      "Auto-Answer Quill",
+      "Enchanted chalk"
+    ]
+  },
+  "ga_04_30": {
+    "answers": [
+      "Petrificus Totalus",
+      "Wingardium Leviosa",
+      "Alohomora",
+      "Locomotor Mortis"
+    ]
+  },
+  "ga_04_33": {
+    "answers": [
+      "Muggle",
+      "He is a Squib",
+      "Ghost",
+      "Werewolf"
+    ]
+  },
+  "ga_04_36": {
+    "answers": [
+      "Hogwarts school office",
+      "Misuse of Muggle Artefacts Office",
+      "Gringotts accounts office",
+      "Improper Use of Magic Office"
+    ],
+    "text": "In Chamber of Secrets, which Ministry office does Arthur Weasley run?"
+  },
+  "ga_04_42": {
+    "answers": [
+      "Bill and Fleur's",
+      "Remus and Tonks's",
+      "Percy and Penelope's",
+      "Charlie and Gabrielle's"
+    ]
+  },
+  "ga_04_43": {
+    "answers": [
+      "Bane",
+      "Ronan",
+      "Hagrid",
+      "Firenze"
+    ]
+  },
+  "ga_04_46": {
+    "answers": [
+      "Bertha Jorkins",
+      "Rita Skeeter",
+      "Madam Rosmerta",
+      "Mafalda Hopkirk"
+    ]
+  },
+  "ga_04_49": {
+    "answers": [
+      "The Banshee",
+      "The Shadow Hound",
+      "The Moon Dog",
+      "The Grim"
+    ]
+  },
+  "ga_04_50": {
+    "answers": [
+      "St Brutus's",
+      "St Andrew's",
+      "St Mungo's",
+      "St Mary's"
+    ]
+  },
+  "ga_04_54": {
+    "answers": [
+      "Draco Malfoy",
+      "Nott",
+      "Blaise Zabini",
+      "Pansy Parkinson"
+    ]
+  },
+  "ga_04_55": {
+    "answers": [
+      "His ability as a Seeker",
+      "His knowledge of Potions",
+      "His talent for drawing",
+      "His skill at chess"
+    ]
+  },
+  "ga_04_59": {
+    "answers": [
+      "Susan Bones",
+      "Hannah Abbott",
+      "Penelope Clearwater",
+      "Padma Patil"
+    ]
+  },
+  "ga_04_62": {
+    "answers": [
+      "A troll",
+      "The Giant Squid",
+      "A dragon",
+      "The Whomping Willow"
+    ]
+  },
+  "ga_05_03": {
+    "answers": [
+      "The Fat Friar",
+      "Peeves",
+      "The Bloody Baron",
+      "Nearly Headless Nick"
+    ]
+  },
+  "ga_05_06": {
+    "answers": [
+      "Gringotts",
+      "Azkaban",
+      "The Tower of London",
+      "The Forbidden Fortress"
+    ]
+  },
+  "ga_05_09": {
+    "answers": [
+      "Regulus Black",
+      "Alphard Black",
+      "Lucius Malfoy",
+      "Kreacher"
+    ]
+  },
+  "ga_05_11": {
+    "answers": [
+      "Cornelius Fudge",
+      "Amelia Bones",
+      "Dolores Umbridge",
+      "Barty Crouch senior"
+    ]
+  },
+  "ga_04_32": {
+    "explanation": "Her original wand contains dragon heartstring."
+  },
+  "ga_04_34": {
+    "explanation": "Dumbledore's Chocolate Frog card credits him with discovering twelve uses of dragon's blood."
+  },
+  "ga_04_41": {
+    "text": "In Goblet of Fire, what is the name of Ron's small owl?",
+    "explanation": "Ginny names the little owl Pigwidgeon; Ron often shortens it to Pig."
+  },
+  "ga_05_07": {
+    "explanation": "Gillyweed gives Harry gills and webbed hands and feet for the lake task in Goblet of Fire."
+  },
+  "ga_05_08": {
+    "explanation": "Dumbledore shows Harry the prophecy made by Sybill Trelawney during her interview for the teaching post."
+  },
+  "ga_05_21": {
+    "answers": [
+      "Godric's Hollow",
+      "Hogsmeade",
+      "Little Whinging",
+      "Knockturn Alley"
+    ]
+  },
+  "ga_05_25": {
+    "answers": [
+      "Sherbet lemons",
+      "Liquorice wands",
+      "Chocolate Frogs",
+      "Peppermint humbugs"
+    ],
+    "text": "In the British edition of Philosopher's Stone, which Muggle sweets does Dumbledore offer McGonagall at Privet Drive?"
+  },
+  "ga_05_29": {
+    "answers": [
+      "Professor McGonagall",
+      "Olympe Maxime",
+      "Professor Sprout",
+      "Professor Grubbly-Plank"
+    ]
+  },
+  "ga_05_35": {
+    "answers": [
+      "Shrinking Solution",
+      "Sleeping Draught",
+      "Boil-Cure Potion",
+      "Elixir of Life"
+    ]
+  },
+  "ga_05_36": {
+    "answers": [
+      "Professor Quirrell",
+      "Professor Snape",
+      "Nicolas Flamel",
+      "Professor Flitwick"
+    ]
+  },
+  "ga_05_42": {
+    "answers": [
+      "The Invisibility Cloak",
+      "The Sorting Hat",
+      "A broomstick",
+      "A Remembrall"
+    ]
+  },
+  "ga_05_43": {
+    "answers": [
+      "The Bloody Baron's",
+      "The Fat Friar's",
+      "Moaning Myrtle's",
+      "Nearly Headless Nick's"
+    ]
+  },
+  "ga_05_51": {
+    "answers": [
+      "Vernon",
+      "Tom",
+      "Dedalus",
+      "Algie"
+    ]
+  },
+  "ga_05_52": {
+    "answers": [
+      "Griphook",
+      "Goldgrip",
+      "Stoneclaw",
+      "Silvergrasp"
+    ]
+  },
+  "ga_05_59": {
+    "answers": [
+      "The flying car",
+      "A Hogwarts boat",
+      "Hagrid's motorcycle",
+      "A Hogwarts carriage"
+    ]
+  },
+  "ga_06_04": {
+    "answers": [
+      "Sir Cadogan",
+      "The Fat Friar",
+      "A landscape painting",
+      "The Bloody Baron"
+    ]
+  },
+  "ga_06_05": {
+    "answers": [
+      "Polyjuice Potion",
+      "Pepperup Potion",
+      "Wolfsbane Potion",
+      "Skele-Gro"
+    ]
+  },
+  "ga_06_06": {
+    "answers": [
+      "Ballycastle Bats",
+      "Wimbourne Wasps",
+      "Puddlemere United",
+      "Chudley Cannons"
+    ]
+  },
+  "ga_06_07": {
+    "answers": [
+      "Devil's Snare",
+      "Mandrake",
+      "Knotgrass",
+      "Fluxweed"
+    ]
+  },
+  "ga_06_09": {
+    "answers": [
+      "Bertha Jorkins",
+      "Madam Rosmerta",
+      "His mother",
+      "Winky"
+    ]
+  },
+  "ga_06_11": {
+    "answers": [
+      "Polyjuice Potion",
+      "Pepperup Potion",
+      "Swelling Solution",
+      "Skele-Gro"
+    ]
+  },
+  "ga_06_12": {
+    "answers": [
+      "Owl feather",
+      "Mandrake leaf",
+      "Cat hair",
+      "Boomslang skin"
+    ]
+  },
+  "ga_06_13": {
+    "answers": [
+      "Memory loss",
+      "Werewolf bites",
+      "Ordinary chickenpox",
+      "Petrification"
+    ]
+  },
+  "ga_06_15": {
+    "answers": [
+      "Possesses and manipulates her",
+      "Turns her invisible",
+      "Makes her a Parselmouth",
+      "Gives her a flying broom"
+    ]
+  },
+  "ga_05_15": {
+    "text": "Who is the Slytherin Quidditch captain during Harry's first year?",
+    "explanation": "Marcus Flint captains Slytherin in Harry's first match."
+  },
+  "ga_05_47": {
+    "explanation": "At the end of the Yule Ball, Cedric suggests taking the egg to the prefects' bathroom."
+  },
+  "ga_06_02": {
+    "answers": [
+      "Madam Pince",
+      "Madam Hooch",
+      "Madam Pomfrey",
+      "Professor Sprout"
+    ],
+    "explanation": "Madam Pomfrey looks after Hogwarts' sick and injured pupils."
+  },
+  "ga_06_17": {
+    "answers": [
+      "Bronze lion",
+      "Portrait of a knight",
+      "Golden owl statue",
+      "Stone gargoyle"
+    ],
+    "text": "In Chamber of Secrets, what guards the entrance to Dumbledore's office?"
+  },
+  "ga_06_23": {
+    "answers": [
+      "Astronomy",
+      "Potions",
+      "History of Magic",
+      "Herbology"
+    ],
+    "text": "In Philosopher's Stone, which subject gives Neville a good exam mark despite his poor Potions result?",
+    "explanation": "Neville's good Herbology mark helps him pass his first year."
+  },
+  "ga_06_24": {
+    "answers": [
+      "He is a werewolf",
+      "Animagus",
+      "Ghost",
+      "Boggart"
+    ]
+  },
+  "ga_06_38": {
+    "answers": [
+      "Katie Bell",
+      "Lavender Brown",
+      "Parvati Patil",
+      "Cho Chang"
+    ]
+  },
+  "ga_06_44": {
+    "answers": [
+      "Draco Malfoy",
+      "Crabbe",
+      "Goyle",
+      "Marcus Flint"
+    ]
+  },
+  "ga_06_47": {
+    "answers": [
+      "Expelliarmus",
+      "Rictusempra",
+      "Tarantallegra",
+      "Serpensortia"
+    ]
+  },
+  "ga_07_04": {
+    "answers": [
+      "Dragon",
+      "Unicorn",
+      "Centaur",
+      "Phoenix"
+    ]
+  },
+  "ga_07_07": {
+    "answers": [
+      "Fang",
+      "Fluffy",
+      "Trevor",
+      "Norbert"
+    ]
+  },
+  "ga_07_09": {
+    "answers": [
+      "Witch Weekly",
+      "The Evening Oracle",
+      "The Hogwarts Herald",
+      "The Daily Prophet"
+    ]
+  },
+  "ga_07_16": {
+    "answers": [
+      "Sneakoscope",
+      "Foe-Glass",
+      "Two-way mirror",
+      "Remembrall"
+    ]
+  },
+  "ga_06_20": {
+    "explanation": "Harry's first school book list names Newt Scamander as the author of Fantastic Beasts and Where to Find Them."
+  },
+  "ga_06_28": {
+    "explanation": "The Burrow is near Ottery St Catchpole; the nearby hill is used for the World Cup Portkey."
+  },
+  "ga_06_36": {
+    "explanation": "Ron's replacement wand is made from willow."
+  },
+  "ga_06_37": {
+    "text": "In Half-Blood Prince, which two Quidditch positions does Ginny play for Gryffindor?",
+    "explanation": "Ginny plays Chaser and fills in as Seeker when Harry is in detention."
+  },
+  "ga_06_46": {
+    "text": "In Prisoner of Azkaban, from whose office did Fred and George steal the Marauder's Map?"
+  },
+  "ga_06_48": {
+    "explanation": "The Quibbler publishes Harry's account of Voldemort's return in chapter 26."
+  },
+  "ga_06_55": {
+    "explanation": "Hermione takes a rook's place in the giant chess game."
+  },
+  "ga_06_57": {
+    "explanation": "Hermione takes the restricted ingredients from Snape's private stores during the diversion in chapter 11."
+  },
+  "ga_06_63": {
+    "explanation": "The twins grow long white beards after trying to cross Dumbledore's Age Line in chapter 16."
+  },
+  "ga_06_64": {
+    "explanation": "Padma Patil accompanies Ron to the Yule Ball."
+  },
+  "ga_07_08": {
+    "explanation": "Dobby describes the Come and Go Room and explains how Harry can enter it."
+  },
+  "ga_07_10": {
+    "explanation": "Neville discovers the room in the Order of the Phoenix film."
+  },
+  "ga_07_11": {
+    "text": "In Order of the Phoenix, who challenges Harry to describe Cedric's death at the first defence-group discussion?",
+    "explanation": "Zacharias Smith demands details before agreeing to learn from Harry."
+  },
+  "ga_07_13": {
+    "explanation": "Marietta Edgecombe tells Umbridge about the group in the book."
+  },
+  "ga_07_37": {
+    "answers": [
+      "Riddikulus",
+      "Ferula",
+      "Nox",
+      "Expelliarmus"
+    ]
+  },
+  "ga_07_38": {
+    "answers": [
+      "Quietus",
+      "Sonorus",
+      "Lumos",
+      "Dissendium"
+    ]
+  },
+  "ga_07_41": {
+    "answers": [
+      "Professor Flitwick's",
+      "Professor McGonagall's",
+      "Professor Sprout's",
+      "Professor Snape's"
+    ]
+  },
+  "ga_07_56": {
+    "answers": [
+      "He thinks Harry stole his wand",
+      "He sees Harry set fire to his robes",
+      "He finds Harry reading his diary",
+      "He thinks Harry ordered the snake to attack"
+    ]
+  },
+  "ga_07_57": {
+    "answers": [
+      "Pansy Parkinson's",
+      "Penelope Clearwater's",
+      "Lavender Brown's",
+      "Millicent Bulstrode's"
+    ]
+  },
+  "ga_08_03": {
+    "answers": [
+      "Amelia",
+      "Molly",
+      "Dolores",
+      "Arabella"
+    ]
+  },
+  "ga_08_04": {
+    "answers": [
+      "Hogwarts kitchen elf",
+      "Gringotts goblin",
+      "Winky",
+      "Dobby"
+    ]
+  },
+  "ga_08_07": {
+    "answers": [
+      "Pepperup Potion",
+      "Wolfsbane Potion",
+      "Polyjuice Potion",
+      "Veritaserum"
+    ]
+  },
+  "ga_08_08": {
+    "answers": [
+      "Dean Thomas",
+      "Lee Jordan",
+      "Oliver Wood",
+      "Seamus Finnigan"
+    ]
+  },
+  "ga_07_20": {
+    "explanation": "Cho discloses the group after being given Veritaserum in the Order of the Phoenix film."
+  },
+  "ga_07_21": {
+    "text": "In the Fantastic Beasts films, what kind of creature is Newt's companion Pickett?"
+  },
+  "ga_07_22": {
+    "text": "According to the official profile of Newt's Niffler from the Fantastic Beasts films, what is its name?"
+  },
+  "ga_07_25": {
+    "text": "According to Luna's official character profile, which plant do her distinctive earrings resemble?"
+  },
+  "ga_07_29": {
+    "text": "In Deathly Hallows, which bird represents Ravenclaw?",
+    "explanation": "The Ravenclaw entrance has an eagle-shaped knocker, matching the house's emblem."
+  },
+  "ga_07_32": {
+    "explanation": "Arthur tells the Dursleys that he collects plugs in Goblet of Fire."
+  },
+  "ga_07_58": {
+    "text": "In Prisoner of Azkaban, which pair of subjects is among Hermione's extra classes that Harry and Ron do not take?",
+    "explanation": "Arithmancy and Ancient Runes are among Hermione's additional electives."
+  },
+  "ga_08_09": {
+    "answers": [
+      "Remembrall",
+      "Golden compass",
+      "Put-Outer",
+      "Silver whistle"
+    ],
+    "text": "In Philosopher's Stone, what is Dumbledore's street-lamp-extinguishing device called?",
+    "explanation": "The first chapter calls the silver device a Put-Outer."
+  },
+  "ga_08_55": {
+    "answers": [
+      "Enchanted pumpkin juice",
+      "Drugged chocolate cakes",
+      "A Tickling Charm",
+      "A sleeping potion in soup"
+    ]
+  },
+  "ga_08_58": {
+    "answers": [
+      "Slytherin",
+      "Ravenclaw",
+      "Hufflepuff",
+      "An alumni team"
+    ]
+  },
+  "ga_08_62": {
+    "answers": [
+      "Rita's stolen camera",
+      "Rita's unregistered Animagus status",
+      "Rita's forged wand licence",
+      "Rita's theft of the Sorting Hat"
+    ]
+  },
+  "ga_08_64": {
+    "answers": [
+      "Kreacher",
+      "Winky",
+      "Dobby",
+      "Dumbledore"
+    ]
+  },
+  "ga_09_01": {
+    "answers": [
+      "Puddlemere United",
+      "Chudley Cannons",
+      "Ballycastle Bats",
+      "Wimbourne Wasps"
+    ]
+  },
+  "ga_09_03": {
+    "answers": [
+      "Narcissa Malfoy",
+      "Andromeda Tonks",
+      "Bellatrix Lestrange",
+      "Molly Weasley"
+    ]
+  },
+  "ga_09_04": {
+    "answers": [
+      "Honeydukes",
+      "Dervish and Banges",
+      "Zonko's",
+      "The Three Broomsticks"
+    ]
+  },
+  "ga_09_07": {
+    "answers": [
+      "Fidelius Charm",
+      "Cheering Charm",
+      "Disarming Charm",
+      "Freezing Charm"
+    ]
+  },
+  "ga_09_22": {
+    "answers": [
+      "Hogwarts",
+      "Beauxbatons",
+      "Durmstrang",
+      "A Muggle school"
+    ]
+  },
+  "ga_08_26": {
+    "text": "According to J. K. Rowling's later Firebolt archive article, what wood is used for the broom's polished handle?",
+    "explanation": "The archive article specifies ebony. The shop placard in Prisoner of Azkaban instead describes ash; this question uses the later article."
+  },
+  "ga_08_41": {
+    "explanation": "Hermione borrows the recipe book from the library's Restricted Section with a teacher's permission."
+  },
+  "ga_08_42": {
+    "explanation": "Myrtle describes her death when Harry questions her in chapter 16."
+  },
+  "ga_08_46": {
+    "text": "In Half-Blood Prince, what object at Hogwarts does Draco repair to connect it with its counterpart at Borgin and Burkes?",
+    "explanation": "Draco repairs a Vanishing Cabinet; he explains the connection to Dumbledore on the tower."
+  },
+  "ga_08_56": {
+    "answers": [
+      "He casts a blinding spell",
+      "He burns its eyes with fire",
+      "He throws sand at its face",
+      "He punctures its eyes with his beak"
+    ],
+    "explanation": "In the book, Fawkes attacks with his beak and punctures the basilisk's eyes."
+  },
+  "ga_08_65": {
+    "explanation": "Marvolo calls the engraving the Peverell coat of arms. This question concerns his claim in Half-Blood Prince."
+  },
+  "ga_09_05": {
+    "explanation": "Goyle unleashes Fiendfyre in the Deathly Hallows: Part 2 film."
+  },
+  "ga_09_08": {
+    "text": "Which Hogwarts house is associated with Newt Scamander's scarf in Fantastic Beasts and Where to Find Them?",
+    "explanation": "Newt's scarf uses Hufflepuff colours; the official film feature confirms his house.",
+    "sourceURL": "https://www.harrypotter.com/features/why-newt-scamander-was-a-true-hufflepuff"
+  },
+  "ga_09_39": {
+    "answers": [
+      "Himself holding woollen socks",
+      "Himself holding a golden goblet",
+      "Himself winning the House Cup",
+      "Himself eating sherbet lemons"
+    ]
+  },
+  "ga_09_57": {
+    "answers": [
+      "Hufflepuff",
+      "Ravenclaw",
+      "Slytherin",
+      "An alumni team"
+    ]
+  },
+  "ga_10_06": {
+    "answers": [
+      "Marvolo's ring",
+      "Tom Riddle's diary",
+      "Slytherin's locket",
+      "Hufflepuff's cup"
+    ]
+  },
+  "ga_10_16": {
+    "answers": [
+      "Fenrir Greyback",
+      "Severus Snape",
+      "Lucius Malfoy",
+      "Draco Malfoy"
+    ]
+  },
+  "ga_09_44": {
+    "explanation": "Neville writes the passwords on a list that Sirius obtains."
+  },
+  "ga_09_45": {
+    "answers": [
+      "Gregorovitch",
+      "Albus Dumbledore",
+      "Filius Flitwick",
+      "Mr Ollivander"
+    ]
+  },
+  "ga_09_62": {
+    "explanation": "Mrs Figg testifies about the Dementor attack at Harry's hearing."
+  },
+  "ga_09_63": {
+    "explanation": "The betrayer's face is marked with the word Sneak when the group's discovery is revealed in chapter 27."
+  },
+  "ga_10_08": {
+    "explanation": "Xenophilius Lovegood introduces himself as The Quibbler's editor at Bill and Fleur's wedding."
+  },
+  "ga_10_31": {
+    "answers": [
+      "Ferula",
+      "Accio",
+      "Lumos",
+      "Orchideous"
+    ]
+  },
+  "ga_10_40": {
+    "answers": [
+      "For losing his bow",
+      "For becoming an Animagus",
+      "For accepting a teaching job at Hogwarts",
+      "For stealing unicorn hair"
+    ],
+    "explanation": "The herd regards Firenze's decision to teach at Hogwarts as a betrayal."
+  },
+  "ga_10_44": {
+    "answers": [
+      "Alastor Moody",
+      "Amos Diggory",
+      "Barty Crouch",
+      "Frank Longbottom"
+    ],
+    "explanation": "The trial concerns the torture of Auror Frank Longbottom and his wife."
+  },
+  "ga_10_49": {
+    "explanation": "On the first visit in chapter 22, visitors enter through a display window in an apparently closed department store."
+  },
+  "ga_10_55": {
+    "explanation": "Harry finds his dormitory ransacked and the diary missing. Ginny later admits taking it back."
+  },
+  "ga_10_61": {
+    "answers": [
+      "The Daily Prophet",
+      "Transfiguration Today",
+      "Witch Weekly",
+      "Which Broomstick"
+    ],
+    "explanation": "The Witch Weekly article leads to Hermione receiving hate mail in chapter 27."
+  },
+  "ga_11_30": {
+    "text": "In Fantastic Beasts and Where to Find Them, an Occamy is described as choranaptyxic. What does that mean?"
+  },
+  "ga_11_31": {
+    "explanation": "Her full name is announced as Dolores Jane Umbridge at Harry's hearing."
+  },
+  "ga_11_39": {
+    "explanation": "Dumbledore describes Cassandra Trelawney as Sybill's famous Seer ancestor."
+  },
+  "ga_11_42": {
+    "explanation": "Professor Binns explains the Chamber's legend during History of Magic."
+  },
+  "ga_11_43": {
+    "answers": [
+      "Morag",
+      "Morgana",
+      "Mosag",
+      "Mavis"
+    ]
+  },
+  "ga_11_46": {
+    "answers": [
+      "Pig snout",
+      "Silver lantern",
+      "Caput Draconis",
+      "Golden doorway"
+    ]
+  },
+  "ga_11_47": {
+    "answers": [
+      "Armando Dippet",
+      "Minerva McGonagall",
+      "Albus Dumbledore",
+      "Severus Snape"
+    ]
+  },
+  "ga_11_52": {
+    "answers": [
+      "Slytherin",
+      "Ravenclaw",
+      "An alumni team",
+      "Hufflepuff"
+    ]
+  },
+  "ga_11_55": {
+    "text": "In Chamber of Secrets, why does Aragog refuse to name the monster responsible for the attacks?"
+  },
+  "ga_11_56": {
+    "explanation": "Ernie Prang drives the Knight Bus on Harry's first journey."
+  },
+  "ga_11_60": {
+    "answers": [
+      "Bubotuber pus",
+      "Snake venom",
+      "Dragon blood",
+      "Undiluted Shrinking Solution"
+    ],
+    "explanation": "In chapter 28, an envelope splashes undiluted Bubotuber pus onto Hermione's hands."
+  },
+  "ga_12_02": {
+    "explanation": "Dumbledore shows Harry the cracked ring and confirms that this Horcrux has been destroyed."
+  },
+  "ga_12_41": {
+    "answers": [
+      "Draco Malfoy",
+      "Nott",
+      "Blaise Zabini",
+      "Marcus Flint"
+    ]
+  },
+  "ga_12_42": {
+    "explanation": "Wilkie Twycross starts the Ministry's Apparition course in chapter 17."
+  },
+  "ga_12_60": {
+    "answers": [
+      "Shield Charm",
+      "Summoning Charm",
+      "Fidelius Charm",
+      "Bubble-Head Charm"
+    ]
+  },
+  "ga_12_62": {
+    "answers": [
+      "Madam Malkin's",
+      "Dervish and Banges",
+      "Borgin and Burkes",
+      "Purge and Dowse Ltd"
+    ]
+  },
+  "ga_12_64": {
+    "answers": [
+      "Amy Benson and Dennis Bishop",
+      "Billy Stubbs and Eric Whalley",
+      "Dudley Dursley and Piers Polkiss",
+      "Susan Bones and Hannah Abbott"
+    ]
+  },
+  "ga_13_04": {
+    "answers": [
+      "Quentin Trimble",
+      "Bathilda Bagshot",
+      "Adalbert Waffling",
+      "Emeric Switch"
+    ]
+  },
+  "ga_13_05": {
+    "explanation": "Crabbe is absent from this scene in Deathly Hallows: Part 2, although he is present in the novel."
+  },
+  "ga_13_09": {
+    "source": "Official Harry Potter Encyclopedia: Ginny Weasley; post-Hogwarts career",
+    "sourceURL": "https://www.harrypotter.com/fact-file/characters-and-pets/ginny-weasley"
+  },
+  "ga_13_13": {
+    "answers": [
+      "Minerva McGonagall",
+      "Armando Dippet",
+      "Filius Flitwick",
+      "Albus Dumbledore"
+    ]
+  },
+  "ga_13_15": {
+    "answers": [
+      "Morfin Gaunt",
+      "Tom Riddle senior",
+      "Marvolo Gaunt",
+      "Bob Ogden"
+    ]
+  },
+  "ga_13_30": {
+    "text": "In Fantastic Beasts and Where to Find Them, what name does Newt give the Thunderbird he rescues?"
+  },
+  "ga_13_38": {
+    "text": "In the Deathly Hallows epilogue, what is the first name of Draco Malfoy's son?",
+    "explanation": "Draco's son is named Scorpius."
+  },
+  "ga_13_40": {
+    "text": "After the prophetic trance Harry witnesses in Prisoner of Azkaban, what does Trelawney remember of her prediction?",
+    "explanation": "Trelawney has no memory of the prediction when her normal voice returns."
+  },
+  "ga_13_42": {
+    "answers": [
+      "Dilys Derwent",
+      "Bathilda Bagshot",
+      "Griselda Marchbanks",
+      "Mrs Longbottom"
+    ]
+  },
+  "ga_13_46": {
+    "explanation": "Susan Bones Splinches a leg during the first Apparition lesson in chapter 17."
+  },
+  "ga_13_54": {
+    "answers": [
+      "Pansy Parkinson",
+      "Penelope Clearwater",
+      "Millicent Bulstrode",
+      "Lavender Brown"
+    ]
+  },
+  "ga_13_59": {
+    "answers": [
+      "Minerva",
+      "Fridwulfa",
+      "Olympe",
+      "Honoria"
+    ]
+  },
+  "ga_13_60": {
+    "answers": [
+      "Grindylows",
+      "Merpeople",
+      "The Giant Squid",
+      "Dementors"
+    ]
+  },
+  "ga_13_61": {
+    "text": "In Order of the Phoenix, which healer is named as being in charge of Arthur's St Mungo's ward?"
+  },
+  "ga_14_02": {
+    "answers": [
+      "Garrick Ollivander",
+      "Antioch Peverell",
+      "Borgin",
+      "Gregorovitch"
+    ]
+  },
+  "ga_14_07": {
+    "text": "In Deathly Hallows, which wand taken from Draco at Malfoy Manor subsequently works well for Harry because its allegiance has changed?",
+    "explanation": "Ollivander explains that Draco's own hawthorn wand has changed allegiance to Harry."
+  },
+  "ga_14_12": {
+    "answers": [
+      "Voldemort",
+      "Severus Snape",
+      "Gellert Grindelwald",
+      "Gregorovitch's apprentice"
+    ]
+  },
+  "ga_14_27": {
+    "text": "In Fantastic Beasts and Where to Find Them, besides invisibility, what ability helps a Demiguise evade capture?"
+  },
+  "ga_14_43": {
+    "answers": [
+      "Sir Nicholas de Mimsy-Porpington",
+      "The Fat Friar",
+      "The Bloody Baron",
+      "Sir Patrick Delaney-Podmore"
+    ]
+  },
+  "ga_14_46": {
+    "answers": [
+      "Numerology and Grammatica",
+      "The Standard Book of Spells, Grade Three",
+      "Magical Theory",
+      "A Beginner's Guide to Transfiguration"
+    ]
+  },
+  "ga_14_47": {
+    "answers": [
+      "Bertha Jorkins",
+      "Mafalda Hopkirk",
+      "Madam Rosmerta",
+      "Agatha Timms"
+    ]
+  },
+  "ga_14_50": {
+    "explanation": "Twycross introduces a twelve-week course in chapter 17."
+  },
+  "ga_15_07": {
+    "text": "In Order of the Phoenix, what is the name of the group of statues in the Ministry atrium?",
+    "answers": [
+      "Fountain of Wizarding Unity",
+      "Fountain of Magical Brethren",
+      "Monument to Merlin",
+      "Statue of Secrecy"
+    ]
+  },
+  "ga_15_44": {
+    "answers": [
+      "Didsbury",
+      "Little Whinging",
+      "London",
+      "Topsham"
+    ]
+  },
+  "ga_15_50": {
+    "answers": [
+      "Magical Theory",
+      "Magick Moste Evile",
+      "Moste Potente Potions",
+      "A Guide to Advanced Transfiguration"
+    ]
+  },
+  "ga_15_51": {
+    "answers": [
+      "Cowhide",
+      "Dragon hide",
+      "Unicorn leather",
+      "Silk"
+    ]
+  },
+  "ga_15_52": {
+    "answers": [
+      "Chess and hillwalking",
+      "Chamber music and tenpin bowling",
+      "Gardening and skittles",
+      "Painting and fishing"
+    ]
+  },
+  "ex_t026": {
+    "answers": [
+      "Evanesco",
+      "Incarcerous",
+      "Inanimatus Conjurus",
+      "Serpensortia"
+    ]
+  },
+  "ex_f041": {
+    "source": "Warner Bros. Studio Tour London: Platform Nine and Three-Quarters"
+  },
+  "ex_t030": {
+    "answers": [
+      "Disarming Charm",
+      "Levitation Charm",
+      "Homorphus Charm",
+      "Freezing Charm"
+    ]
+  },
+  "ex_s011": {
+    "answers": [
+      "Nox",
+      "Accio",
+      "Avis",
+      "Orchideous"
+    ]
+  },
+  "ex_s014": {
+    "answers": [
+      "Finite Incantatem",
+      "Reparo",
+      "Deletrius",
+      "Prior Incantato"
+    ]
+  },
+  "ex_s015": {
+    "answers": [
+      "Locomotor Mortis",
+      "Incendio",
+      "Alohomora",
+      "Flagrate"
+    ]
+  },
+  "ex_s016": {
+    "answers": [
+      "Muffliato",
+      "Silencio",
+      "Quietus",
+      "Langlock"
+    ]
+  },
+  "ex_b013": {
+    "text": "What is a young Hippocampus called in the companion book Fantastic Beasts and Where to Find Them?"
+  },
+  "ex_o003": {
+    "text": "Where did dogs pick up the Portkey that accidentally transported two Muggle walkers to a concert in 2003?"
+  },
+  "ex_q011": {
+    "answers": [
+      "Jack Sloper",
+      "Andrew Kirke",
+      "Fred Weasley",
+      "George Weasley"
+    ],
+    "explanation": "Jack Sloper accidentally hits Angelina Johnson in the mouth with his bat during practice."
+  },
+  "ex_n24_001": {
+    "answers": [
+      "Gordon",
+      "Piers Polkiss",
+      "Dudley Dursley",
+      "Vernon Dursley"
+    ]
+  },
+  "ex_n24_003": {
+    "answers": [
+      "Ernie Prang",
+      "Colonel Fubster",
+      "Mr Mason",
+      "Stan Shunpike"
+    ]
+  },
+  "ex_n24_013": {
+    "answers": [
+      "Lily Potter and Petunia Dursley",
+      "Molly Weasley and Alice Longbottom",
+      "Bellatrix Lestrange and Narcissa Malfoy",
+      "Minerva McGonagall and Pomona Sprout"
+    ]
+  },
+  "ex_n24_026": {
+    "answers": [
+      "Sleeping Draught",
+      "Swelling Solution",
+      "Deflating Draught",
+      "Polyjuice Potion"
+    ]
+  },
+  "ex_n24_030": {
+    "answers": [
+      "Sleeping Draught",
+      "Boil Cure",
+      "Forgetfulness Potion",
+      "A potion for frostbite"
+    ]
+  },
+  "ex_n24_039": {
+    "answers": [
+      "Monkshood and wolfsbane",
+      "Asphodel and wormwood",
+      "Nettle and rose",
+      "Daisy and buttercup"
+    ]
+  },
+  "ex_n24_045": {
+    "answers": [
+      "Expelliarmus",
+      "Relashio",
+      "Aparecium",
+      "Sonorus"
+    ]
+  },
+  "ex_n24_049": {
+    "answers": [
+      "Wingardium Leviosa",
+      "Expelliarmus",
+      "Aparecium",
+      "Lumos"
+    ]
+  },
+  "ex_n24_051": {
+    "answers": [
+      "Aparecium",
+      "Incarcerous",
+      "Evanesco",
+      "Engorgio"
+    ]
+  },
+  "ex_n24_054": {
+    "answers": [
+      "Impedimenta",
+      "Aparecium",
+      "Deletrius",
+      "Legilimens"
+    ]
+  },
+  "ex_n24_061": {
+    "answers": [
+      "Alohomora",
+      "Petrificus Totalus",
+      "Locomotor Mortis",
+      "Wingardium Leviosa"
+    ]
+  },
+  "ex_n24_117": {
+    "text": "Which subject does Hermione abandon after walking out of a lesson during her third year?"
+  },
+  "ex_n24_120": {
+    "answers": [
+      "Professor Dippet",
+      "Professor Binns",
+      "Professor Kettleburn",
+      "Professor Flitwick"
+    ]
+  },
+  "ex_n24_121": {
+    "answers": [
+      "Stonewall High",
+      "Little Whinging Grammar School",
+      "St Brutus's Secure Centre for Incurably Criminal Boys",
+      "Smeltings"
+    ]
+  },
+  "ex_n24_140": {
+    "answers": [
+      "Society for the Preservation of Enchanted Wells",
+      "Society for the Prevention of Explosive Witchcraft",
+      "Society for the Promotion of Elfish Welfare",
+      "Society for the Protection of Enchanted Wildlife"
+    ]
+  },
+  "ex_n24_178": {
+    "answers": [
+      "Norwegian Ridgeback",
+      "Common Welsh Green",
+      "Swedish Short-Snout",
+      "Chinese Fireball"
+    ]
+  },
+  "ex_n24_180": {
+    "explanation": "Mostafa officiates the Ireland-Bulgaria final."
+  },
+  "ex_n24_184": {
+    "answers": [
+      "Derek Deadman",
+      "Jimmy Gardner",
+      "Paul Whitehouse",
+      "Jim Tavaré"
+    ],
+    "explanation": "Jim Tavaré plays Tom in this adaptation."
+  },
+  "ex_n24_191": {
+    "answers": [
+      "Rade Šerbedžija",
+      "Roger Lloyd-Pack",
+      "Timothy Spall",
+      "Predrag Bjelac"
+    ]
+  },
+  "ex_p012": {
+    "text": "Which creature supplies the eyes Harry prepares for Swelling Solution in Chamber of Secrets?"
+  },
+  "ex_p014": {
+    "text": "In Goblet of Fire, how many drops of Veritaserum does Snape say would reveal Harry's secrets?",
+    "explanation": "Snape threatens Harry with a three-drop dose during the Potions lesson."
+  },
+  "ex_p015": {
+    "text": "What regional name describes the Shrivelfigs pruned in Chamber of Secrets?",
+    "answers": [
+      "Bornean",
+      "Abyssinian",
+      "Mesopotamian",
+      "Patagonian"
+    ],
+    "explanation": "The Herbology plants are identified as Abyssinian Shrivelfigs."
+  },
+  "ex_p017": {
+    "answers": [
+      "Flitterbloom",
+      "Flutterby Bush",
+      "Bouncing Bulb",
+      "Mimbulus mimbletonia"
+    ]
+  },
+  "ex_p019": {
+    "text": "Which part of Venomous Tentacula do Fred and George buy for Skiving Snackboxes in Order of the Phoenix?",
+    "explanation": "They buy the seeds from Mundungus Fletcher for their joke sweets."
+  },
+  "ex_q021": {
+    "answers": [
+      "Gonçalo Flores",
+      "Alejandro Alonso",
+      "Fernando Diaz",
+      "Bogomil Levski"
+    ]
+  },
+  "ex_q022": {
+    "answers": [
+      "180 to 80",
+      "150 to 50",
+      "170 to 60",
+      "160 to 70"
+    ],
+    "explanation": "Krum's catch gives Bulgaria a 170 to 60 victory."
+  },
+  "ex_p037": {
+    "answers": [
+      "A Bouncing Bulb",
+      "A Flutterby Bush",
+      "A Mandrake",
+      "A Venomous Tentacula"
+    ]
+  },
+  "ex_t038": {
+    "explanation": "The mummy trips over its loosened bandages and its head rolls off."
+  },
+  "ex_s020": {
+    "answers": [
+      "Mobilicorpus",
+      "Locomotor Mortis",
+      "Alohomora",
+      "Mobiliarbus"
+    ]
+  },
+  "ex_s021": {
+    "answers": [
+      "Mobiliarbus",
+      "Wingardium Leviosa",
+      "Locomotor Mortis",
+      "Mobilicorpus"
+    ]
+  },
+  "ex_s022": {
+    "answers": [
+      "Waddiwasi",
+      "Dissendium",
+      "Alohomora",
+      "Expelliarmus"
+    ]
+  },
+  "ex_s032": {
+    "answers": [
+      "Scourgify",
+      "Aparecium",
+      "Reparo",
+      "Evanesco"
+    ]
+  },
+  "ex_s033": {
+    "answers": [
+      "Expelliarmus",
+      "Alohomora",
+      "Waddiwasi",
+      "Dissendium"
+    ]
+  },
+  "ex_s034": {
+    "answers": [
+      "Silencio",
+      "Impedimenta",
+      "Finite",
+      "Reducio"
+    ]
+  },
+  "ex_p028": {
+    "answers": [
+      "The Protean Charm",
+      "The Cheering Charm",
+      "Scarpin's Revelaspell",
+      "The Homorphus Charm"
+    ]
+  },
+  "ga_10_52": {
+    "text": "What is the first word of the inscription on the mysterious mirror Harry discovers in an unused classroom in Philosopher's Stone?"
+  }
+}

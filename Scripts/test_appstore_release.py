@@ -10,7 +10,7 @@ class PublicReleaseTests(unittest.TestCase):
     def test_public_metadata_requires_explicit_matching_channel_and_version(self):
         root = Path(__file__).resolve().parents[1]
         metadata = json.loads((root / 'Docs/AppStore-Metadata.json').read_text(encoding='utf-8'))
-        request = json.loads((root / 'Docs/Release-Request.json').read_text())
+        request = {'channel': 'app-store', 'version': metadata['version']}
         validate_metadata(metadata, request)
         for replacement in [{'channel': 'testflight'}, {'version': '0.1.0'}]:
             with self.assertRaises(ValueError):

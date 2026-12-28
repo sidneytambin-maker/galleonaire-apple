@@ -1,0 +1,38 @@
+# Books and Unlimited Study: beta 1.1
+
+This sprint is TestFlight-only. Public release still requires the owner's approval.
+
+## Editorial reconciliation
+
+All 1,500 incoming questions were read individually: prompt, four options, correct answer, explanation and cited source. `Reference/library-review.csv` is the complete ordered editorial ledger. `library-original-1500.json` freezes the incoming bank. Corrections and the 22 additions are separate files; `library-reconciliation.json` records field changes and category counts. The compiler consumes editorial decisions; it does not classify using keywords.
+
+| Bank | Original IDs | Additions | Final |
+|---|---:|---:|---:|
+| Philosopher's Stone | 205 | 0 | 205 |
+| Chamber of Secrets | 131 | 0 | 131 |
+| Prisoner of Azkaban | 135 | 0 | 135 |
+| Goblet of Fire | 151 | 1 | 152 |
+| Order of the Phoenix | 132 | 3 | 135 |
+| Half-Blood Prince | 103 | 3 | 106 |
+| Deathly Hallows | 137 | 7 | 144 |
+| Whole Series | 373 | 8 | 381 |
+| Movies | 133 | 0 | 133 |
+| Total | 1,500 | 22 | 1,522 |
+
+Original identifiers and difficulty/prize levels are retained. One inverse duplicate (Crookshanks's owner) was replaced under `ga_02_64` with the signed Hogsmeade permission fact, preserving its level. Other corrections cover book/film distinctions, source chapters, ambiguity, answer-revealing stems, encoding and later-book spoilers in distractors. Shared characters or objects do not themselves make two different tested facts duplicates. The related-candidate files document pairs considered during editorial review; automated matching complements, not replaces, that review.
+
+Every category has at least two questions at each of the 15 Classic levels. The 22 additions address only real low-level shortages. No expert question was made easier to balance a category. Whole Series includes cross-book knowledge and official supplementary lore/bibliography, explicitly described in the selector. Movies includes existing Fantastic Beasts film questions. All Questions is a separate Study scope combining every bank.
+
+Book questions cite the relevant novel chapter. Research used the original canon references, official Harry Potter book/collection pages and chapter-indexed Harry Potter Lexicon corroboration. Source-page links can themselves discuss later events; in-game Study shows the citation as text. No external source link is needed for offline play.
+
+## Behaviour and migration
+
+Classic draws only from the selected category, keeps its 15 levels and lifelines, and offers saved-game resume. A restart abandons an unfinished game without banking its prize. New Study sessions shuffle a complete category deck, reveal immediate feedback, continue after mistakes, save each answer, and reshuffle after exhaustion. All Questions includes all 1,522. Saved active questions preserve their wording and answer order across this update; exams retain their separate snapshots and records.
+
+New player records keep Classic and Study separate and calculate combined accuracy from total correct/answered counts. Legacy Classic totals remain visible without inventing historical book categories, playing dates or mastery. Mastery means two consecutive correct answers to a question; a mistake marks it for further practice. Daily streaks use local calendar dates. No cloud sync is added: phone/tablet and independent Watch retain their own records.
+
+## Verification plan and evidence
+
+The deterministic compiler validates all 1,500 ledger entries, exclusive categories, identifiers, answer structure, duplicate normalized prompts/fact keys and complete Classic ladders including Swap. Core tests cover category confinement, exhaustion, continued Study, save/resume, duplicate-answer rejection, separate statistics, daily streaks across a daylight-saving transition, mastery, winning streaks and migration. Existing exam tests continue to exercise all 20 papers.
+
+The focused native pass covers Classic entry, both exam qualifications, Study wrong/correct answers, close/relaunch/resume, completion and Statistics with legacy data on iPhone and Watch. An iPad Study pass covers the adaptive interface. iOS uses automated accessibility audits, screenshots and accessibility trees; Watch uses native element/reachability checks and screenshots. These are simulator checks, not physical-device VoiceOver listening. Exact results, runtime/device names, build identity and Apple availability belong in the final verified release evidence, not inferred from a successful upload.

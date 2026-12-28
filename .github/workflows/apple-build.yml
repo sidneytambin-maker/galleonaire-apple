@@ -26,6 +26,8 @@ jobs:
         run: python3 Scripts/question_pack.py
       - name: Validate reviewed exam papers
         run: python3 Scripts/exam_bank.py --check
+      - name: Validate classified library
+        run: python3 Scripts/build_library_bank.py --check
       - name: Check app identity and package validation
         run: python3 -m unittest discover -s Scripts -p 'test_*.py' -v
       - name: Install project generator

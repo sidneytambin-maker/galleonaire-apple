@@ -15,7 +15,7 @@ final class QuestionMigrationTests: XCTestCase {
         XCTAssertEqual(migrated.recent.values.reduce(0) { $0 + $1.count }, 600)
         XCTAssertEqual(migrated.highScore, 125000)
         XCTAssertEqual(migrated.lastCorrectPosition, 2)
-        XCTAssertEqual(migrated.questionContentRevision, 2)
+        XCTAssertEqual(migrated.questionContentRevision, 3)
         for (level, ids) in migrated.recent {
             XCTAssertTrue(ids.allSatisfy { bank.question($0)?.level == level })
         }
@@ -49,7 +49,7 @@ final class QuestionMigrationTests: XCTestCase {
             var engine = try GameEngine(bank: bank, archive: restored)
             try engine.newGame(seed: UInt64(seed))
             XCTAssertNotEqual(engine.question?.id, "ga_01_01")
-            XCTAssertEqual(engine.archive.questionContentRevision, 2)
+            XCTAssertEqual(engine.archive.questionContentRevision, 3)
         }
     }
 }

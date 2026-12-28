@@ -52,11 +52,11 @@ import GalleonaireCore
             #endif
             do {
                 let saved = try persistence.load()
-                let records = try saved.recordsOnly.migratingQuestionHistory(to: bank)
+                let records = try saved.migratingQuestionHistory(to: bank)
                 engine = try GameEngine(bank: bank, archive: records)
-                if saved.game != nil || saved.questionContentRevision != records.questionContentRevision {
+                if saved != records {
                     do { try persistence.save(records) }
-                    catch { errorMessage = "Your previous game was cleared for this launch, but the saved file could not be updated. Your highest prize has been kept." }
+                    catch { errorMessage = "Your saved progress was restored, but its updated file could not be written. Your records have been kept." }
                 }
             }
             catch {
@@ -81,7 +81,7 @@ import GalleonaireCore
             if recoveryRequired { try persistence.preserveUnreadableSave() }
             guard try change(&updated) else { return false }
             try updated.validateArchive()
-            try persistence.save(updated.archive.recordsOnly)
+            try persistence.save(updated.archive)
             engine = updated
             recoveryRequired = false
             return true
@@ -91,9 +91,22 @@ import GalleonaireCore
         }
     }
 
-    func newGame() {
-        if transact({ try $0.newGame(); return true }) { lastAnswer = nil; feedback.play(.nextQuestion) }
+    func newGame(category: LibraryCategory? = nil) {
+        let chosen = category ?? game?.libraryCategory
+        if transact({ try $0.newGame(category: chosen); return true }) { lastAnswer = nil; feedback.play(.nextQuestion) }
     }
+    var study: StudySession? { engine?.study }
+    var progress: PlayerProgress { engine?.progress ?? PlayerProgress() }
+    @discardableResult func beginStudy(_ scope: StudyScope) -> Bool {
+        transact { try $0.beginStudy(scope); return true }
+    }
+    @discardableResult func answerStudy(_ index: Int, questionID: String) -> Bool {
+        let saved = transact { $0.answerStudy(index, questionID: questionID) }
+        if saved { feedback.play(study?.wasCorrect == true ? .correct : .incorrect) }
+        return saved
+    }
+    @discardableResult func nextStudyQuestion() -> Bool { transact { try $0.nextStudyQuestion() } }
+    @discardableResult func finishStudy() -> Bool { transact { $0.finishStudy() } }
     @discardableResult func answer(_ index: Int, questionID: String) -> Bool {
         var outcome: AnswerOutcome?
         guard transact({ engine in

@@ -23,12 +23,11 @@ public struct GamePersistence {
 
 
 extension GameArchive {
-    /// Reclassify the seen-question history without replacing facts or losing records.
-    /// The app already clears unfinished games on launch; this only accepts records.
+    /// Preserve achievements and active content while moving seen IDs to reviewed prize levels.
     public func migratingQuestionHistory(to bank: QuestionBank) throws -> GameArchive {
-        guard game == nil else { throw GameError.invalidSave }
         if questionContentRevision == bank.contentRevision { return self }
-        guard questionContentRevision == nil, bank.contentRevision == 2,
+        guard [2, 3].contains(bank.contentRevision ?? -1),
+              questionContentRevision == nil || (questionContentRevision == 2 && bank.contentRevision == 3),
               let previousLevels = bank.previousLevels else { throw GameError.invalidSave }
         var migrated = self
         migrated.recent = [:]
@@ -36,10 +35,19 @@ extension GameArchive {
         for oldLevel in recent.keys.sorted() {
             guard (1...15).contains(oldLevel) else { throw GameError.invalidSave }
             for id in recent[oldLevel, default: []] {
-                guard previousLevels[id] == oldLevel, let question = bank.question(id),
+                guard let question = bank.question(id),
+                      (questionContentRevision == nil ? previousLevels[id] : question.level) == oldLevel,
                       seen.insert(id).inserted else { throw GameError.invalidSave }
                 migrated.recent[question.level, default: []].append(id)
             }
+        }
+        if var active = migrated.game, active.questionSnapshot == nil {
+            guard let q = try QuestionBank.legacyQuestion(active.questionID) else { throw GameError.invalidSave }
+            // A pre-regrading question keeps its original prize level for this saved turn.
+            active.questionSnapshot = Question(id: q.id, level: active.level, difficulty: q.difficulty,
+                category: q.category, text: q.text, answers: q.answers, correctIndex: q.correctIndex,
+                explanation: q.explanation, source: q.source, sourceURL: q.sourceURL, factKey: q.factKey)
+            migrated.game = active
         }
         migrated.questionContentRevision = bank.contentRevision
         return migrated

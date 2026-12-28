@@ -19,6 +19,7 @@ struct GameView: View {
     @ScaledMetric(relativeTo: .headline) private var answerLetterWidth: CGFloat = 22
     @AccessibilityFocusState private var focus: Focus?
     @State private var sheet: Sheet?
+    @State private var showingMenu = false
     @State private var confirmation: Confirmation?
     @State private var lifelineResult: Lifeline?
     @State private var announceLifeline = false
@@ -26,8 +27,8 @@ struct GameView: View {
     private enum Focus: Hashable { case heading, question(String), result, examMenu }
     @State private var returningFromExam = false
     private var questionFocus: Focus { store.question.map { .question($0.id) } ?? .heading }
-    private var destination: Focus { store.game == nil ? .heading : store.game?.phase == .question ? questionFocus : .result }
-    private enum Sheet: String, Identifiable { case ladder, lifelines, exams, resumeExam; var id: String { rawValue } }
+    private var destination: Focus { store.game == nil || showingMenu ? .heading : store.game?.phase == .question ? questionFocus : .result }
+    private enum Sheet: String, Identifiable { case ladder, lifelines, exams, resumeExam, library, study; var id: String { rawValue } }
     private enum Confirmation { case restart, walkAway }
 
     var body: some View {
@@ -35,7 +36,7 @@ struct GameView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: pageSpacing) {
                     masthead.id("gameTop")
-                    if let game = store.game, let question = store.question {
+                    if !showingMenu, let game = store.game, let question = store.question {
                         if game.phase == .question { questionContent(game, question).id(question.id) }
                         else { result(game, question) }
                     } else { home }
@@ -49,7 +50,7 @@ struct GameView: View {
                 focus = nil
                 await Task.yield()
                 guard !Task.isCancelled, selectedTab == .game, sheet == nil else { return }
-                scroll.scrollTo(store.game?.phase == .question ? "currentQuestion" : "gameTop", anchor: .top)
+                scroll.scrollTo(!showingMenu && store.game?.phase == .question ? "currentQuestion" : "gameTop", anchor: .top)
                 focus = destination
             }
             .onChange(of: selectedTab) { _, tab in
@@ -77,6 +78,8 @@ struct GameView: View {
             } else { focus = returningFromExam ? .examMenu : destination; returningFromExam = false }
         }) { selected in
             switch selected {
+            case .library: LibraryView { showingMenu = false }
+            case .study: StudyModeView()
             case .exams: ExamModeView()
             case .resumeExam: ExamModeView(resume: true)
             case .ladder: LadderView()
@@ -92,7 +95,7 @@ struct GameView: View {
         }
         .alert(confirmationTitle, isPresented: Binding(get: { confirmation != nil }, set: { if !$0 { confirmation = nil } })) {
             switch confirmation {
-            case .restart: Button("Start New Game", role: .destructive) { store.newGame(); lifelineResult = nil }
+            case .restart: Button("Start New Game", role: .destructive) { restartClassic(); lifelineResult = nil }
             case .walkAway: Button("Walk Away with \(galleons(store.game?.prize ?? 0))") { store.walkAway() }
             case nil: EmptyView()
             }
@@ -102,6 +105,11 @@ struct GameView: View {
             Button("OK") { store.errorMessage = nil }
         } message: { Text(store.errorMessage ?? "") }
         .onAppear { focus = .heading }
+    }
+
+    private func restartClassic() {
+        if store.game?.libraryCategory == nil { sheet = .library }
+        else { store.newGame() }
     }
 
     private var answerEffect: MagicalEffect? {
@@ -161,9 +169,17 @@ struct GameView: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Fifteen questions. Three lifelines. One million galleons.")
             #endif
-            command("New Game", icon: "play.fill", emphasized: true) { store.newGame() }
+            command("Choose a Book or Movie", icon: "books.vertical.fill", emphasized: true) { sheet = .library }
                 .disabled(store.engine == nil)
                 .accessibilityIdentifier("newGame")
+            if let game = store.game, !game.isFinished {
+                command("Resume Classic: \(game.libraryCategory?.name ?? "Saved game"), question \(game.level) of 15", icon: "play.fill") { showingMenu = false }
+                    .accessibilityIdentifier("resumeClassic")
+            }
+            if let session = store.study {
+                command("Resume Study: \(session.scope.name), \(session.answers.answered) answered", icon: "book.fill") { sheet = .study }
+                    .accessibilityIdentifier("resumeStudy")
+            }
             command("Exam Mode", icon: "graduationcap.fill") {
                 returningFromExam = true; sheet = .exams
             }.accessibilityIdentifier("examMode").accessibilityFocused($focus, equals: .examMenu)
@@ -215,6 +231,7 @@ struct GameView: View {
             .accessibilityIdentifier("previousAnswer")
         }
         VStack(alignment: .leading, spacing: 10) {
+            if let category = game.libraryCategory { Text(category.name).font(.caption).foregroundStyle(Palette.mint) }
             if game.level >= 14 {
                 Label(game.level == 15 ? "THE MILLION-GALLEON QUESTION" : "THE EXPERT CHALLENGE", systemImage: game.level == 15 ? "crown.fill" : "sparkles")
                     .font(.system(.caption, design: .serif, weight: .bold))
@@ -267,6 +284,8 @@ struct GameView: View {
         }.accessibilityElement(children: .combine)
         command("Prize Ladder", icon: "list.number") { sheet = .ladder }
         command("Walk Away", icon: "door.left.hand.open") { confirmation = .walkAway }.accessibilityIdentifier("walkAway")
+        command("Save and Return to Menu", icon: "house.fill") { showingMenu = true }
+            .accessibilityIdentifier("pauseClassic")
         command("Restart Game", icon: "arrow.counterclockwise") { confirmation = .restart }
     }
 
@@ -336,7 +355,7 @@ struct GameView: View {
                 command("Main Menu", icon: "house.fill", emphasized: true) {
                     if store.returnToMenu() { lifelineResult = nil; selectedTab = .game }
                 }.accessibilityIdentifier("mainMenu")
-                command("Play Again", icon: "arrow.counterclockwise") { lifelineResult = nil; store.newGame() }
+                command("Play Again", icon: "arrow.counterclockwise") { lifelineResult = nil; restartClassic() }
                 Text("Highest prize reached: \(galleons(store.highScore)).")
             }
             if game.phase == .won { VictorySeal() }

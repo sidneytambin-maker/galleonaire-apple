@@ -42,6 +42,8 @@ public struct GameState: Codable, Equatable, Sendable {
     public var id = UUID()
     public var level = 1
     public var questionID = ""
+    public var libraryCategory: LibraryCategory?
+    public var questionSnapshot: Question?
     // Optional so saves made before answer shuffling still decode in their original order.
     public var answerOrder: [Int]?
     public var phase = GamePhase.question
@@ -82,6 +84,8 @@ public struct GameArchive: Codable, Equatable, Sendable {
     // Optional for lossless decoding of every pre-statistics archive.
     public var statistics: GameStatistics?
     public var questionContentRevision: Int?
+    public var study: StudySession?
+    public var playerProgress: PlayerProgress?
     public init() {}
     public var recordsOnly: GameArchive {
         var saved = self
@@ -92,18 +96,15 @@ public struct GameArchive: Codable, Equatable, Sendable {
 
 public struct GameEngine: Sendable {
     public let bank: QuestionBank
-    public private(set) var archive: GameArchive
+    public internal(set) var archive: GameArchive
     public var game: GameState? { archive.game }
     public var question: Question? {
-        guard let game, let original = bank.question(game.questionID) else { return nil }
+        guard let game, let original = game.questionSnapshot ?? bank.question(game.questionID),
+              original.answers.count == 4, (0..<4).contains(original.correctIndex) else { return nil }
         guard let order = game.answerOrder else { return original }
         guard order.count == 4, Set(order) == Set(0..<4),
-              let correct = order.firstIndex(of: original.correctIndex) else { return nil }
-        return Question(id: original.id, level: original.level, difficulty: original.difficulty,
-                        category: original.category, text: original.text,
-                        answers: order.map { original.answers[$0] }, correctIndex: correct,
-                        explanation: original.explanation, source: original.source,
-                        sourceURL: original.sourceURL, factKey: original.factKey)
+              order.contains(original.correctIndex) else { return nil }
+        return original.reordered(order)
     }
     public var guarantee: Int {
         guard let game else { return 0 }
@@ -120,11 +121,18 @@ public struct GameEngine: Sendable {
         self.archive.questionContentRevision = bank.contentRevision
     }
 
-    public mutating func newGame(seed: UInt64 = UInt64.random(in: 0...UInt64.max)) throws {
+    public mutating func newGame(category: LibraryCategory? = nil, seed: UInt64 = UInt64.random(in: 0...UInt64.max)) throws {
+        if let category {
+            guard (1...15).allSatisfy({ level in bank.questions.filter { $0.level == level && $0.libraryCategory == category }.count >= 2 }) else { throw GameError.noQuestion }
+        }
+        // Restarting abandons the current game; it does not bank an unclaimed prize.
+        let abandoned = game?.isFinished == false
         var state = GameState(random: RandomState(seed: seed))
+        state.libraryCategory = category
         try drawQuestion(into: &state)
         archive.game = state
         var statistics = archive.statistics ?? GameStatistics()
+        if abandoned { statistics.currentWinningStreak = 0 }
         statistics.gamesStarted += 1
         statistics.highestLevel = max(statistics.highestLevel, 1)
         archive.statistics = statistics
@@ -137,16 +145,16 @@ public struct GameEngine: Sendable {
         return true
     }
 
-    @discardableResult public mutating func answer(_ index: Int) -> Bool {
+    @discardableResult public mutating func answer(_ index: Int, at now: Date = Date(), calendar: Calendar = .current) -> Bool {
         guard select(index) else { return false }
-        return lockAnswer()
+        return lockAnswer(at: now, calendar: calendar)
     }
 
-    @discardableResult public mutating func answerAndAdvance(_ index: Int, questionID: String) throws -> AnswerOutcome? {
+    @discardableResult public mutating func answerAndAdvance(_ index: Int, questionID: String, at now: Date = Date(), calendar: Calendar = .current) throws -> AnswerOutcome? {
         guard let question, question.id == questionID, game?.phase == .question else { return nil }
         // Commit scoring and the next draw together; stale answer controls cannot score a different question.
         var updated = self
-        guard updated.answer(index), let scored = updated.game else { return nil }
+        guard updated.answer(index, at: now, calendar: calendar), let scored = updated.game else { return nil }
         let outcome = AnswerOutcome(question: question, phase: scored.phase, level: scored.level, prize: scored.prize, banked: scored.banked)
         if scored.phase == .correct { guard try updated.nextQuestion() else { throw GameError.noQuestion } }
         try updated.validateArchive()
@@ -160,9 +168,12 @@ public struct GameEngine: Sendable {
         return true
     }
 
-    @discardableResult public mutating func lockAnswer() -> Bool {
+    @discardableResult public mutating func lockAnswer(at now: Date = Date(), calendar: Calendar = .current) -> Bool {
         guard var state = game, state.phase == .question, let selected = state.selectedAnswer, let q = question else { return false }
         var statistics = archive.statistics ?? GameStatistics()
+        var learning = progress
+        learning.record(q, correct: selected == q.correctIndex, studying: false, at: now, calendar: calendar)
+        archive.playerProgress = learning
         statistics.record(question: q, correct: selected == q.correctIndex)
         if selected == q.correctIndex {
             state.prize = bank.ladder[state.level - 1]
@@ -225,7 +236,7 @@ public struct GameEngine: Sendable {
     public mutating func resetHighScore() { archive.highScore = 0 }
 
     private mutating func drawQuestion(into state: inout GameState) throws {
-        let pool = bank.questions.filter { $0.level == state.level }
+        let pool = bank.questions.filter { $0.level == state.level && (state.libraryCategory == nil || $0.libraryCategory == state.libraryCategory) }
         let eligible = pool.filter { !state.visited.contains($0.id) }
         guard !eligible.isEmpty else { throw GameError.noQuestion }
         var history = archive.recent[state.level, default: []]
@@ -234,6 +245,7 @@ public struct GameEngine: Sendable {
         if !fresh.isEmpty { chosen = fresh[state.random.pick(fresh.count)] }
         else { chosen = eligible.min { (history.firstIndex(of: $0.id) ?? Int.max) < (history.firstIndex(of: $1.id) ?? Int.max) }! }
         state.questionID = chosen.id
+        state.questionSnapshot = chosen
         let positions = (0..<4).filter { $0 != archive.lastCorrectPosition }
         let position = positions[state.random.pick(positions.count)]
         var order = (0..<4).filter { $0 != chosen.correctIndex }.shuffled(using: &state.random)
@@ -281,8 +293,20 @@ public struct GameEngine: Sendable {
             guard (1...15).contains(level), Set(ids).count == ids.count,
                   ids.allSatisfy({ bank.question($0)?.level == level }) else { throw GameError.invalidSave }
         }
+        if let progress = archive.playerProgress {
+            guard progress.isValid, progress.classic.answers == (archive.statistics?.answers ?? AnswerRecord()) else { throw GameError.invalidSave }
+        }
+        if let study = archive.study {
+            guard study.isValid, study.deck.allSatisfy({ id in
+                guard let q = bank.question(id) else { return false }
+                return study.scope.category == nil || q.libraryCategory == study.scope.category
+            }) else { throw GameError.invalidSave }
+        }
         guard let g = game else { return }
-        guard (1...15).contains(g.level), let q = question, q.level == g.level,
+        if let category = g.libraryCategory {
+            guard g.visited.allSatisfy({ bank.question($0)?.libraryCategory == category }) else { throw GameError.invalidSave }
+        }
+        guard (1...15).contains(g.level), let q = question, q.level == g.level, q.id == g.questionID,
               g.visited.last == g.questionID, Set(g.visited).count == g.visited.count,
               g.visited.allSatisfy({ bank.question($0) != nil }),
               g.visited.count == g.level + (g.usedLifelines.contains(.freePass) ? 1 : 0),

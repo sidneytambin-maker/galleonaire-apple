@@ -16,20 +16,20 @@ final class ExamTests: XCTestCase {
         XCTAssertEqual(additions.count, 40)
         XCTAssertEqual(additions.filter { $0.difficulty == .intermediate }.count, 20)
         XCTAssertEqual(additions.filter { $0.difficulty == .expert }.count, 20)
-        XCTAssertEqual(classic.questions.count, 1500)
+        XCTAssertEqual(classic.questions.count, 1522)
         for item in additions {
             XCTAssertEqual(classic.question(item.question.id), item.question)
             XCTAssertTrue((item.difficulty == .expert ? 14...15 : 7...10).contains(item.question.level))
         }
         XCTAssertTrue(additions.contains { $0.question.level == 15 })
     }
-    func testPublicExpansionReaches1500AndAddsVarietyToEveryPaper() throws {
+    func testPublicExpansionIsRetainedWithVarietyInEveryPaper() throws {
         let bank = try ExamBank.bundled()
         let classic = try QuestionBank.bundled()
         let additions = bank.items.filter { $0.question.id.hasPrefix("ex_n24_") }
         XCTAssertEqual(additions.count, 196)
-        XCTAssertEqual(classic.questions.count, 1500)
-        XCTAssertEqual(Set(classic.questions.map(\.id)).count, 1500)
+        XCTAssertEqual(classic.questions.count, 1522)
+        XCTAssertEqual(Set(classic.questions.map(\.id)).count, 1522)
         for item in additions {
             XCTAssertEqual(classic.question(item.question.id), item.question)
             XCTAssertNotNil(item.question.sourceURL)
@@ -65,7 +65,8 @@ final class ExamTests: XCTestCase {
         for (id, level) in [("ga_03_27", 3), ("ga_06_56", 6), ("ga_13_03", 12)] {
             let question = try XCTUnwrap(classic.question(id))
             XCTAssertEqual(question.level, level)
-            XCTAssertEqual(question, corrections.first { $0.id == id })
+            let prior = try XCTUnwrap(corrections.first { $0.id == id })
+            XCTAssertEqual(question.answers[question.correctIndex], prior.answers[prior.correctIndex])
             XCTAssertNotNil(question.sourceURL)
         }
         XCTAssertEqual(exam.classifications.first { $0.questionID == "ga_06_56" }?.subject, .films)
