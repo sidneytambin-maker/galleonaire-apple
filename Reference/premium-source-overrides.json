@@ -1,0 +1,234 @@
+{
+  "hbp.slughorn.stagedattack.blood": {
+    "url": "https://www.hp-lexicon.org/thing/dragons-blood/",
+    "note": "The entry verifies the ingredient but its HBP3 cross-reference is a typo; the visit to Slughorn occurs in chapter 4. No facts about later books are presented."
+  },
+  "hbp.cormac.uncle.tiberius": {
+    "url": "https://www.hp-lexicon.org/character/cormac-mclaggen/",
+    "note": "Explicit HBP7 reference."
+  },
+  "hbp.melinda.family.apothecaries": {
+    "url": "https://www.hp-lexicon.org/character/horace-slughorn/",
+    "note": "HBP11 attribution in the introductory quotation; question uses original wording."
+  },
+  "hbp.dumbledore.tomb.material": {
+    "url": "https://www.hp-lexicon.org/thing/dumbledores-white-marble-tomb/",
+    "note": "Use only HBP30 material; exclude the page's Deathly Hallows events."
+  },
+  "hbp.cormac.harry.injury": {
+    "url": "https://www.hp-lexicon.org/thing/gryffindor-quidditch-team/",
+    "note": "Clarifies that the Bludger, rather than the bat itself, strikes Harry."
+  },
+  "cs.harry.firecracker.diversion": {
+    "url": "https://www.hp-lexicon.org/magic/swelling-solution/",
+    "note": "CS11 incident only; exclude supplementary Pottermore recipe."
+  },
+  "cs.dursley.christmas.toothpick": {
+    "url": "https://www.hp-lexicon.org/thing/harry-potters-gifts/",
+    "note": "CS12 gift, not the other years in the source table."
+  },
+  "cs.hermione.christmas.quill": {
+    "url": "https://www.hp-lexicon.org/2018/12/25/christmas-gifts/",
+    "note": "Second-year Christmas paragraph; no later-year gifts shown."
+  },
+  "cs.goyle.polyjuice.khaki": {
+    "url": "https://www.hp-lexicon.org/character/goyle-family/gregory-goyle/",
+    "note": "CS12 colour, excluding later-book actions."
+  },
+  "cs.aragog.diet.scraps": {
+    "url": "https://www.hp-lexicon.org/event/circa-1941-hagrid-acquires-an-acromantula-egg-and/",
+    "note": "CS15 recollection only; no inferred calendar year used."
+  },
+  "cs.aragog.hidden.cupboard": {
+    "url": "https://www.hp-lexicon.org/event/circa-1941-hagrid-acquires-an-acromantula-egg-and/",
+    "note": "Distinct hiding-place fact, not the existing traveller/egg question."
+  },
+  "cs.chamber.shed.skin": {
+    "url": "https://www.hp-lexicon.org/place/hogwarts-school-of-witchcraft-and-wizardry/dungeons/chamber-of-secrets/",
+    "note": "CS16 passage description, not later supplementary construction history."
+  },
+  "cs.escape.fawkes.tail": {
+    "url": "https://www.hp-lexicon.org/character/fawkes/",
+    "note": "The exit occurs at the end of CS17, before the report in McGonagall's office in CS18."
+  },
+  "cs.ron.bedroom.orange": {
+    "url": "https://www.hp-lexicon.org/place/great-britain-united-kingdom/england/west-country/devon/ottery-st-catchpole/the-burrow/",
+    "note": "CS3 room decor only; omit later visitors and changes."
+  },
+  "cs.burrow.attic.ghoul": {
+    "url": "https://www.hp-lexicon.org/place/great-britain-united-kingdom/england/west-country/devon/ottery-st-catchpole/the-burrow/",
+    "note": "CS3 ghoul; no Deathly Hallows disguise information."
+  },
+  "cs.lockhart.required.seven": {
+    "url": "https://www.hp-lexicon.org/thing/harrys-second-year-shopping-list/",
+    "note": "Counted the seven named Lockhart titles, excluding the spellbook."
+  },
+  "cs.hagrid.slug.repellent": {
+    "url": "https://www.hp-lexicon.org/magic/flesh-eating-slug-repellent/",
+    "note": "CS4 reason for shopping; no speculative ingredients."
+  },
+  "cs.hagrid.ron.bucket": {
+    "url": "https://www.harrypotter.com/features/web-the-stranger-with-the-pink-umbrella",
+    "note": "Official feature confirms CS incident; reference chapter 7. Exclude its later-series events."
+  },
+  "cs.endyear.exams.cancelled": {
+    "url": "https://www.harrypotter.com/features/how-important-are-wizarding-exams-in-the-wizarding-world",
+    "note": "Official feature confirms cancellation after the Chamber rescue; CS18, no assumption about external OWL/NEWT administration."
+  },
+  "cs.rescue.points.each": {
+    "url": "https://www.litcharts.com/lit/harry-potter-and-the-chamber-of-secrets/characters/professor-dumbledore",
+    "note": "The book passage explicitly awards 200 apiece, not 200 in total."
+  },
+  "cs.governors.eleven.return": {
+    "url": "https://www.sparknotes.com/lit/potter2/section18/",
+    "note": "Chapter 18 summary; eleven request his return."
+  },
+  "cs.fawkes.harry.loyalty": {
+    "url": "https://www.sparknotes.com/lit/potter2/section18/",
+    "note": "Chapter 18 explanation of the rescue."
+  },
+  "cs.warning.signatory.hopkirk": {
+    "url": "https://www.hp-lexicon.org/character/mafalda-hopkirk/",
+    "note": "CS2 first appearance; no later impersonation information."
+  },
+  "cs.mortlake.odd.ferrets": {
+    "url": "https://www.hp-lexicon.org/character/mortlake/",
+    "note": "CS3, not the speculative name etymology."
+  },
+  "cs.cannons.emblem": {
+    "url": "https://www.hp-lexicon.org/thing/chudley-cannons/",
+    "note": "Logo explicitly attributed to CS3; no later league results."
+  },
+  "cs.lockhart.merlin.class": {
+    "url": "https://www.harrypotter.com/fact-file/magical-miscellany/order-of-merlin",
+    "note": "Official confirmation of the award named in his CS6 introduction."
+  },
+  "cs.arthur.car.fine": {
+    "url": "https://www.harrypotter.com/features/differences-between-muggle-and-wizarding-world-law",
+    "note": "Official confirmation of the 50-Galleon fine reported in CS12."
+  },
+  "hbp.apparition.fee": {
+    "url": "https://www.hp-lexicon.org/thing/apparition-lessons/",
+    "note": "Book-specific fact verified; no speculative spell identification or subsequent-book detail."
+  },
+  "hbp.apparition.three.ds": {
+    "url": "https://www.hp-lexicon.org/trivia/3-ds-of-apparition/",
+    "note": "Book-specific fact verified; no speculative spell identification or subsequent-book detail."
+  },
+  "hbp.apparition.hoops": {
+    "url": "https://www.hp-lexicon.org/thing/apparition-lessons/",
+    "note": "Book-specific fact verified; no speculative spell identification or subsequent-book detail."
+  },
+  "hbp.hepzibah.roses": {
+    "url": "https://www.hp-lexicon.org/magic/orchideous/",
+    "note": "Book-specific fact verified; no speculative spell identification or subsequent-book detail."
+  },
+  "hbp.hepzibah.wig": {
+    "url": "https://www.hp-lexicon.org/character/hepzibah-smith/",
+    "note": "Book-specific fact verified; no speculative spell identification or subsequent-book detail."
+  },
+  "hbp.hidden.book.marker": {
+    "url": "https://www.harrypotter.com/features/sentences-from-the-harry-potter-books-that-ended-up-being-rather-important",
+    "note": "Official article confirms the HBP scene; later-book context excluded."
+  },
+  "hbp.ginny.harry.tattoo": {
+    "url": "https://www.harrypotter.com/features/seven-times-ginny-weasley-gave-fred-and-george-a-run-for-their-money",
+    "note": "Official article confirms the HBP scene; later-book context excluded."
+  },
+  "hbp.ginny.ron.tattoo": {
+    "url": "https://www.harrypotter.com/features/seven-times-ginny-was-sassiest-witch-around",
+    "note": "Official article confirms the HBP scene; later-book context excluded."
+  },
+  "hbp.dumbledore.knitting": {
+    "url": "https://www.harrypotter.com/features/wizarding-hobbies-muggles-would-love-to-do",
+    "note": "Verified book-specific detail; no later-book material included."
+  },
+  "hbp.harry.christmas.snitch": {
+    "url": "https://www.harrypotter.com/features/molly-weasleys-epic-gifts-ranked",
+    "note": "Verified book-specific detail; no later-book material included."
+  },
+  "hbp.ron.birthday.watch": {
+    "url": "https://www.harrypotter.com/features/molly-weasleys-epic-gifts-ranked",
+    "note": "Verified book-specific detail; no later-book material included."
+  },
+  "hbp.slughorn.rupert": {
+    "url": "https://www.harrypotter.com/features/in-defence-of-horace-slughorn",
+    "note": "Verified book-specific detail; no later-book material included."
+  },
+  "hbp.rosmerta.imperius": {
+    "url": "https://www.hp-lexicon.org/character/madam-rosmerta/",
+    "note": "Verified book-specific detail; no later-book material included."
+  },
+  "hbp.dumbledore.body.bearer": {
+    "url": "https://www.litcharts.com/lit/harry-potter-and-the-half-blood-prince/chapter-thirty-the-white-tomb",
+    "note": "Verified book-specific detail; no later-book material included."
+  },
+  "hbp.funeral.lake.singers": {
+    "url": "https://www.litcharts.com/lit/harry-potter-and-the-half-blood-prince/chapter-thirty-the-white-tomb",
+    "note": "Verified book-specific detail; no later-book material included."
+  },
+  "hbp.detention.flobberworms": {
+    "url": "https://www.hp-lexicon.org/thing/flobberworm-parts/",
+    "note": "HBP11 detention instruction; no game potion recipes used."
+  },
+  "pa.flitwick.cherry.drink": {
+    "url": "https://www.hp-lexicon.org/character/filius-flitwick/",
+    "note": "Book-specific scene verified; publisher event kit page 21 for Menagerie details."
+  },
+  "pa.menagerie.rat.game": {
+    "url": "https://www.hp-lexicon.org/creature/common-mammals/rat/",
+    "note": "Book-specific scene verified; publisher event kit page 21 for Menagerie details."
+  },
+  "pa.menagerie.orange.snails": {
+    "url": "https://www.bloomsbury.com/media/kpndbzzi/hpbd-2024-event-kit-digital.pdf",
+    "note": "Book-specific scene verified; publisher event kit page 21 for Menagerie details."
+  },
+  "pa.menagerie.humming.furballs": {
+    "url": "https://www.bloomsbury.com/media/kpndbzzi/hpbd-2024-event-kit-digital.pdf",
+    "note": "Book-specific scene verified; publisher event kit page 21 for Menagerie details."
+  },
+  "pa.flobberworm.class.food": {
+    "url": "https://www.harrypotter.com/features/our-favourite-care-of-magical-creatures-lessons",
+    "note": "Book-specific scene verified; publisher event kit page 21 for Menagerie details."
+  },
+  "dh.birthday.cake.snitch": {
+    "url": "https://www.harrypotter.com/features/best-summer-moments-from-the-burrow",
+    "note": "Read corroborating reference; novel chapter retained separately. Original factual question, no quoted passage."
+  },
+  "dh.lucius.elm.core": {
+    "url": "https://www.hp-lexicon.org/thing/elm/",
+    "note": "Read corroborating reference; novel chapter retained separately. Original factual question, no quoted passage."
+  },
+  "dh.ron.dragomir": {
+    "url": "https://www.hp-lexicon.org/character/dragomir-despard/",
+    "note": "Read corroborating reference; novel chapter retained separately. Original factual question, no quoted passage."
+  },
+  "dh.ron.guide.gift": {
+    "url": "https://www.hp-lexicon.org/thing/twelve-fail-safe-ways-to-charm-witches/",
+    "note": "Read corroborating reference; novel chapter retained separately. Original factual question, no quoted passage."
+  },
+  "dh.snitch.flesh.memory": {
+    "url": "https://www.hp-lexicon.org/magic/flesh-memory/",
+    "note": "Read corroborating reference; novel chapter retained separately. Original factual question, no quoted passage."
+  },
+  "dh.mary.wand.materials": {
+    "url": "https://www.harrypotter.com/features/six-times-dolores-umbridge-was-truly-heartless",
+    "note": "Read corroborating reference; novel chapter retained separately. Original factual question, no quoted passage."
+  },
+  "dh.doge.dragon.pox": {
+    "url": "https://www.hp-lexicon.org/event/elphias-doge-contracts-dragon-pox/",
+    "note": "Read corroborating reference; novel chapter retained separately. Original factual question, no quoted passage."
+  },
+  "dh.ron.dobby.shoes": {
+    "url": "https://www.harrypotter.com/features/wholesome-little-moments-in-the-wizarding-world",
+    "note": "Read corroborating reference; novel chapter retained separately. Original factual question, no quoted passage."
+  },
+  "dh.elder.repairs.holly": {
+    "url": "https://www.harrypotter.com/features/39-favourite-harry-potter-moments",
+    "note": "Read corroborating reference; novel chapter retained separately. Original factual question, no quoted passage."
+  },
+  "op.girls.dormitory.stairs": {
+    "url": "https://www.hp-lexicon.org/place/hogwarts-school-of-witchcraft-and-wizardry/gryffindor-tower/",
+    "note": "OP17 staircase transformation; exclude unrelated floor and room details."
+  }
+}

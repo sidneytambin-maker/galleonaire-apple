@@ -1,0 +1,3138 @@
+{
+  "cs.anglia.witness.fleet": {
+    "contentHash": "7db757c5a423beb4644badeb52ffe6033253f8ea6738aeaa7b17a3ff87c9d7a6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The newspaper report identifies Angus Fleet of Peebles as a witness.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs5/"
+  },
+  "cs.aragog.diet.scraps": {
+    "contentHash": "efd34b6f5e8c6a3633085d045073f69be08b3d6b49e2919831961993c89956b9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Aragog recalls Hagrid caring for him with table scraps.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/event/circa-1941-hagrid-acquires-an-acromantula-egg-and/"
+  },
+  "cs.aragog.hidden.cupboard": {
+    "contentHash": "c69ba444640f203552f8ff8590875a9418f2591b2e1355f4ec24fdfbaca36562",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hagrid kept the young Aragog concealed in a cupboard in the castle.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/event/circa-1941-hagrid-acquires-an-acromantula-egg-and/"
+  },
+  "cs.arthur.car.fine": {
+    "contentHash": "8f3e0e38be49b042c4caa1d9f35b7376ad4b3ea26d43e1a50fd8e392b0a16e70",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The reported fine is fifty Galleons, a substantial sum for the Weasleys.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 12",
+    "verificationURL": "https://www.harrypotter.com/features/differences-between-muggle-and-wizarding-world-law"
+  },
+  "cs.arthur.raids.nine": {
+    "contentHash": "936231eb95fa0d59357ffff2c564706b951cfc54632d783f12d5108e12d6f8ab",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Arthur arrives exhausted after nine raids.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs3/"
+  },
+  "cs.arthur.telephone.lesson": {
+    "contentHash": "0606a32cf5dba926f209ba841795911adf81036eaecb93f35fc9719e09481dc8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Arthur asks Harry to explain how to use a telephone.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs4/"
+  },
+  "cs.binns.essay.assembly": {
+    "contentHash": "3effd38a4b67b480bf4dd94ec84ed8fbe597629968a009ae71d3319679623fff",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The trio must write about the Medieval Assembly of European Wizards.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs9/"
+  },
+  "cs.burrow.attic.ghoul": {
+    "contentHash": "ac09a3d1bddcf02620cd291f7775e8344443bc358207d413c6f8f4643eff79fa",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Weasleys share their home with a noisy attic ghoul.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/place/great-britain-united-kingdom/england/west-country/devon/ottery-st-catchpole/the-burrow/"
+  },
+  "cs.burrow.kitchen.clock.hand": {
+    "contentHash": "f5dab9daae2cb73c8a74564e5c819c36cd9065ce9fa373aa7da6c9b5847ad3e6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: This kitchen clock has one hand and labels about household tasks rather than numbers.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs3/"
+  },
+  "cs.cannons.emblem": {
+    "contentHash": "6dbcae0f56e05d3539afdf64ec0bbe96ad9c370a2c473206e06057a4cc507e15",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The team's emblem combines the initials with a cannonball.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/thing/chudley-cannons/"
+  },
+  "cs.chamber.shed.skin": {
+    "contentHash": "4bfa070ee074ddba51bb61393efdaed030f799d762fd28be27fa01ebe653c931",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The huge discarded skin shows how large the serpent must be.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/place/hogwarts-school-of-witchcraft-and-wizardry/dungeons/chamber-of-secrets/"
+  },
+  "cs.colin.grapes.hospital": {
+    "contentHash": "3cdca61a83b6c837fe29cde80b64f2e59f367214592da1312c14407940bc43fd",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Colin is found with a bunch of grapes intended for the injured Harry.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs10/"
+  },
+  "cs.compulsive.reader.bath": {
+    "contentHash": "a0bf2fb463ccc00f4942bfa4ea07ee1e62edadb5d9ccc2d937f3111c51cd1787",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron describes a witch in Bath forced to keep reading while carrying out other tasks one-handed.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs13/"
+  },
+  "cs.confiscated.keys.shrinking": {
+    "contentHash": "9bccfb06e1d0643ad3a30096e7bfb5a618f7fc772c6df357972e526ef66e24c8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The shrinking keys are an example of magic used to torment Muggles.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs3/"
+  },
+  "cs.dursley.christmas.toothpick": {
+    "contentHash": "6fe09e119f53e04bc573a0df9426b36896ec3b77d0e663400e215ddb6589d4f0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Their meagre gift is a toothpick, accompanied by a request that Harry stay away over the summer.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/thing/harry-potters-gifts/"
+  },
+  "cs.endyear.exams.cancelled": {
+    "contentHash": "e44b8e7d1f1ed602e39d8a6b35776478c74779ba1219812ef81c7406aeb81a0d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The examinations are cancelled as a treat at the end of the troubled school year.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 18",
+    "verificationURL": "https://www.harrypotter.com/features/how-important-are-wizarding-exams-in-the-wizarding-world"
+  },
+  "cs.ernie.apology.harry": {
+    "contentHash": "e74b810a77603ea74016110b276691a3bd3803a7f619e1523375b3107e6d18bd",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ernie acknowledges that he was wrong to suspect Harry of attacking Muggle-born pupils.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs15/"
+  },
+  "cs.ernie.leaping.toadstools": {
+    "contentHash": "afd153286d82b8727c0126dc226aa747abb48bbcd03befeaade3ece37097bd0d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The brief exchange concerns a bucket of leaping toadstools.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 14",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs14/"
+  },
+  "cs.escape.fawkes.tail": {
+    "contentHash": "4cb186bf479690483cc4c3d6c4cf977d31b57f0aaf2857fa8642956cf1c8d365",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fawkes carries the group up the passage, demonstrating a phoenix's great lifting strength.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/character/fawkes/"
+  },
+  "cs.exam.schedule.june1": {
+    "contentHash": "6ea2d5ded1c339bb5f63f25eac1432343bb9d0a23f31f91eb595d312ddaf2cec",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The announced examination timetable begins on the first of June.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs16/"
+  },
+  "cs.fawkes.harry.loyalty": {
+    "contentHash": "1535d421f14bb0d76ae72f7b9b68ec9f7f0148f2dbd26d3205d2af1b0825663b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore explains that Harry must have shown him real loyalty for Fawkes to come.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 18",
+    "verificationURL": "https://www.sparknotes.com/lit/potter2/section18/"
+  },
+  "cs.filch.twins.drawer": {
+    "contentHash": "7d63491a347229f50339a7af114fd5d8fc3f807e0d7e69a2c12c86454bfff9be",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The twins have a drawer devoted to their offences in Filch's filing cabinets.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs8/"
+  },
+  "cs.fred.salamander.firework": {
+    "contentHash": "69bc57d7bdb1c84fdb1e4154bec0f74556a5781e26db5daf601efce87ac1f5b3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fred has taken the fire-dwelling salamander from a Care of Magical Creatures class.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs8/"
+  },
+  "cs.frogbrains.dungeon.five": {
+    "contentHash": "a671fee941d2f1974e5259bdf8b12e0e76875920494f3a12f716af3f7b0ce809",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Nick explains that third-years have accidentally plastered frog brains across the ceiling of Dungeon Five.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs8/"
+  },
+  "cs.ginny.forgotten.diary": {
+    "contentHash": "299f72037c5fbdec55eac190220dcd473ae9eac3a4a3aea701f929cb0a4d42ac",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The family turns back because Ginny has left her diary behind.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs5/"
+  },
+  "cs.governors.eleven.return": {
+    "contentHash": "e002bd643a2a72bfcf627f6c466915f6fb0be6b73ed9426e0f905819176920c0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Eleven governors seek Dumbledore's return and disclose that they had been pressured into suspending him.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 18",
+    "verificationURL": "https://www.sparknotes.com/lit/potter2/section18/"
+  },
+  "cs.goyle.polyjuice.khaki": {
+    "contentHash": "573e645cffc78ac5f1de6c01adbdd17f629fb2d504b4e3cb0b700bafa42c3dd0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Goyle's hair changes the portion to a muddy khaki colour.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/character/goyle-family/gregory-goyle/"
+  },
+  "cs.gryffindor.defeat.threecenturies": {
+    "contentHash": "1e3c5a8251432793f4c46869854f9eecdae549e05ef521d7b1fa7dbd8877e10c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The account says the team suffered its worst defeat in three hundred years while Harry was in hospital.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs7/"
+  },
+  "cs.hagrid.ron.bucket": {
+    "contentHash": "9af49044467c0925fd14039be5a727aedb06898c13012cd1b66fbde260da6fca",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hagrid provides a bucket and shelter when Ron's spell has backfired.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 7",
+    "verificationURL": "https://www.harrypotter.com/features/web-the-stranger-with-the-pink-umbrella"
+  },
+  "cs.hagrid.slug.repellent": {
+    "contentHash": "13909ee12f9d04465a89a459758d3eeb708106c8cf411eecbbecbd6f54489a72",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hagrid explains that pests have been damaging the school cabbages.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/magic/flesh-eating-slug-repellent/"
+  },
+  "cs.hairraising.rattails": {
+    "contentHash": "a61a81ad978d3b7f8266f27c2bd0d7fde822c01ccf7311bef5b6f7a5efcf2ebe",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron cannot remember how many rat tails the assigned potion requires.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs13/"
+  },
+  "cs.harry.birthday.meal": {
+    "contentHash": "2cc80b5fe49b217fcb461e6d66c6624f1f72cd463b8fdccac1d24f0e56e207be",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry receives two slices of bread and a lump of cheese while an elaborate dinner is prepared for the guests.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs1/"
+  },
+  "cs.harry.firecracker.diversion": {
+    "contentHash": "120e621a11fac94b2dc1155f0851707976d43774b5842f6f1ff83d7df1e67803",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The firecracker causes Swelling Solution to splash over nearby pupils.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/magic/swelling-solution/"
+  },
+  "cs.harry.window.bars": {
+    "contentHash": "523a7e9afbcda59479199c443ebe6401f925536cfe91fc37d31aa96575e32015",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Vernon employs someone to fit bars so that Harry cannot leave through the window.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs2/"
+  },
+  "cs.hermione.christmas.quill": {
+    "contentHash": "411bb7daa9de56676c9f9b41b9bf4cb9ad98c4dbb97e7903f724fad28b62c05f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione's present is an eagle-feather quill.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/2018/12/25/christmas-gifts/"
+  },
+  "cs.hermione.portable.fire": {
+    "contentHash": "c8fd9de39ae724bf14d3dd818017ca614ee6160f042281e0e78650da11c333dc",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione can carry the waterproof magical fire to the place where she is brewing.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs11/"
+  },
+  "cs.lockhart.ghoul.teastrainer": {
+    "contentHash": "1b96cb015aad850a5fc8a0654fda2aef0f60ad1e9fcf7fdef91b1a5dfb808372",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione flatters Lockhart by mentioning his account of trapping a ghoul with a tea-strainer.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs10/"
+  },
+  "cs.lockhart.hagrid.kelpies": {
+    "contentHash": "cee118d387289bce45ded4d9d30daf85faeaea4fa95d9593a1f22f5280a61e65",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hagrid complains that Lockhart has been explaining how to get kelpies out of a well.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs7/"
+  },
+  "cs.lockhart.merlin.class": {
+    "contentHash": "0a634813b7cce09b6bab09e09718a8b1e4cd381282d96cbcd2c9cda0dbcc6a17",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lockhart introduces himself as a recipient of the Third Class award.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 6",
+    "verificationURL": "https://www.harrypotter.com/fact-file/magical-miscellany/order-of-merlin"
+  },
+  "cs.lockhart.ouagadougou.claim": {
+    "contentHash": "8bf0e53fd868c1139a743a4f00fa4ed2ee4fb82abbc9e615e5d4e7745cb80d88",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lockhart names Ouagadougou and directs attention to his autobiography; this is his claim, not a verified achievement.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs9/"
+  },
+  "cs.lockhart.required.seven": {
+    "contentHash": "b2932fce90f3837615f9527529bb19e9c31f0425d51e46dc4a1a641ee23d534c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Seven Lockhart titles are listed alongside the Grade Two spellbook.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/thing/harrys-second-year-shopping-list/"
+  },
+  "cs.lockhart.werewolf.poem": {
+    "contentHash": "daea3691986d89cdb4ac0e254f6736a704044e71367b8b8f9f5ab4c20a7dbda1",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lockhart asks the class to compose a poem celebrating the supposed exploit.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs10/"
+  },
+  "cs.mandrakes.mature.pots": {
+    "contentHash": "c99edb92e91a59adf5ff76391d8f693a6b74165956c8ffcc6cb5cac9bc4fb163",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Sprout is waiting for this sign before the Mandrakes can be used to restore the petrified victims.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 14",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs14/"
+  },
+  "cs.mason.occupation": {
+    "contentHash": "dc0b60b2167bc22cc2e96b047aff9e9030b009bbc036c3cf597104a33affaa58",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Vernon hopes to secure a large drill order from the wealthy builder.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs1/"
+  },
+  "cs.mcgonnagall.arrival.drink": {
+    "contentHash": "276bc489deee0794b2df134543aad924773023d1bc12224bcf60fba3aa8bf304",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The food appears with silver goblets and a jug of iced pumpkin juice.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs5/"
+  },
+  "cs.memory.dumbledore.auburn": {
+    "contentHash": "c8fe13fdc0d10081696becafb522f6dfd435088e63df2f36a87f4adc0a5a1757",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The younger Dumbledore has long auburn hair and a matching beard.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs13/"
+  },
+  "cs.mortlake.odd.ferrets": {
+    "contentHash": "dfc4e6dc7a79fc0b976697d59bd9bc7ce8e9e835355900e312f5e569b3398828",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Arthur reports that a raid uncovered unusually altered ferrets.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/character/mortlake/"
+  },
+  "cs.myrtle.olive.teasing": {
+    "contentHash": "6e00f93eda10b3d4c1f8603fa6bbfb55e3c603b83de51d595745253abf4e3611",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Myrtle names Olive Hornby as the pupil who had been making fun of her.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs16/"
+  },
+  "cs.percy.owl.twelve": {
+    "contentHash": "dc8449e6705de8224c54b4526e8a3e732f2f0899d97ddb01817081496194a471",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron reports Percy's twelve O.W.L.s while noting that he has unusually little interest in boasting.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs4/"
+  },
+  "cs.petunia.pan.swing": {
+    "contentHash": "83e4faab88855b1cd1af7ca44fd6de60d12f10b340da985729a5f5481b34f06c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Petunia swings the frying pan at Harry, who ducks out of its way.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs1/"
+  },
+  "cs.pixie.lockhart.wand.window": {
+    "contentHash": "451e38238427d8cce7e2f8e2c521386af809bc342bbbac728716962c59d653b0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: One of the released pixies seizes the wand and throws it outside.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs6/"
+  },
+  "cs.pixies.neville.ears": {
+    "contentHash": "dd2f0a9eff95133ea65eb4a4fa4707115da410a82a68bf4c93546858f38448e1",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Neville is lifted by the ears during Lockhart's chaotic first lesson.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs6/"
+  },
+  "cs.rescue.lock.hairpin": {
+    "contentHash": "6ad82253434a12744b591f98fcc9d85e9c681bd18d161195861201b3c519d510",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: George opens the lock with an ordinary hairpin rather than a spell.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs3/"
+  },
+  "cs.rescue.points.each": {
+    "contentHash": "3ce7e8a8332efb1fb9f1fdaaa24f23afbd5cf649feda5448d65dc3360235daee",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Each boy receives two hundred points for Gryffindor, in addition to his school award.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 18",
+    "verificationURL": "https://www.litcharts.com/lit/harry-potter-and-the-chamber-of-secrets/characters/professor-dumbledore"
+  },
+  "cs.riddle.chamber.search.years": {
+    "contentHash": "2f710e7550984bf1163e65fec06889cae2f85559c401d6e41900ef6397b48486",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Riddle says that discovering the entrance and researching the Chamber took him five years.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs17/"
+  },
+  "cs.riddle.diary.age": {
+    "contentHash": "b72198cfea7237cadce8aa2f712361f0745af8831ed926c2714b7717b3d58413",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Riddle describes the diary as preserving his sixteen-year-old self.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs17/"
+  },
+  "cs.riddle.medal.merit": {
+    "contentHash": "0f62dcf7989ea297a8516e38a9836d0b7a9f152e947c6df4d78b1e618d6db503",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: They find his name on a Medal for Magical Merit as well as in the list of former Head Boys.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs13/"
+  },
+  "cs.ron.bedroom.orange": {
+    "contentHash": "d9f6e281104ae4d6d93c5a868e2181884818c4fb968e2029b5a98ff295c00f15",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron's bedroom is decorated in bright orange hangings and posters.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/place/great-britain-united-kingdom/england/west-country/devon/ottery-st-catchpole/the-burrow/"
+  },
+  "cs.ron.broom.shootingstar": {
+    "contentHash": "1879bc53b4df352a34a7ac000030eca9b31ad1f3d77aec0d4acc90d4249167b6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron uses an old Shooting Star during the family's informal Quidditch games.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs4/"
+  },
+  "cs.ron.cup.polish.fourteen": {
+    "contentHash": "d5b5a94f58a9358a186983b5fa3e856f9d746c00658c81dee6732d1b47d02ed3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron says he had to buff the cup fourteen times before Filch was satisfied.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs7/"
+  },
+  "cs.ron.teddy.spider": {
+    "contentHash": "a5d5e7e008693ebad1d30a357aa58be6c7e577717347dc7184ff62b2c5e86c6c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron says Fred transformed his teddy bear after Ron broke Fred's toy broomstick.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs9/"
+  },
+  "cs.slytherin.statue.face": {
+    "contentHash": "9361d6c51850537691be82167455e2f5f0295fd41d66fff48949bc9a6897a6bc",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The statue has an aged, monkey-like face above its long stone beard.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs17/"
+  },
+  "cs.snape.eveningprophet": {
+    "contentHash": "9791f1e670046b8cc3be56e11b85e09c2f43a3c6e077780196afe69b0f25555f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Snape uses the Evening Prophet's report to show that Muggles saw the car.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs5/"
+  },
+  "cs.sonnets.limerick.effect": {
+    "contentHash": "416a1425f1565fd3055edce5b0bb5569c22ea8972ee07d5c0071efcf2f21d969",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron gives lifelong limerick-speaking as an example of why unfamiliar magical books can be dangerous.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs13/"
+  },
+  "cs.sprout.tentacula.teething": {
+    "contentHash": "8d8b8b3de5ddbdcdf881888961d43912ea56864e2e7dd5ba3563e7dd3c7b77e2",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Sprout warns the pupils about the Tentacula and slaps back its approaching feelers.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs6/"
+  },
+  "cs.underage.decree.year": {
+    "contentHash": "b6305d2fe7f04a889dd5f2c286f757b6a67327166cdbab22c44695a22683e588",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Ministry's warning cites the 1875 decree after magic is detected at Privet Drive.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs2/"
+  },
+  "cs.warlock.convention.1289": {
+    "contentHash": "fa11b29e61113390de25d380bbfc405e060114cc03419667545d48bad7cc5764",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Binns's lecture concerns the International Warlock Convention of 1289.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs9/"
+  },
+  "cs.warning.signatory.hopkirk": {
+    "contentHash": "c46ea6374a0b44d5fb3ec9c9f674d8559bbaeca0c699a10f0ab48ad2e260a817",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Mafalda Hopkirk signs the warning from the Improper Use of Magic Office.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/character/mafalda-hopkirk/"
+  },
+  "cs.wireless.witchinghour": {
+    "contentHash": "8a43f840bff74f5c4a9c63c28e4a704fcb246476846dd62f8b51c061c19ef607",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry hears the radio announce Witching Hour during his first breakfast at the Burrow.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/cs/cs3/"
+  },
+  "pa.animagus.register.seven": {
+    "contentHash": "9e326a0c7cd0f99f5f05b876c16025221b7d91df709eafb784d43fe46b365ea7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She finds seven registered examples; an unregistered Animagus would not appear there.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 18",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa18/"
+  },
+  "pa.broom.kit.navigation": {
+    "contentHash": "14833213f7e05b12e32d8942cc7035272d7cb2073d0bc0bbffe1af78c26dfa6f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The compass can clip onto a broom for long journeys.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa1/"
+  },
+  "pa.broom.polish.brand": {
+    "contentHash": "650b9024c4ac62ef302f993b438c91d44bc6553981f94ee16c6579b0317973e3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The kit contains Fleetwood's High-Finish Handle Polish.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa1/"
+  },
+  "pa.buckbeak.execution.date": {
+    "contentHash": "57a64e4f27f25531721d24981a0e650b6364afa7b12144c073f16f5a7b049bd6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The notice specifies sundown on 6 June.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 21",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa21/"
+  },
+  "pa.buckbeak.precedent.manticore": {
+    "contentHash": "df4be44bc2c940d425856092fd6ab7f1d24dca6ebe731bd7bef18eb7c8143228",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The trio finds this unsatisfactory precedent while researching Buckbeak's defence.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa11/"
+  },
+  "pa.bus.queasy.passenger": {
+    "contentHash": "5c8832fd13b3194ec20fdf43729e19e6d1ffc9b48a97b6f7be3e9ad0c2e39d4c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Madam Marsh looks unwell from the journey.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/"
+  },
+  "pa.bus.street.furniture": {
+    "contentHash": "e1fcdcfc835ef64bfab6aaa9e410181d670634893afafce95d7f922e6ede67b5",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Street furniture shifts aside to let the bus pass.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/"
+  },
+  "pa.cedric.offers.rematch": {
+    "contentHash": "b932356bf2bc323a7144c5fd5ca1a610c85ccf9339e7a048eb3e9b561386fddb",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Cedric offers to replay, although the result stands.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa9/"
+  },
+  "pa.cho.school.year": {
+    "contentHash": "8bfcbb8cfea707e6fb795750aae8b7e30436bac7e57a7ad49aaf95468fa7f8c9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Cho is a fourth-year student during Harry's third year.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa13/"
+  },
+  "pa.crookshanks.steals.passwords": {
+    "contentHash": "67ddef1cc3acb4aa5c1e4d1b6f92fbf81614ac59ecc13ea4471454d13e89d3a8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Crookshanks brings Sirius the written list.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 19",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa19/"
+  },
+  "pa.draco.roots.ron": {
+    "contentHash": "9f909659c40afe0cbfc31edc3a291998064f2c9dae20102540db4aa0f5adab90",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Snape makes Ron hand over his correctly cut roots.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa7/"
+  },
+  "pa.dudley.kitchen.television": {
+    "contentHash": "3d3a52f84821c313676639c7413b291d4e557cd5964ab02541819f723562c442",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The new television saves him the walk to the sitting room.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa2/"
+  },
+  "pa.false.dementors.fourth": {
+    "contentHash": "54217dffc350e245c988f49469cad7de3b14da35efcf1e780cbed5d671adecf2",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Flint joins the three in the attempted distraction.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa13/"
+  },
+  "pa.final.fifty.point.lead": {
+    "contentHash": "86adc6c7680bb336782b0c8aa30fbb1c60b9ff91675d7143b1575df0f0089f13",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Wood tells Harry that a smaller lead could win the match but lose the Cup.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa15/"
+  },
+  "pa.firebolt.advert.braking": {
+    "contentHash": "6ed49043ce02e901b31da703e84a6dc9bc29b2f125e763bdb4c8ba6051b04c89",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The shop's description includes an unbreakable braking charm.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa4/"
+  },
+  "pa.firebolt.irish.order": {
+    "contentHash": "359c01b8a32ff9131446a5d0efc0e83b2e4360a5d19c9c12cef86d7d41d62cdf",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Irish team's order is mentioned while Harry admires the broom.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa4/"
+  },
+  "pa.flitwick.cherry.drink": {
+    "contentHash": "9e19a896c466e1762510b8a67d7c6fdbec6783770cf78179baa5089adbc94f61",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Flitwick's drink is served with ice and an umbrella.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/character/filius-flitwick/"
+  },
+  "pa.flobberworm.class.food": {
+    "contentHash": "a002eccc365ee99399b63f5cfa06200796742a5cb8cb77c08bf14288b814ecc3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The class feeds the worms shredded lettuce.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 8",
+    "verificationURL": "https://www.harrypotter.com/features/our-favourite-care-of-magical-creatures-lessons"
+  },
+  "pa.halloween.live.decorations": {
+    "contentHash": "df96b340acaed71828a205a08b26212a1ed5a9ca7e06089dc1331cbb744c6845",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Live bats accompany the pumpkins and orange streamers.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa8/"
+  },
+  "pa.harry.christmas.jumper.lion": {
+    "contentHash": "5840553431d38c1628f5b8ab488e7bff82203874584cff16e4d671d050c61fc0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Mrs Weasley's jumper has a Gryffindor lion on it.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa11/"
+  },
+  "pa.hermione.broomkit.gift": {
+    "contentHash": "18e7ce17e75881d27f5efa65aba9bd6cb1f36a37cbba025cf89070219349a4e7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Her present helps Harry maintain his broomstick.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa1/"
+  },
+  "pa.hermione.missed.cheering": {
+    "contentHash": "2a64e7b5d1d0a24245aa7fde659f5bd63557cd5abb2b0f57f84a01d057606827",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She is upset to have missed the Cheering Charms lesson.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa15/"
+  },
+  "pa.homework.witchburning.century": {
+    "contentHash": "32c162ebd0bbeddd6f3ad5210423aab5b9b4b37c137d4ae493aaec17b9f8ffa7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: His essay examines fourteenth-century witch-burning.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa1/"
+  },
+  "pa.honeydukes.blue.bubbles": {
+    "contentHash": "5fb02edaddcead4cc34199f22a72ab9eff0a8ebe27ab4f79bce5c7a274b9fa76",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The gum produces unusually persistent bubbles.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa10/"
+  },
+  "pa.lake.patronus.self": {
+    "contentHash": "e45581b14331c36c253a557b037cc5917c35968b86d052e22523a1b954dabe0a",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry realises that he saw his own future actions across the lake.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 21",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa21/"
+  },
+  "pa.lupin.returns.map.cloak": {
+    "contentHash": "d472d19b4d47862defb4ba36db0e795a470bb6dce5122589ca37193c4837aaa1",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lupin returns the cloak and the confiscated map.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 22",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa22/"
+  },
+  "pa.malfoy.grabs.firebolt": {
+    "contentHash": "4e452b93672c727bcce042793640832fa2125111e6433a87442002009240e370",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Draco physically holds the broom back by its tail.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa15/"
+  },
+  "pa.map.invisibility": {
+    "contentHash": "5aaebfdd6af9dab23e3bc45428990fc0a89c3d3b4db05038a0c9576ffb3ea894",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The map can show him even while the cloak hides him from sight.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa17/"
+  },
+  "pa.marge.childhood.gift": {
+    "contentHash": "51e64c608612af0b7942c228ab55e980722e7b3b31b8f7638a3d4bee7e4310f8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Marge gave Dudley a robot and Harry dog biscuits.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa2/"
+  },
+  "pa.marge.dudley.banknote": {
+    "contentHash": "46cbe077e7dd2706750cc23581eb4694c5c0defd0ce611894336294f13f6f862",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She slips him a twenty-pound note during their greeting.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa2/"
+  },
+  "pa.marge.erased.memory": {
+    "contentHash": "8cf8620dd18828417523fb4ec2954b306316d6c079a2b81dc533bbcb3c7b4daa",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Ministry removes her recollection of being inflated.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/"
+  },
+  "pa.marge.reversal.department": {
+    "contentHash": "afc040d4a7a67ad8efd7a2ff916c11360d07c32789651b7e048ce63600fd8edb",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Specialists from the Accidental Magic Reversal Department attend to her.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/"
+  },
+  "pa.menagerie.humming.furballs": {
+    "contentHash": "1cc0b2366271b9c1f6ecaa925abaf61c148fec184183ec37bc13555d9279fc1f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The small furballs hum loudly in their basket.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 4",
+    "verificationURL": "https://www.bloomsbury.com/media/kpndbzzi/hpbd-2024-event-kit-digital.pdf"
+  },
+  "pa.menagerie.orange.snails": {
+    "contentHash": "c065936391aa6e15d913631607b2aa521b656378771bbd33685e77b3ca160a82",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Orange snails move up the side of their glass tank.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 4",
+    "verificationURL": "https://www.bloomsbury.com/media/kpndbzzi/hpbd-2024-event-kit-digital.pdf"
+  },
+  "pa.menagerie.rat.game": {
+    "contentHash": "cebd446640da70f2e9e308888173abe99806a8ed6550b5e029fd70364cfe22a0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The rats use their tails in a skipping game.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/creature/common-mammals/rat/"
+  },
+  "pa.neville.boggart.hat.bird": {
+    "contentHash": "2d0a759196ac415205605318af140da42911fc2af36b3e95b12e777d536e178b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Neville imagines a hat topped by a stuffed vulture.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa7/"
+  },
+  "pa.ordinary.rat.lifespan": {
+    "contentHash": "da475a9ed17d0c45e78037a802607c3f1c86e86975767eb7b68b1ba98b80cea7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She expects an ordinary rat to live about three years.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa4/"
+  },
+  "pa.patronus.boggart.container": {
+    "contentHash": "0e30591da3bb8d42b40bb798f0e00fc0c4d7798e88f48f57e10a65379cd2ae86",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lupin keeps the practice creature in a packing case.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa12/"
+  },
+  "pa.patronus.lesson.time": {
+    "contentHash": "d5b9333c0531ae0f0b3709cb34fc62761ab707ebe4e4c95453cdd76c738f5f4f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Their evening tutorial is arranged for eight.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa12/"
+  },
+  "pa.peppermint.toads.effect": {
+    "contentHash": "ac305e247b601a3f78f31203359b515400b2ec7fdc843bed02b600a46bf1031a",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The creams are advertised as hopping in the stomach.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa10/"
+  },
+  "pa.pettigrew.escape.wand": {
+    "contentHash": "75817da1860ba0fcbd043ed18a6a95529854f8812f0e2bd1a9d9ec26f5fa1d91",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Pettigrew takes Lupin's fallen wand during the confusion.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 20",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa20/"
+  },
+  "pa.ripper.attacks.vernon": {
+    "contentHash": "679eb2a7d5d08c9e7f0a01b5b9c5364ae27bc7331e7a147ce096a24e61dc9292",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ripper attacks Vernon as he tries to hold onto Marge.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa2/"
+  },
+  "pa.ron.crocodile.heart": {
+    "contentHash": "6980270e62474e9cd5154f5b09a594b2a6ab637a22640d9447e91a2b972bb1f1",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron hits Draco with a crocodile heart and loses house points.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa10/"
+  },
+  "pa.ron.replacement.wand.length": {
+    "contentHash": "f21896d1bcc700b4e1aa8e3e9bf3710179659c1b08e82a0914b7fec902e96cc3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron shows a new fourteen-inch wand.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa4/"
+  },
+  "pa.scabbers.hagrid.milk": {
+    "contentHash": "6bb9c10f04df14e812c7622bc7398e2f8ef10a5e5eddd4276672a952fbc5f4e7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Scabbers is hiding in the milk jug.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa16/"
+  },
+  "pa.sirius.home.offer": {
+    "contentHash": "7c82f8fcc8b863d336e0c9080ec7595b4f4aaf7c4afc75e8f3d57c055f2ab4fb",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry is delighted at the prospect of leaving the Dursleys and living with Sirius.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 20",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa20/"
+  },
+  "pa.snape.shack.cloak": {
+    "contentHash": "535b9d5d119fbb50da796bea1cf7fa204404135e7511cc048862357a0710485f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Snape uses the cloak Harry left outside.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 18",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa18/"
+  },
+  "pa.snape.three.disarmers": {
+    "contentHash": "8abd92c1367a77d1df36397608c199806941c10d5a1013c4c046d207e43e6329",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The three students cast together, with a much stronger combined effect.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 19",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa19/"
+  },
+  "pa.street.explosion.cover": {
+    "contentHash": "809cbd549fcf37c6ec30e95345f39d7ff22beb34bd6c56b97013968b2eebbab2",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ernie describes the official Muggle explanation as a gas explosion.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/"
+  },
+  "gf.bagman.goblins.debt": {
+    "contentHash": "286f6e84d1cd12c8e446e96f979a16a21baeceb6e4ab5c3722dc54518b1e1049",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: His borrowing from goblins leaves him in serious trouble.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 37",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf37/"
+  },
+  "gf.beauxbatons.horses.whisky": {
+    "contentHash": "a7efed4be423e780fe2906e9a96cc1d62764060cf60b04146afbaa14da4acc14",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She specifies single-malt whisky when arranging their care.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf15/"
+  },
+  "gf.bertha.holiday.country": {
+    "contentHash": "7ea458cbe0e9c8f7d1a6aefdb4660f6c49ca4620550d73e00c7615b3bf8216f3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Her disappearance in Albania concerns the Ministry employees.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf5/"
+  },
+  "gf.bill.dragonhide.boots": {
+    "contentHash": "3ba00039878b9505d52e20bca06cbe5653e642539f22663d173023975df53d38",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry recognises the boots as dragon-hide rather than ordinary leather.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf5/"
+  },
+  "gf.boris.statue.gloves": {
+    "contentHash": "3894b2765ed8a3a0da60ddea82b8e9e2c5724c79f2de9e890fed900749702242",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Boris is depicted wearing each glove on the wrong hand.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 25",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf25/"
+  },
+  "gf.britain.hosting.gap": {
+    "contentHash": "c2a2af5875c7d1c5f94917f5037daea94852676373850d33ceac94b848e57626",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The invitation describes a thirty-year gap.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf3/"
+  },
+  "gf.bulgaria.souvenir.scarves": {
+    "contentHash": "2b547cc26d8cf39340e01a950aefce0fc2034080dac8fd01aad3965b8bf36421",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The scarves have animated roaring lions.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf7/"
+  },
+  "gf.cedric.sixth.year": {
+    "contentHash": "f1d01b6e7805d289c8f42e40017447c643257cbf3fc15974ab434a3b407b5940",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Cedric is a sixth-year student, older than Harry but still at school.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 20",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf20/"
+  },
+  "gf.charlie.failed.destination": {
+    "contentHash": "dc21755e9026a7c00f8611745e9c7a905272d129693dd099247c1dde02909a06",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fred says Charlie arrived five miles south of his intended destination.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf6/"
+  },
+  "gf.crouch.junior.kiss": {
+    "contentHash": "7ba740c7afac98005f4d15f96e9d4d17cbd9c160237f9a38851273b8a3a42f58",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Dementor destroys his ability to testify.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 36",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf36/"
+  },
+  "gf.dobby.socks.shop": {
+    "contentHash": "4449f456ce1933581f51b12756f18360b18dc94daf704cb08ebe691621a61494",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: They choose unusually decorated socks at Gladrags.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 27",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf27/"
+  },
+  "gf.dream.eagle.owl": {
+    "contentHash": "89a0e5992f6ee63c715452c9bde0e9db48c983208ae2d120f8a111a4730b89d4",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: His dream begins with a ride on an eagle owl.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 29",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf29/"
+  },
+  "gf.dudley.tongue.length": {
+    "contentHash": "a8e3c7db1fd848189b0b56bc9568c5afa16df84ed61549c5b6871dd76863a068",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Arthur reports that the tongue reached four feet.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf5/"
+  },
+  "gf.england.transylvania.loss": {
+    "contentHash": "23fdd5f55c5011e29afd0c2a3e7803c49a610b805008f3674df207699ac78c28",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Charlie recalls England's heavy defeat by Transylvania.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf5/"
+  },
+  "gf.filch.forbidden.count": {
+    "contentHash": "376e3597774915fcbe8571534696b8d9537e82d3e1d436b2175ab14eead0f4e2",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore gives the total as four hundred and thirty-seven.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf12/"
+  },
+  "gf.final.task.family.visitors": {
+    "contentHash": "413b65d8a1c03cffca1e1f97dc633f94a890c830d1d28b3104ff7424f292cf1d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Mrs Weasley and Bill come as Harry's family visitors.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 31",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf31/"
+  },
+  "gf.frank.bryce.gardener": {
+    "contentHash": "44994375479ba2d16b41922cf229d5895de69a0807b60608af70ed79707414d1",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Frank continues tending the grounds after the Riddles' deaths.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf1/"
+  },
+  "gf.ginny.yule.neville": {
+    "contentHash": "6f1b5d0dbe3d56563ec308db649294aae717bdd11e38e916bceca53629f93607",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ginny goes to the ball with Neville.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 23",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf23/"
+  },
+  "gf.graveyard.headstone.name": {
+    "contentHash": "05ad7d5f55aed9c7160fbb5f6cd93382641409cb61f661ccf8ae461df001c455",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The headstone bears the name Tom Riddle.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 32",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf32/"
+  },
+  "gf.harry.four.birthday.cakes": {
+    "contentHash": "761c04a621e91ded664f73fc8f0cefc02225e7191d35521d4537e7e46872db82",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron, Hermione, Hagrid and Sirius each send a cake.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf3/"
+  },
+  "gf.harry.low.potion.supplies": {
+    "contentHash": "5aa3258dfa7142969a88692683903638b955e701a32397a033d1326ff2a49790",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: His kit is running low on lionfish spine and belladonna essence.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf10/"
+  },
+  "gf.herbology.shared.house": {
+    "contentHash": "451b3df7083414729ab9ecca8f753770319ccfda81fec4b9b3e3c0532212f447",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The fourth-year Gryffindors have Herbology with Hufflepuff.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf13/"
+  },
+  "gf.hermione.europe.schools.book": {
+    "contentHash": "a432d697c7caa79239545bc138edb51ed6e4a505caea978d7a1160b0c5afc9a4",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Her reading about European magical education helps her recognise their school.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf9/"
+  },
+  "gf.little.hangleton.pub": {
+    "contentHash": "45ca30056ced10961dbb72e37dedc75c16e21ee437ca0557ace984780c7f89cd",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The villagers discuss the Riddle deaths at the Hanged Man.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf1/"
+  },
+  "gf.lucius.stmungos.donation": {
+    "contentHash": "3c2045fb8fa8f31ad17bd472cab2327f962b263da7236dd8b9d0b1fe2c4e72ef",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fudge mentions a generous contribution to St Mungo's.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf8/"
+  },
+  "gf.maxime.big.bones": {
+    "contentHash": "f86a2e94710bc540c9e5f301314c703ea2d6b0eede7f0061733c869098437ae4",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She refuses Hagrid's suggestion and attributes her stature to large bones.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 23",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf23/"
+  },
+  "gf.mcgonagall.stops.ferret": {
+    "contentHash": "3f8aef8658ceba5892fc495a866424ab9d6e686974c6b0e988b62fad940753d0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: McGonagall intervenes and objects to Transfiguration as punishment.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf13/"
+  },
+  "gf.moody.trunk.locks": {
+    "contentHash": "5d68e8dcb597e88a77f1a160accd1fb8f8292fe0d8f6adac80d5c84fa3711917",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore opens the trunk's seven locks to reach the captive Moody.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 35",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf35/"
+  },
+  "gf.mundungus.false.tent.claim": {
+    "contentHash": "a92a3e62cb30389989ff43849934695dea12ba5f9555de745bb88ffba320f332",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Percy knows that Mundungus's claimed luxury tent was merely a makeshift shelter.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf10/"
+  },
+  "gf.myrtle.ministry.restriction": {
+    "contentHash": "eaa7bf382e2c07d767e3d82bda648349207f65629b6d9a76aa1e6ab27519f376",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: A complaint to the Ministry forced Myrtle back to Hogwarts.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 25",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf25/"
+  },
+  "gf.owlery.west.tower": {
+    "contentHash": "20901631d6f35e3d0ecf96688a2d4d8e65fbfa36219ee0a830ea40101834d864",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Owlery occupies a draughty room at the top of West Tower.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf15/"
+  },
+  "gf.peeves.water.balloons": {
+    "contentHash": "6c2c2a56ed90c15e16db2f45409c99af6a8218505b2cc77e932f0046af680880",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Peeves adds to the students' soaking with water-filled balloons.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf12/"
+  },
+  "gf.percy.second.task.judge": {
+    "contentHash": "e3cec2740a7ee0032e5c16c693d489399f9b162592519ec032b8b4067ef60a1f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Percy deputises for his missing superior.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 26",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf26/"
+  },
+  "gf.perkins.lumbago": {
+    "contentHash": "a7316cf7a4a5719d464295d7dc5a4a10dff023182234834c04960c1966e932d8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Arthur mentions Perkins's lumbago when explaining the borrowed camping equipment.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf7/"
+  },
+  "gf.portkey.basil": {
+    "contentHash": "7cca044d954bf45c3c9aca74e12e9b436303351c449bfb2170f31b34a93d253e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Arthur greets the official as Basil.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf7/"
+  },
+  "gf.portkey.stoatshead.hill": {
+    "contentHash": "3b77de5cd808f0e460113cd350b3eea18da8b266275ec95c9cd870bb34c90563",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: They climb Stoatshead Hill to reach the departure point.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf6/"
+  },
+  "gf.riddles.medical.mystery": {
+    "contentHash": "8f547040a6db616d069b1dabfba883c6644b24e59201b1bb25158e366abfd84f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The bodies show terror but no detectable physical cause of death.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf1/"
+  },
+  "gf.rita.captured.hospital": {
+    "contentHash": "a530d8e4572cdc56d1532506197064d4dcfca916a2be22bdf4d6c3bfaa8a402d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione catches her eavesdropping at a hospital-wing window.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 37",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf37/"
+  },
+  "gf.rita.crocodile.bag": {
+    "contentHash": "4c470f5ee9568d0b80f8bb992876908015e85aa03c26782e70e42bf1e64570c6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Rita carries a crocodile-skin handbag.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 18",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf18/"
+  },
+  "gf.rita.photographer.bozo": {
+    "contentHash": "0e63a9c3c8df4a21b6f160922ca770211194522c3d369bdd52161421147a11ab",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Bozo works alongside Rita as her photographer.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 19",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf19/"
+  },
+  "gf.screaming.smelly.socks": {
+    "contentHash": "4e26bbeb7e3c15b7c345c9c697e1ea410c367f1321766cbc37102885920d94c9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The socks have an audible warning when they become excessively smelly.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 27",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf27/"
+  },
+  "gf.secrecy.sensor.response": {
+    "contentHash": "2fca8b94fe548b48fd70bca487f865983141fc32b88708bcc8d2f50b5413fb6a",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The device vibrates when it detects them.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 20",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf20/"
+  },
+  "gf.sphinx.riddle.solution": {
+    "contentHash": "e041b17b671ee87e6e064b3eb9c5c976a8afcbf6e544aeecdb4e1ebeb6aa11ad",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry combines the smaller clues to identify a spider.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 31",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf31/"
+  },
+  "gf.tournament.1792.cockatrice": {
+    "contentHash": "78287008e2afae7ca1f221ccfdba7989c94cb9154345bb503c99bb0fe143399f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione recounts a cockatrice escaping the champions' control.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf15/"
+  },
+  "gf.unforgivable.spider.demonstration": {
+    "contentHash": "2934633121c633cbcdc60221552dd20d6b044fa75e6fb555956c62abf6e9e5a0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The teacher demonstrates the three curses on spiders.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 14",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf14/"
+  },
+  "gf.unicorn.silver.age": {
+    "contentHash": "134d6cca1703866e65fdd650fe3132b17759a1c432e741215f94cf1c5a941ae4",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hagrid places the silver stage at about two years old.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 26",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf26/"
+  },
+  "gf.wand.web.phoenix.song": {
+    "contentHash": "cec9db5ce73b60f7ace6374a34b636a8487b6911896f52d8b2e21bcede27bc77",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry recognises the sound of a phoenix singing.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 34",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf34/"
+  },
+  "gf.winky.butterbeer": {
+    "contentHash": "dde65542e9633e0a4e7ad70a2436eebca7c5599d9ad2b003c9a196cfc8361f0b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Butterbeer affects a house-elf more strongly than the students expect.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 28",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf28/"
+  },
+  "op.amelia.susan": {
+    "contentHash": "deec64f35cc8434b40641a3bdaad86ae44ad33014af61398ee91201a49edac51",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The hearing identifies her as Amelia Susan Bones.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op8/"
+  },
+  "op.azkaban.ten.escape": {
+    "contentHash": "0153dc7e7b6ae450ec55a36572a22f413c8b6ba88eb9e28eca303bd27090d458",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The report announces ten escaped prisoners.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 25",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op25/"
+  },
+  "op.badge.rescue.mission": {
+    "contentHash": "4544ea07e4885acdcdc507c0394225d497accdb2bb7878daf55f72eea7e0198a",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The entrance issues a badge reflecting Harry's stated mission.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 34",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op34/"
+  },
+  "op.birthday.chocolates.discarded": {
+    "contentHash": "879de92d7abd6ee4bd749221944261ee2f5a047202b9af346d35a7734fd6d011",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Angry at his friends' silence, Harry discards their chocolates and later regrets it.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op1/"
+  },
+  "op.bode.healer.strout": {
+    "contentHash": "160f91b36f5fa05f6aa8bb4ded5faeb6de64e20c0edb4f86f17613b52fdc3e1f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Strout does not realise the plant is dangerous.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 25",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op25/"
+  },
+  "op.coins.heat.signal": {
+    "contentHash": "c8236f061f70f667a0682cc767cf74210e8e9c9ecc7462992ceee10e3c0258b9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The coins warm up so their owners can notice the change in a pocket.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 19",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op19/"
+  },
+  "op.come.and.go.room": {
+    "contentHash": "96bf363332a3d6f9bd8786f76e5d494c92c33b2891a023c1edb1619e7b051900",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The house-elves also call it the Come and Go Room.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 18",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op18/"
+  },
+  "op.decree.group.three": {
+    "contentHash": "8dd5dd63a8a5b7184f84d3fea80759be00da67302d5d476ae2e8aed81f35209f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The decree's definition starts at three students.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op17/"
+  },
+  "op.dumbledore.recovers.umbridge": {
+    "contentHash": "a32852170a98795a4451d3323e2dc723d52eef265261dd462b74a0f580e9afec",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore returns supporting Umbridge after her encounter with the centaurs.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 38",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op38/"
+  },
+  "op.fifthyear.curfew": {
+    "contentHash": "aa9306cf544150009d71ba2b62e8fd9c183149b154c02391fe265a7548e1f5ef",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry notes the nine-o'clock limit before a defence meeting.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 18",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op18/"
+  },
+  "op.figg.tibbles.warning": {
+    "contentHash": "fa09d1f9212d7477056a783de9adc676875c6f774b19cfd99b66cda5064e4066",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Mrs Figg had stationed Mr Tibbles beneath a car to watch.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op2/"
+  },
+  "op.filch.punts.students": {
+    "contentHash": "c1fdb2dc8416cd62b5c1027be2c6785607866de827fa74976d0167b8457acf10",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Filch must ferry students across the flooded corridor in a small boat.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 30",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op30/"
+  },
+  "op.firenze.ground.floor": {
+    "contentHash": "cdc8131c4b0ccbbbe375b7a40533af677027cf2eaaaf7b296fa05693a17a370f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Firenze's classroom is on the ground floor, away from Trelawney's tower.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 27",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op27/"
+  },
+  "op.flitwick.own.glasses": {
+    "contentHash": "ba293259b9d7bed3bcf806216db11d7cd919ed7be454e5d83e4168fd776b4a5e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: His advice reflects the pub's poor cleanliness.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op16/"
+  },
+  "op.fountain.charity": {
+    "contentHash": "fde026fe6eba8f7dd6acc2a47a223fe53799c47d993602b82540f4a3fbb8902e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: A notice identifies St Mungo's as the beneficiary.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op7/"
+  },
+  "op.fudge.oswald": {
+    "contentHash": "6522b078f7d938a3b586195d7920e5054bf8dca63012b656f93191de18198ab4",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fudge is formally named Cornelius Oswald Fudge.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op8/"
+  },
+  "op.garotting.gas.ruse": {
+    "contentHash": "6784bdf878b0b1dfb36ecb61faed4c94cc9249fa05314db980ec59d7eb250685",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: They claim gas has been released so Harry can use the office fireplace.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 32",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op32/"
+  },
+  "op.ginny.ankle": {
+    "contentHash": "7df0f4705803c24e04fc7fec9ab2c60fc4fc8b391687d5bea17868575a7eb5cd",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ginny's ankle is broken during the fighting.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 35",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op35/"
+  },
+  "op.ginny.brooms.six": {
+    "contentHash": "11545b66e02e043f8264b175d39e7b03f1b845e43285d4c0844b0622f8b0abf5",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione reveals that Ginny has practised secretly since she was six.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 26",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op26/"
+  },
+  "op.ginny.michael.corner": {
+    "contentHash": "ec9762feefcb1bfa3b16ef3e220afda91491d7ccdc5c384f7f55c7411a21fb21",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione tells the boys that Ginny is going out with Michael Corner.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op16/"
+  },
+  "op.girls.dormitory.stairs": {
+    "contentHash": "b454bf0cad50d92ae8c0a51ace211889347bf67cb7d9f88dbad26b3d0a287999",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The staircase prevents boys from entering by turning into a slide.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/place/hogwarts-school-of-witchcraft-and-wizardry/gryffindor-tower/"
+  },
+  "op.grawp.english.lessons": {
+    "contentHash": "956f8a4e01ff10aecb6f0941d40448c62fd9a6592d6c5450e3c5892b3d1a9210",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hagrid hopes they will continue Grawp's English lessons if he has to leave.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 30",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op30/"
+  },
+  "op.hagrid.dragon.steak": {
+    "contentHash": "a5d6f2ab73746ce6272af378086e346c99304e70a1033103204a1df15bb3a292",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hagrid uses dragon meat on his bruised face.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 20",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op20/"
+  },
+  "op.harry.flowerbed": {
+    "contentHash": "94d28dc8623a4e5c24b70cc622bca6b2cb33e6e058bbefed05a4836a644bc2a7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry listens from the flowerbed outside number four.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op1/"
+  },
+  "op.history.wasp": {
+    "contentHash": "1dc361b3de2c4dc90f2827d4016de56de3fee8db4f9985d9eafdcd2d118cf6fc",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: A buzzing wasp adds to Harry's difficulty concentrating.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 31",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op31/"
+  },
+  "op.hosepipe.ban": {
+    "contentHash": "c5016fba15c523d5e8e3c3202838d0c8f6faf6a9a401832e476e26799450cefa",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The summer drought has led to a hosepipe ban.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op1/"
+  },
+  "op.hospital.dummy.signal": {
+    "contentHash": "63c368bd6afdb16d0deee1c11e314634867960625f178bd714a857b6fde44942",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Tonks speaks to the window dummy, which acknowledges her request.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 22",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op22/"
+  },
+  "op.knarl.quills.sickles": {
+    "contentHash": "410db897a65e35400bb35f6e54e95f7d014a20115469ab078a75d573767d33de",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: George names six Sickles when discussing Mundungus's bargaining.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op9/"
+  },
+  "op.lockhart.peacock.quill": {
+    "contentHash": "b7ebd93b8f97c2e658a56cd60a7d52402935f4a3d6641f9221fadd36adb5e678",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: His battered peacock-feather quill is still used for autographs.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 23",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op23/"
+  },
+  "op.luna.cork.necklace": {
+    "contentHash": "c4c9ac72d64aad6a920f690ff05ad76bc6a2f49379211f0004354b5e11a5e8d9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Her unusual accessories include a necklace of Butterbeer corks.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op10/"
+  },
+  "op.luna.lion.hat": {
+    "contentHash": "1b3d4779a3f4dff424484685ffae6eecaf8d92cfde84f5fea17980b5f3cc4add",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Luna wears a lion hat in support of Gryffindor.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 19",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op19/"
+  },
+  "op.luna.radish.earrings": {
+    "contentHash": "42a35e19b2a5e6395b5926c38f516e7a470f01b595cbbeb987fb7339344b524b",
+    "decision": "rejected",
+    "reason": "Same earrings fact as ga_07_25, despite the explicitly different novel description and official character profile. Do not add a near-duplicate.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op13/"
+  },
+  "op.luna.suggests.flight": {
+    "contentHash": "c7134d18974eb995bd60efe0bfcfed6d74985fbc5dd9e1b3fb3e369a5bab292c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Luna suggests the means of reaching London.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 33",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op33/"
+  },
+  "op.luna.sweden": {
+    "contentHash": "67f84529fd9e3674a517e19bf06fd757e2d08430b64996ce1fce7c7804dae608",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Luna tells her friends about an expedition to Sweden.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 38",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op38/"
+  },
+  "op.marietta.balaclava": {
+    "contentHash": "d2930da618db62882fd1411cb42797185fe050e56cfe05eca118e8606132d4fc",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Marietta conceals the marks on her face with a balaclava.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 38",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op38/"
+  },
+  "op.mcgonagall.thirtynine": {
+    "contentHash": "edd95112022e699eaebf1dd3759c3308a1f0f36b2369bd0ae11e221033859c12",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: McGonagall gives thirty-nine years as her teaching tenure that December.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op15/"
+  },
+  "op.mimbulus.assyria": {
+    "contentHash": "f10fb4f15820f0fff82a56e4701c62a346677abfcf17ef5264393d9390f23115",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Neville names Assyria as the source of the plant.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op10/"
+  },
+  "op.ministry.chicken.fire": {
+    "contentHash": "ac5fb7eec71a4723ba214373d40ea5ffee89e87796e076d6cd6b258359bf1052",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The animal's fire-breathing suggests illegal experimental breeding.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op7/"
+  },
+  "op.ministry.guard.eric": {
+    "contentHash": "d7586f4f9eb33c4e494322e43430112025011189533445d8fda9a670ba29274f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Arthur thanks the guard by his first name, Eric.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op7/"
+  },
+  "op.mundungus.cauldrons": {
+    "contentHash": "4c0b383948c41cf00ce186184373e8307fdb6365a3cf63dfbe51382631f2b618",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Mundungus leaves his post to pursue a deal involving stolen cauldrons.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op2/"
+  },
+  "op.music.box.sleep": {
+    "contentHash": "ae2512e06ad98aa296872456dd6d11f85991278f7a6c2605762ae4c877294145",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ginny shuts the box to stop its soporific music.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op6/"
+  },
+  "op.neville.nose": {
+    "contentHash": "52ef39866a6b23ab6cba7481caa2165874fdf6bda93fa649958bf2978ebdf569",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Neville struggles to speak clearly through his broken nose.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 35",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op35/"
+  },
+  "op.office.rejects.umbridge": {
+    "contentHash": "3ddc13d57bd42d7423e1aa6a1fdc85e5853274a2e51f5f969891fa4c9c2d2aaf",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The gargoyle will not admit her to the office.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 28",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op28/"
+  },
+  "op.ornithomancy.birds": {
+    "contentHash": "8eb12f0832f4909cc3ca37426bbfbe406f1a77e7cd6a14f89763b517a89998af",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ornithomancy uses birds as signs in divination.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 25",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op25/"
+  },
+  "op.owl.hourglass": {
+    "contentHash": "c0b33516540d8ee673b2f6f55cf06b166e8d056f5a1b4b1d130fe77470688856",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: An hourglass on the desk marks examination time.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 31",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op31/"
+  },
+  "op.paracelsus.bust": {
+    "contentHash": "74de7145ee10966a122b7635ca2486944158b29f071898aa0df3f792a9766c8f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry is warned about Peeves near the bust of Paracelsus.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 14",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op14/"
+  },
+  "op.peeves.chalk.sock": {
+    "contentHash": "91d2a916092903ae65866fbd0bcf3b001dae8b725f6b12643b19af68f741dbb7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Peeves pursues her with the walking stick and chalk-filled sock.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 38",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op38/"
+  },
+  "op.percy.ignatius": {
+    "contentHash": "03e03e2a73f91e1833af6a3567bc0a07712c128cf96eba170dbbac08603157c0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Percy Ignatius Weasley is the court scribe.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op8/"
+  },
+  "op.percy.returns.jumper": {
+    "contentHash": "da20a602712f231e4b4a102bd157dd0ab53bb9fde0692c941d2c31c28593dde9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Percy returns the gift during his estrangement from the family.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 23",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op23/"
+  },
+  "op.pince.chocolate": {
+    "contentHash": "dae95b45f6e3671b00f1f5555fb9d0bba12ecd6012e49251f330e081ffb089e0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Madam Pince objects to chocolate near the books.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 29",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op29/"
+  },
+  "op.prophecy.row97": {
+    "contentHash": "c051293086113c494442ec72917a26aff811c59d27ba0bce59af056dda5373ac",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The sphere is on row ninety-seven.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 34",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op34/"
+  },
+  "op.quibbler.fifty.points": {
+    "contentHash": "7d8f4f9fca998ea59ca3f75adca194fe10307a8cedf0d78b85221a65f3817083",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Umbridge removes fifty points and gives Harry more detentions.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 26",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op26/"
+  },
+  "op.ron.fourth.prefect": {
+    "contentHash": "3dbdd92ed3f4aefd3ddc4fbb2b2f38b40011c3c312b216c5cdd26cb24b1e7195",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The celebration banner identifies Ron as the family's fourth prefect.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op9/"
+  },
+  "op.ron.new.dress.robes": {
+    "contentHash": "a2d2e594c518e93b2978880a61d3aad9f3abb3401474aa841e0abf96f9e93bb7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron reports that Fred and George bought him new dress robes over the summer.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op12/"
+  },
+  "op.snape.soap.bubbles": {
+    "contentHash": "5632007f56b3b89b2340ef4df25b61f5df2e6a33984ccca03d83af6ceb916d82",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: James's spell makes Snape gag on soap bubbles.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 28",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op28/"
+  },
+  "op.tonks.lawn.competition": {
+    "contentHash": "25f40dc084ce78d9ac01d7cbdff331c4dcfa55d19a66a033ffa95d82afd3e19e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Tonks sends a false letter inviting them to a lawn competition's prize-giving.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op3/"
+  },
+  "op.tonks.qualified.year": {
+    "contentHash": "54a32ff5a7441785295da6f0452a62c7a9c4570a3264f91d29ba0e38f10676e2",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Tonks explains that she qualified the previous year.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op3/"
+  },
+  "op.trelawney.sixteen": {
+    "contentHash": "ca1552a7fb8e77732b2e49ea9a9b242e94246bf7c1572b0fcd484609c6e7872d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Trelawney says she has been in the job for nearly sixteen years.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op15/"
+  },
+  "op.twins.doxy.venom": {
+    "contentHash": "82679f4852837f3ee66aa0b73b3cc11f8b9c749af1e13932a15477f27308135c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: They want Doxy venom for their experimental sweets.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op6/"
+  },
+  "op.twins.three.owls": {
+    "contentHash": "da2b72ad204967928bc193778ba18636fafde7d513204da51ba2cc31ffa46964",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron says the twins each achieved three O.W.L.s.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op12/"
+  },
+  "op.umbrella.troll.leg": {
+    "contentHash": "551394810691be663b8e881f0bc1753aac13d06dbafeb40164c9534ea526fe9c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The grim hallway contains an umbrella stand apparently made from a troll's leg.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op4/"
+  },
+  "op.umbridge.plate.kittens": {
+    "contentHash": "fa204e51292d48fc055a6574cfa4a74bff49b4d77bd1a8d327b8a4d8b576900e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Her plates show brightly coloured kittens wearing bows.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op13/"
+  },
+  "op.vampire.minsk": {
+    "contentHash": "562682610b072cc970e94678238d6736d4d9b4627d61b4f0756e8dab239cb9d9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hagrid places the vampire encounter in Minsk.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 20",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op20/"
+  },
+  "op.which.broomstick": {
+    "contentHash": "ebd0ce6167f4bf01191381b5ec0d64605e282cde5554a1f09bc7e27cecbfb33e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron uses Which Broomstick's comparison when discussing his new broom.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op9/"
+  },
+  "op.wilfred.statue": {
+    "contentHash": "9f29f82243504ea3d3a2e417012c4c2b10d0dc2e3df3c02513fabfcf3e189611",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Mrs Norris slips behind Wilfred the Wistful's statue.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 14",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op14/"
+  },
+  "hbp.apparition.absent.potions.trio": {
+    "contentHash": "ed505c84d5a813f6986c81f5c195061aa0266b4eada9327d3bed8cad1ed16450",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Only Harry, Ernie and Draco attend that afternoon's lesson.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 22",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp22/"
+  },
+  "hbp.apparition.fee": {
+    "contentHash": "802da728ed73ef106d0f8315c84b4de2d3edef16fb43e90879b950ba26fef7a6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The notice charges twelve Galleons for the course.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/thing/apparition-lessons/"
+  },
+  "hbp.apparition.hoops": {
+    "contentHash": "8e846af9afb68b531d5347139857eaf8dc3fe7a1012a538ef01c11dde2d3ee83",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The students try to appear inside individual wooden hoops.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 18",
+    "verificationURL": "https://www.hp-lexicon.org/thing/apparition-lessons/"
+  },
+  "hbp.apparition.three.ds": {
+    "contentHash": "0351657460c75dc9922b1f93211c230472432c2244466eb33b6e2db761ead32f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The three principles guide the intended destination, resolve and movement.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 18",
+    "verificationURL": "https://www.hp-lexicon.org/trivia/3-ds-of-apparition/"
+  },
+  "hbp.arthur.counterfeitprotection": {
+    "contentHash": "dac8d387e7050b8a56731a2c77a91ce1681cba528de2e680a8644afabf272865",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: His promotion concerns fraudulent magical protection.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp5/"
+  },
+  "hbp.arthur.tenstaff": {
+    "contentHash": "f0d1f52eacf20f4310340ba94856a2341c477c0963298b999bbebb2d8daf6681",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Arthur's new post gives him ten staff.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp5/"
+  },
+  "hbp.battle.hagridhut.fire": {
+    "contentHash": "e33239c989ae267334b836f21cc335f8f68676297c366e05090b202c7bd2b740",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry helps Hagrid extinguish the fire at his hut after the attackers flee.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 28",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp28/"
+  },
+  "hbp.belcher.cheesecauldron": {
+    "contentHash": "cced092c12325f81549f6a721515abfb297cb60e8ccf638fb9c66a675465f41e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore uses Belcher's cheese cauldron as a cautionary example.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp10/"
+  },
+  "hbp.bloodybaron.tower.pastime": {
+    "contentHash": "0ede575a963d01e17b0dd535f7c7b87fb9befaa4faff7cae0e7c4d3c8cad83a5",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Nick describes this as one of the Baron's favourite pastimes on the Astronomy Tower.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 23",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp23/"
+  },
+  "hbp.burrow.tree.gnome": {
+    "contentHash": "f8efcf1f62ecd962a6ae2c558d2f6529c790b8ad3079ee0456b9b7db38c1cef5",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fred dresses the gnome as an angel after it bites him.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp16/"
+  },
+  "hbp.cave.entry.blood": {
+    "contentHash": "13d175fb5437407720a9e2b6849874488976f2968545047cff56f0271df25b08",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore cuts himself and uses his blood to open the entrance.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 26",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp26/"
+  },
+  "hbp.cave.inferi.fire": {
+    "contentHash": "695099190949aefe5e868c152a682b225a03e20dc5d09d6f50071f0fe1283491",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore surrounds them with fire, driving back the attacking Inferi.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 26",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp26/"
+  },
+  "hbp.cave.lake.boat": {
+    "contentHash": "ad607a68c6701189ded29fcf5abaa38d9ef163bd822b53ae896dc651ea46911b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore discovers and summons a hidden boat to carry them across.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 26",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp26/"
+  },
+  "hbp.charms.vinegar.wine": {
+    "contentHash": "850bd0b029c42a0b0b0f378e13f194b39c948289a435c1181a02e6257a43a076",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The lesson involves changing vinegar into wine.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 24",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp24/"
+  },
+  "hbp.cole.credentials.blank": {
+    "contentHash": "1722e75261fbacb2d604ad1b3901f286cea0d93a80ec92f3697eb1fb8bcd939c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The paper is blank, but Mrs Cole accepts it after Dumbledore uses magic.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp13/"
+  },
+  "hbp.cole.drink.gin": {
+    "contentHash": "37335e75610c61da4186f5c17f16fc1652ffaa199eb3c8c964af8a45a8bd4bb8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore produces gin while speaking to the orphanage's matron.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp13/"
+  },
+  "hbp.commentator.applications": {
+    "contentHash": "054f3bbb9b54e9df41cabba92732a4c2fd5dcaf300adf2b336a6e73fca9c4d05",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore directs applicants to their Heads of House.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp8/"
+  },
+  "hbp.cormac.harry.injury": {
+    "contentHash": "d878b1bcf0d7cc0978ab422931009f31bb1d8e8dfdd90e6771a60f7e9a3925aa",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: McLaggen takes a Beater's bat and sends a Bludger at Harry, fracturing his skull.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 19",
+    "verificationURL": "https://www.hp-lexicon.org/thing/gryffindor-quidditch-team/"
+  },
+  "hbp.cormac.uncle.tiberius": {
+    "contentHash": "6829a57776fbcdb675eb7450d2b0dd15abfa29336b0a5b16caad97b265d53396",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Cormac's Uncle Tiberius is among Slughorn's former favourites.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/character/cormac-mclaggen/"
+  },
+  "hbp.defence.tenure.limit": {
+    "contentHash": "29f91abd6c9d31e0389aabf56b45a774aa512c6d197cda6785768c84490f429b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore links the succession of one-year appointments to that refusal.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 20",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp20/"
+  },
+  "hbp.detention.flobberworms": {
+    "contentHash": "ea7ea3b9f9029b19f60f120be1f31849da9dcdb0ab7097bdcc55af2bf078b6fa",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Snape assigns him the task of separating usable Flobberworms from rotten ones.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/thing/flobberworm-parts/"
+  },
+  "hbp.draco.surveillance.elves": {
+    "contentHash": "8256d1c0564332915eacff20c4a6ad944d312b4e1b72c536c7acba19594cb93b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry gives the surveillance task to the two house-elves while he is in the hospital wing.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 19",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp19/"
+  },
+  "hbp.dumbledore.body.bearer": {
+    "contentHash": "b77d5c27b6bd9bb1b0061d01d46759a980b78668424101a6ee747c55875bf30a",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hagrid carries the shrouded body between the rows of mourners.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 30",
+    "verificationURL": "https://www.litcharts.com/lit/harry-potter-and-the-half-blood-prince/chapter-thirty-the-white-tomb"
+  },
+  "hbp.dumbledore.jam": {
+    "contentHash": "62ce4882896963802b3b95d856cf472e71b61831ce292a14d22c03d0c847b4b8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: His preferred flavour is raspberry.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp4/"
+  },
+  "hbp.dumbledore.knitting": {
+    "contentHash": "ce052e5e561bde67011e82a9c0a925ea8045fb21f302daea0ab4407afc593863",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: He comments on his enjoyment of knitting patterns.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 4",
+    "verificationURL": "https://www.harrypotter.com/features/wizarding-hobbies-muggles-would-love-to-do"
+  },
+  "hbp.dumbledore.tomb.material": {
+    "contentHash": "5a0e06ae2feb6875b34451aa24fcbd230cf1523392b457fa0d8337027b23584f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: A white marble tomb encloses his body at the funeral beside the lake.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 30",
+    "verificationURL": "https://www.hp-lexicon.org/thing/dumbledores-white-marble-tomb/"
+  },
+  "hbp.dursley.agapanthus": {
+    "contentHash": "abff6f10fd8dbfd1e2c23902ce1287d4d5ea86083a3849ffbcc0f768ee9e471a",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore remarks on their flourishing agapanthus.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp3/"
+  },
+  "hbp.dursley.drinkingglasses": {
+    "contentHash": "069c9fac9afb0d0b94189a6d3bcb688b57275c5fef203b80282e642599665792",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The neglected glasses bounce on the Dursleys' heads.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp3/"
+  },
+  "hbp.fatlady.christmas.wine": {
+    "contentHash": "92d174d9f98ca1d76ee7df8934f490b8a51e2cde240ac6712d0680e253563904",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Fat Lady attributes her festive overindulgence to five-hundred-year-old wine.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp17/"
+  },
+  "hbp.fatlady.password.tapeworm": {
+    "contentHash": "0bccb80ec25d2f90c8edb86754cff6d6d415ca3e963b30ed8d9e6602e0bfb9d1",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Fat Lady admits that the password remains tapeworm after initially claiming otherwise.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 23",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp23/"
+  },
+  "hbp.feast.trelawney": {
+    "contentHash": "d9465a3dab7bb3f45c09f81c4941f722ca67ac6a31d793263b495946b7f52a9d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry has not previously seen Trelawney at this feast.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp8/"
+  },
+  "hbp.first.private.lesson.day": {
+    "contentHash": "5d9a210d28d46996dcb36b0a646a17ec65ac7c66377842b3f6225b73d1920e68",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry learns that their first lesson will be on Saturday.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp9/"
+  },
+  "hbp.fleur.bill.engagement.continues": {
+    "contentHash": "57d6db64504ca8c144bb751dcb23dab87891aaa686962e43faf3da2f1d32d239",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fleur makes clear that Bill's injuries do not change her love for him.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 29",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp29/"
+  },
+  "hbp.fred.sproutknife.plane": {
+    "contentHash": "6dd2e1628ba9146b087aa129be1529a23d41c4185513548a82053c844b2045ed",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fred transforms the thrown knife into a paper aeroplane.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp16/"
+  },
+  "hbp.fudge.adviser": {
+    "contentHash": "22c6f490cd44dea66c0f912e863bb51b2fd52ee8f182cca0ffc486bf47d8dab9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Scrimgeour keeps Fudge as an adviser and possible messenger.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp1/"
+  },
+  "hbp.funeral.lake.singers": {
+    "contentHash": "712292d6e1970fccab0cb4670382629d14a59c4f1438a4546223afb37654f9ff",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The merpeople's song rises from the lake during the service.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 30",
+    "verificationURL": "https://www.litcharts.com/lit/harry-potter-and-the-half-blood-prince/chapter-thirty-the-white-tomb"
+  },
+  "hbp.gaunt.door.snake": {
+    "contentHash": "91efd4f7e9ad570c503198562540a5971865f8db75e9f427a45594f98315363f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: A dead snake hangs on their door.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp10/"
+  },
+  "hbp.ginny.harry.tattoo": {
+    "contentHash": "3ede1c34031783e44357bbced18319b4de2828e30f7505d3cd1eb373eb5debfe",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ginny exaggerates the rumour by substituting a dragon.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 25",
+    "verificationURL": "https://www.harrypotter.com/features/seven-times-ginny-weasley-gave-fred-and-george-a-run-for-their-money"
+  },
+  "hbp.ginny.ron.tattoo": {
+    "contentHash": "a02ecc5a166ca4c3589ef1347775ead703ccb182eaf1b7fa8d0f11d46214146b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ginny invents a Pygmy Puff tattoo for Ron.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 25",
+    "verificationURL": "https://www.harrypotter.com/features/seven-times-ginny-was-sassiest-witch-around"
+  },
+  "hbp.great.hall.farthest": {
+    "contentHash": "bdc8f3ee30d687e8f747f4fd20b7c2623003ca2fd3ddd7d36bc71fffedc77033",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry must cross to the distant Gryffindor table.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp8/"
+  },
+  "hbp.gryffindor.beaters": {
+    "contentHash": "966640caf0cd29ca474f7ec38db39423f626b5c826d987cd23200679645924f4",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Coote and Peakes join Harry's team as Beaters.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp11/"
+  },
+  "hbp.harry.christmas.snitch": {
+    "contentHash": "c4744ddbf35a6ac40409f2e5724e6ac74b3ab4ea329d14418339d1eb29b22197",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: This year's jumper features a Golden Snitch.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 16",
+    "verificationURL": "https://www.harrypotter.com/features/molly-weasleys-epic-gifts-ranked"
+  },
+  "hbp.harry.ginny.breakup.reason": {
+    "contentHash": "8838743f809957517f36916b1687c70ad48b189c3622f0bc560aade0ef82f4d0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry hopes to protect Ginny while he pursues Voldemort.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 30",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp30/"
+  },
+  "hbp.harry.lowowls": {
+    "contentHash": "6119c2fd96e676653403aa196bc2c249cbcc446be75ecbe5c8087e9aedd19d85",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Those three subjects account for his lower grades.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp5/"
+  },
+  "hbp.hepzibah.roses": {
+    "contentHash": "2c1c2db7b6a1a1c435bb4e84eee91c60a4a96c4b039e3ad4182e2bd906389a02",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Riddle presents roses during his visit to the collector.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 20",
+    "verificationURL": "https://www.hp-lexicon.org/magic/orchideous/"
+  },
+  "hbp.hepzibah.wig": {
+    "contentHash": "75bc8c679b3c021df008aae63fb141911d840306d1581d9d787a77e848929bfb",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Her elaborate wig is ginger.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 20",
+    "verificationURL": "https://www.hp-lexicon.org/character/hepzibah-smith/"
+  },
+  "hbp.hermione.slugclub.gwenog": {
+    "contentHash": "dc4e57aa8630dc04ff5063f0006fd85c337c973d1bd46553c31ecc1d09281531",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Slughorn introduces Hermione to Gwenog Jones at a club gathering.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 14",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp14/"
+  },
+  "hbp.hermione.sugarquills": {
+    "contentHash": "7d290bceca46a537dd050a8b7270afe65e02decc95ad5db94a8e9225c96a6774",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione purchases Sugar Quills at Honeydukes.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp12/"
+  },
+  "hbp.hidden.book.marker": {
+    "contentHash": "bf9850625f200ddeb4e90064cadc96f77c51530abf121d11f913e95857df5a86",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The wig and tiara make his marker more recognisable among the hidden objects.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 24",
+    "verificationURL": "https://www.harrypotter.com/features/sentences-from-the-harry-potter-books-that-ended-up-being-rather-important"
+  },
+  "hbp.katie.substitute.dean": {
+    "contentHash": "321dba08676404be040cdc1038118ca5ad3f757fb5156de9b3b7e5c8f45eafa9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dean joins the team as a Chaser during Katie's absence.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 14",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp14/"
+  },
+  "hbp.kingscross.warning": {
+    "contentHash": "07526dfdd76df6860f07d468bb00c46bcdf070c462d12a0cefcd5f459b9bae52",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry tells Mr Weasley about his concerns at King's Cross.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp7/"
+  },
+  "hbp.kreacher.inheritancetest": {
+    "contentHash": "63ba366c45537997be340b227130f7943d0dd8e547facafac9d7d9f82e001a30",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Kreacher's obedience establishes that the inheritance transferred.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp3/"
+  },
+  "hbp.lavender.ron.nickname": {
+    "contentHash": "0b96a1820ea27ac21e068eaba41242ef4ec3f52b72c9f8a0d09cde81dc3be9f2",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lavender calls him Won-Won during their relationship.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp17/"
+  },
+  "hbp.lookouts.disguise.girls": {
+    "contentHash": "4aff520e79c4d7a6659e507cb2beec4f7e9b931e0b7b217bad7f14800b3ff59b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The two boys take Polyjuice Potion to act as inconspicuous lookouts.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 21",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp21/"
+  },
+  "hbp.mailorder.lovepotion.disguise": {
+    "contentHash": "112294a416ca8c77faa527489e0d4b9addc642f98259ec286886bad92ee2fcca",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The disguises allow their mail-order love potions to pass unnoticed.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp15/"
+  },
+  "hbp.mclaggen.doxyeggs": {
+    "contentHash": "9c9defc70dea2cb4fa8ca89c1a7369a6dd9301ea968473f03eea701e2bb9b831",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: He explains his hospital stay by admitting he ate Doxy eggs.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp11/"
+  },
+  "hbp.melinda.family.apothecaries": {
+    "contentHash": "674a8055a85e89f0ab8a9f898d4a96002b8e0706d84358e60c14af3ab22950d3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Slughorn mentions the family's apothecaries when describing Melinda.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/character/horace-slughorn/"
+  },
+  "hbp.ministry.timeturners.destroyed": {
+    "contentHash": "4558c51c814aa7e1067b4c8acd6f276a90eb7938e2c6662ef9c30a714a004d65",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Ministry's stock was destroyed in the previous year's battle.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp11/"
+  },
+  "hbp.mist.breeding": {
+    "contentHash": "c5646a0e66ccf5920c4139506400597459c6d4cc9677224ffb79b0a31654d5cc",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The mist accompanies the Dementors' reproduction.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp1/"
+  },
+  "hbp.mundungus.crest": {
+    "contentHash": "556cb78fb5bfc3a44cec6720d2f1b7940d4301e5b8819dc4960edc953ef1b5d3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry recognises the Black family crest on the stolen property.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp12/"
+  },
+  "hbp.narcissa.alternativetailor": {
+    "contentHash": "f51cef760430dd2bea65dd686de3cef9209b31bd66a5d26275c0e26a7d553ba1",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She proposes buying their clothes at Twilfitt and Tatting's.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp6/"
+  },
+  "hbp.ogden.position": {
+    "contentHash": "7cd5dc9678b493c35249ae09022f2b8c33f64952cffd6cb2fdb3778743909664",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ogden leads the Magical Law Enforcement Squad.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp10/"
+  },
+  "hbp.opalnecklace.price": {
+    "contentHash": "210eea148d42ffcc41f47a7cef523a74c5cd8322112a82ccd973cb2a4ff10214",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The necklace is offered for 1,500 Galleons.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp6/"
+  },
+  "hbp.predecessor.window": {
+    "contentHash": "a11854c6fa39156166f19a1facb50b9f0a5bc0a40754d4b42ff9585cd4da15e7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fudge recalls the predecessor treating him as a hoax.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp1/"
+  },
+  "hbp.prince.book.age": {
+    "contentHash": "5fc58498d50050f5747a50168ac9347f5796b6387df6220185eb8bc54fbca6c1",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The date shows that the book is nearly fifty years old; its age alone does not identify its owner.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp16/"
+  },
+  "hbp.return.darkmark.school": {
+    "contentHash": "4c6dbc7f6dd7d8add1124f6a8ab539e11ec30686eb37ec2db832296d567e5faf",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Dark Mark warns them that Death Eaters have reached the school.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 27",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp27/"
+  },
+  "hbp.ron.birthday.watch": {
+    "contentHash": "45888120de349f71630dff16d4493feb3e51d787003be9d1c421946b70321529",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron receives a watch for his seventeenth birthday.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 18",
+    "verificationURL": "https://www.harrypotter.com/features/molly-weasleys-epic-gifts-ranked"
+  },
+  "hbp.ron.felix.feint": {
+    "contentHash": "b7ad17746c2c02f4d5c6cb9889273b41f07dd5427427f6a1e97bb5c63c068ee2",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry merely pretends to add the potion; Ron plays well without taking it.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 14",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp14/"
+  },
+  "hbp.ron.sevenowls": {
+    "contentHash": "f74c6d04822c4d7b2ac4e2cabf9e6fac8ea8fa364daa28f0c93351fdaf17bbe6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron celebrates passing seven O.W.L.s.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp5/"
+  },
+  "hbp.rosmerta.imperius": {
+    "contentHash": "d48f1e8566a7af503c29b8f85b71fd44e3c3add33add3b256875fe71a590ad58",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She has been controlled with the Imperius Curse.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 27",
+    "verificationURL": "https://www.hp-lexicon.org/character/madam-rosmerta/"
+  },
+  "hbp.scrimgeour.three.days": {
+    "contentHash": "ec6bd921f619fdab9f5380f69d7ccf4400a1d7337c2dc79c4b478db82c53bf93",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fudge's replacement took office three days before this visit.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp1/"
+  },
+  "hbp.slughorn.flume": {
+    "contentHash": "ba6c3bea638e40d0d4d2856a72708385e09032e1f9ac8733e410a267365179ff",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Slughorn mentions the Honeydukes proprietor Ambrosius Flume.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp4/"
+  },
+  "hbp.slughorn.rupert": {
+    "contentHash": "4e7107158989145f527a81f58357a3ad8a53ad1e7dc6061402fedbd4f0205e01",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Slughorn calls Ron Rupert during the conversation in After the Burial.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 22",
+    "verificationURL": "https://www.harrypotter.com/features/in-defence-of-horace-slughorn"
+  },
+  "hbp.slughorn.stagedattack.blood": {
+    "contentHash": "54ece12aeac9e75779fa9f3f39687dae01c10a117d30f25873d1efefb921d497",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Slughorn uses a bottle of dragon's blood to stage the apparent attack.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/thing/dragons-blood/"
+  },
+  "hbp.slughorn.wine.taster": {
+    "contentHash": "8350d2b8f06f4511bb13ecbef64237d2242c3c041b590fa7318c86ea673a26c1",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Slughorn has used a house-elf as a taster before drinking the wine himself.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 22",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp22/"
+  },
+  "hbp.slugparty.fairy.lights": {
+    "contentHash": "35f7c2b008144decce441522f37ac5bf3c9b2d68bdb7c639ce901589f2f7a1a9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fairies provide the light inside the party lamp.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp15/"
+  },
+  "hbp.snape.essay.dementors": {
+    "contentHash": "9fe66e6986d743ad6add7db6a1de8fcb4f84c389b56efeda2daeba5d5af84ee6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The essay concerns methods of handling Dementors, a subject on which Harry disagrees with Snape.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 21",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp21/"
+  },
+  "hbp.snape.librarywalls": {
+    "contentHash": "c49fa8590868272c57c43c7c0957414c203df81f8e2a7dcd11ffda82e5af07bb",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The room is lined with black- and brown-bound books.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp2/"
+  },
+  "hbp.snape.mother.prince": {
+    "contentHash": "d7339e8bf2b27a5d9e01d3c7b188274e809507567bed63ee37c78ec05e7e12b2",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Snape's use of Prince comes from his mother's surname.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 30",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp30/"
+  },
+  "hbp.snape.wineproducer": {
+    "contentHash": "d831578465779303aeeaf0b0eb050ff4d4e89e529e9557c2ec61d44f68168c5c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The drink is identified as elf-made wine.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp2/"
+  },
+  "hbp.spinnersend.surface": {
+    "contentHash": "5eed99461a32b41d697b4fdbc495240b01dba12c335da1f723a8e60a23f06200",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Their footsteps sound on the cobbled street.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp2/"
+  },
+  "hbp.sprout.keep.school.open": {
+    "contentHash": "94489fd38713cc0ce332295ab2a3902dec314964cdfbf19c55de2d0a256e15f8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Sprout makes this argument during the discussion following Dumbledore's death.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 29",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp29/"
+  },
+  "hbp.textbook.cover.swap": {
+    "contentHash": "53e26ed3d6967cc39f542b0cf87d64a8d7290b3a7acb8f54dbd33064d0b35c3e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry transfers the covers while retaining the annotated pages.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp11/"
+  },
+  "hbp.tonks.loves.lupin": {
+    "contentHash": "ce85e86b9035158fc63de8ec57045ca2fd043b852d08644af0ac6d6a49431b9a",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Tonks makes her feelings for Lupin clear during the discussion.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 29",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp29/"
+  },
+  "hbp.train.draco.immobilisation": {
+    "contentHash": "0de65db05539f19a3013c38b8878c29050dbcf6927cbb8191a80ad4afdd3d3a4",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Draco freezes Harry before leaving him on the train.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp7/"
+  },
+  "hbp.trelawney.firenze.dobbin": {
+    "contentHash": "92f502005584c26780843b40c935ff318e8fb1c6f6f1c6331b6d55ebc9b7b52f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Trelawney calls her fellow Divination teacher Dobbin.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp15/"
+  },
+  "hbp.trelawney.lightning.card": {
+    "contentHash": "8e74c1bc3cc3835db202560e0c753bb7972cb17666d423e3f8e88b249028d666",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Lightning-Struck Tower repeatedly appears in Trelawney's reading.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 25",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp25/"
+  },
+  "hbp.voldemort.closesmind": {
+    "contentHash": "b3bd7b91edc305082758ace978618f2c9849485255757b2e8aae0dd4e0965d5a",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dumbledore explains that Voldemort is employing Occlumency.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp4/"
+  },
+  "hbp.westcountry.giants": {
+    "contentHash": "252306ef6e406b67fe12c691acc026aa1dff27535dafa7530e7fb20ce1439d3c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fudge links the damage to giants assisting Voldemort.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp1/"
+  },
+  "hbp.wheezes.staffrobes": {
+    "contentHash": "d59ab9fa70c7753d9c43d2ef46edc12511a4855ece9180d290db6e28a765cc60",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fred and the shop assistant wear magenta robes.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp6/"
+  },
+  "hbp.wheezes.verity": {
+    "contentHash": "10788799e8f963d2c410e2c1fbddc6a81dafa4b72f9a7810041258aaadd159fe",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fred addresses his assistant as Verity.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp6/"
+  },
+  "hbp.wormtail.eavesdrop": {
+    "contentHash": "ccc27442e3a86adf923b48a481848e9930254921b0427b7e60f36ef43ca35b5b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Wormtail is staying with Snape and eavesdropping.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp2/"
+  },
+  "hbp.worple.vampire.companion": {
+    "contentHash": "e08f5065be262763a9101ab437cfe661031df10450c1a6448c5fe051b80c0d97",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Worple brings Sanguini, whom he knows through his work on vampires.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 15",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp15/"
+  },
+  "hbp.zonkos.closed": {
+    "contentHash": "03d00439ba5fef7e966381029cb388211f71456e73daefcdfd261a185d8dda0d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Zonko's has closed, while Honeydukes remains open.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp12/"
+  },
+  "dh.aberforth.mirror.purchase": {
+    "contentHash": "f0028d3cfbdbb3cdf343abd8c7286c43ebaa3153a7c27cabde155b112761bea4",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Mundungus sold him the mirror taken from Grimmauld Place.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 28",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh28/"
+  },
+  "dh.andromeda.mistaken": {
+    "contentHash": "ce80669e0306444d7842f4c9e97ad5591aa253a11e0670ba9985197d69700e69",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Andromeda's resemblance to Bellatrix initially alarms Harry.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh5/"
+  },
+  "dh.ariana.six": {
+    "contentHash": "4e9a3b995d41f38dc4957611104beac9eaf0d7db5213c0f5b4ace536cd3e738f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She was six when the attack traumatised her.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 28",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh28/"
+  },
+  "dh.bagshot.history.cutoff": {
+    "contentHash": "bf972987570f4f11461660c932e408b824f3519d84903361e24954de97f93fce",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The textbook does not cover events later than the nineteenth century.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh16/"
+  },
+  "dh.bill.fleur.moody.news": {
+    "contentHash": "d3e2272283274460b94606c6bcbd9596076bd7f3bfd0995bef8f80897a271bd6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Bill and Fleur are the last pair to return and report Moody's death.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh5/"
+  },
+  "dh.birthday.cake.snitch": {
+    "contentHash": "7ce579da171f3fd4bffc549ccee6e328f1cd32c044b46c944f17b939b2ef0a85",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Molly makes a large Snitch-shaped birthday cake.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 7",
+    "verificationURL": "https://www.harrypotter.com/features/best-summer-moments-from-the-burrow"
+  },
+  "dh.confiscation.decree": {
+    "contentHash": "d42048d8c3b1f84c3671abd346da4107d7dc4a13be7186fe8d958e4ad2216af3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Scrimgeour invokes the confiscation decree while questioning the beneficiaries.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh7/"
+  },
+  "dh.disarming.identifies.harry": {
+    "contentHash": "15035f567ccfaaeb4d7ea7a34f9ecb3ecee49be84aa27bebdb0792485f250a16",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry's decision to disarm rather than stun his opponent reveals him.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh4/"
+  },
+  "dh.dobby.chandelier": {
+    "contentHash": "a12fa5ff33684e8d00c72b7a41010e4ecaeaff2db326145b1616c79651a6de99",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The falling chandelier creates an opportunity to escape.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 23",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh23/"
+  },
+  "dh.doge.dragon.pox": {
+    "contentHash": "d9ba9f127f6cc8c76b5ee4f894e1d6a04c868521461d08dfb243455bd17ee2aa",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Doge's illness had left visible marks and a greenish complexion.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/event/elphias-doge-contracts-dragon-pox/"
+  },
+  "dh.doge.same.year": {
+    "contentHash": "b474d51215975331a782798c5b48cd0d085d93338ad5f6619a364e800005251e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Doge and Dumbledore began Hogwarts together.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh2/"
+  },
+  "dh.doge.world.tour": {
+    "contentHash": "7629adefec7bdb8dd203297769e6b086891de2bc0f8420d24e444240b438d235",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: They had planned to travel together, but Dumbledore's family circumstances prevented him from going.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh2/"
+  },
+  "dh.dudley.handshake": {
+    "contentHash": "f3fc566905e3746479b7a236a35f7a72195885dcbeeda37e86ea9fd5f073d729",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Dudley's handshake accompanies his unexpected acknowledgement of Harry's worth.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh3/"
+  },
+  "dh.dumbledores.mould": {
+    "contentHash": "f756f1170cef0798754b9b7810dbb0b998abac2be43b5f5ae7b30a9de4de4582",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The family's earlier home was Mould-on-the-Wold.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 28",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh28/"
+  },
+  "dh.elder.repairs.holly": {
+    "contentHash": "499b6de4f5986883f1cdacee03a9ed91518ab8662faa58d6f0171489531ea139",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry uses the Elder Wand's power to mend his original wand.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 36",
+    "verificationURL": "https://www.harrypotter.com/features/39-favourite-harry-potter-moments"
+  },
+  "dh.escape.tottenham": {
+    "contentHash": "4f0b43789d283e6339d7d4c407262a206a0d800a268634bb8057dd4d29320b7c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Their first destination is Tottenham Court Road.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh9/"
+  },
+  "dh.false.locket.gift": {
+    "contentHash": "2a9d9074d57fb1621ed39b009e25b54a08f8671cc13f058f1340063807abfce5",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry lets Kreacher have Regulus's substitute locket.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh10/"
+  },
+  "dh.filch.quartercentury": {
+    "contentHash": "9ca0f97bb506cdbd20386e4ca8d3d1b79a79f066166261ca841bc535278703bf",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: McGonagall refers to roughly twenty-five years of complaints.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 30",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh30/"
+  },
+  "dh.forest.aragog.hollow": {
+    "contentHash": "8186037d97dfcfa19f420ef7ba80a60e0a1aa219df9b4e03a42b1b1a0364ebdf",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Death Eaters are gathered in the hollow once occupied by Aragog.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 34",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh34/"
+  },
+  "dh.forest.dean": {
+    "contentHash": "40febbd83ca8648db4e81ffa7b6b4aca7828bb0b46c8d8f68952e25dbc5a2d88",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione takes them to the Forest of Dean, where she once camped with her parents.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 19",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh19/"
+  },
+  "dh.goblin.maker.ownership": {
+    "contentHash": "09257ed0fef632c1c3d41dd79bbb5aff93c9b1b673c979c7f467b9f83326312f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Goblins' understanding of ownership differs from the wizarding assumption that a sale is permanent.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 25",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh25/"
+  },
+  "dh.grindelwald.carved.symbol": {
+    "contentHash": "13f9efb8b8e752edb41cb723271db70ab3e198a4c51c542de0ab6ec357abad55",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Krum recognises the symbol from a wall at his school.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh8/"
+  },
+  "dh.grindelwald.greatnephew": {
+    "contentHash": "927e2659fa6e6157ea3cb1335cacabf164f92c3111f12878b44c8f3c22f4c894",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Grindelwald visits his great-aunt Bathilda during his youth.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 18",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh18/"
+  },
+  "dh.hagrid.carries.harry": {
+    "contentHash": "4e9e26e7e79bfef22ecceacae5ced733ca4e3684af854f50ebfc242ec70265fe",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Voldemort orders Hagrid to carry Harry, believing Harry is dead.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 36",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh36/"
+  },
+  "dh.harry.three.wands": {
+    "contentHash": "974751ea2df80e9118e7dc9a8eebe81fc19153fee1e479d5f1a2f8643b47eb7d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Draco is holding his own wand together with Bellatrix's and Wormtail's.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 23",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh23/"
+  },
+  "dh.hermione.discards.theory": {
+    "contentHash": "79abd5077a5bbb52751fe27ceff3e43f3dc554a0b2e694b5177eb6bc1eb1d165",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She has no hesitation about discarding Umbridge's former textbook.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh6/"
+  },
+  "dh.hermione.savings": {
+    "contentHash": "e5521c53234a213ee6c1b18efbb150bca48c5a43874364356a0a340e0dc76c44",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione commits her own savings as part of her preparations.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh9/"
+  },
+  "dh.kreacher.pie": {
+    "contentHash": "b84e8eb96e3eaca9d4b9178a36aa26884649bc33073d7d2720ea88aea35e524f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Kreacher promises the pie, but the trio cannot return safely.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh12/"
+  },
+  "dh.locket.parseltongue.open": {
+    "contentHash": "d3ef58173ccd168fe2b9c5b47de79a86de7a940aaf41dbc4df6de1a5415ef8f7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry tells it to open in the language of snakes.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 19",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh19/"
+  },
+  "dh.lovegood.printing.press": {
+    "contentHash": "aa8b72829f5bafdae79f1022e3c60d978a719b25f0d6068fcff362e536f7f952",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: A printing press is working inside the house.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 20",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh20/"
+  },
+  "dh.lucius.elm.core": {
+    "contentHash": "4f0423c34ce5b0dc914a99207a902de11ce6f252b311bbe1b3ac0f6c6320a7f3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lucius names elm wood and a dragon-heartstring core.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/thing/elm/"
+  },
+  "dh.lucius.prefect.snape": {
+    "contentHash": "e470650fc6313bcff55a2d1603ba2e54f79cb6e1d009e04e1275befaf58b5922",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lucius is already a prefect when Snape joins Slytherin.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 33",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh33/"
+  },
+  "dh.luna.ceiling.friends": {
+    "contentHash": "c842365547ea435c436510d7b4c5fb1fea0447b342c845db579c61e8d69ce0c9",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Her ceiling celebrates Harry, Ron, Hermione, Ginny and Neville.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 21",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh21/"
+  },
+  "dh.malfoy.peacocks": {
+    "contentHash": "927815357596a81dffe0c7512393046b6b33a5c1d826405417db1b3ca45524a6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Malfoys keep albino peacocks in their grounds.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh1/"
+  },
+  "dh.mary.wand.materials": {
+    "contentHash": "f507eda749b1504a84491c909fc22cd9b70be188f48ae5b3b175a5ef8db3989c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Mary identifies her wand as cherry with a unicorn-hair core.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 13",
+    "verificationURL": "https://www.harrypotter.com/features/six-times-dolores-umbridge-was-truly-heartless"
+  },
+  "dh.mcgonagall.three.messengers": {
+    "contentHash": "345178a33dda54c1efe966c0d96423df68230ca8a4b0962238247956b759dbef",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Three silver cats carry her warning.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 30",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh30/"
+  },
+  "dh.moody.eye.door": {
+    "contentHash": "ac86dde8f118f706f571a32b57ad60d8b71c4869d1fe9657155047d79ca34104",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Umbridge has installed it in her office door for surveillance.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh13/"
+  },
+  "dh.mundungus.unlicensed.sale": {
+    "contentHash": "46b414e59ca1ccb1931653eb545a4aea8bcc54f5921426a96ca9afa743c29669",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Mundungus gives her the locket to avoid trouble over his unlicensed trading.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh11/"
+  },
+  "dh.percival.three.muggles": {
+    "contentHash": "120eac3b3dff69f25d5340e740f5b07967a22a1a13e83da4e2708ede1a0b9790",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The obituary reports Percival's conviction for attacking three young Muggles.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh2/"
+  },
+  "dh.percy.duels.thicknesse": {
+    "contentHash": "011f1a6f686ad5450e0d942ca4656dd6cae1d69513d91e5a47a357111a487f20",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The exposed opponent is the current Minister, Pius Thicknesse.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 31",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh31/"
+  },
+  "dh.potterwatch.river": {
+    "contentHash": "dd5ccf6fd5754e227727acd2bd09e8a2bad5c299a1927f0fa8b00019fe32752c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lee presents the broadcast using the name River.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 22",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh22/"
+  },
+  "dh.regulus.drinks.potion": {
+    "contentHash": "2154f852ba52bced15d4e79c04549f164f37211d9011447290442da39e5b41ac",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Regulus drinks it himself rather than making Kreacher endure it again.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh10/"
+  },
+  "dh.remus.john": {
+    "contentHash": "62b4c3671d3ec250b1e0fdec7a55555694941e12aa49ddcc6a43af6c7dfce228",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: He introduces himself as Remus John Lupin.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 11",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh11/"
+  },
+  "dh.riddle.remorse": {
+    "contentHash": "dcf413552bcc59d9ab7ebab1ccabfc251e79135566b257eae250f97db1cbe97b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Harry offers Voldemort a final opportunity to feel remorse for his actions.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 36",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh36/"
+  },
+  "dh.rita.veritaserum.bathilda": {
+    "contentHash": "d4dd3c0687013a1b98a312d4d6873dd462e32b1635d8d3c63c1d12ed59baf858",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Rita boasts of obtaining truth serum to extract information.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 18",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh18/"
+  },
+  "dh.ron.dobby.shoes": {
+    "contentHash": "5331a0b17171394ba5f7be3230a011e53485ba58ae7ab5a75f01ee10f8390165",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron removes his own footwear to clothe Dobby respectfully.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 24",
+    "verificationURL": "https://www.harrypotter.com/features/wholesome-little-moments-in-the-wizarding-world"
+  },
+  "dh.ron.dragomir": {
+    "contentHash": "e0490e6434858a2e2ac5b37959729942ef70c901140bb5d0a9b52aa8e057777b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Hermione introduces the disguised Ron as Dragomir Despard.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 26",
+    "verificationURL": "https://www.hp-lexicon.org/character/dragomir-despard/"
+  },
+  "dh.ron.guide.gift": {
+    "contentHash": "2c7f0dff0024683622618eebe1378ba8a04063df12fee7b66fe093affdd23fbb",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ron recommends the guide after receiving a copy from the twins.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/thing/twelve-fail-safe-ways-to-charm-witches/"
+  },
+  "dh.snape.right.seat": {
+    "contentHash": "bbb76aba7647374193674eb1707a6888ed5cccd4ecf64e9a057824b4ff3f95bd",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Voldemort assigns Snape the place on his right.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh1/"
+  },
+  "dh.snitch.flesh.memory": {
+    "contentHash": "c225158506d02faf1fe7ae41795f095ae1b17bd57cb9b5b710884429b1808aa5",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: A Snitch's flesh memory identifies its first touch, helping resolve disputed catches.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/magic/flesh-memory/"
+  },
+  "dh.ted.heals.harry": {
+    "contentHash": "5eff1fda6b48ec17f2690b90a3f65c5110ef0dbcc83421f412066c0b4f550a45",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ted tells Harry that he has repaired his ribs, tooth and arm.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 5",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh5/"
+  },
+  "dh.teddy.godfather": {
+    "contentHash": "86f26b9e77653f943fb82fae33821feb664d9ccf4356963a4075d5f109f23e43",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lupin brings news of his son's birth and asks Harry to be godfather.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 25",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh25/"
+  },
+  "dh.towers.three.highest": {
+    "contentHash": "e4603a6f7bc340efbcd06e7158d1d53dc5eecfcb4852c5ecd32fbabb14ab76e8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The defenders are stationed in the Ravenclaw, Astronomy and Gryffindor towers.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 31",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh31/"
+  },
+  "dh.umbridge.selwyn.claim": {
+    "contentHash": "a4dedec3ffb5e2b44dbeec6ec0fd922fd599f9b3857f0b7c9fbd6b6d55f9309f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: She claims the letter stands for Selwyn to bolster her supposed ancestry.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh13/"
+  },
+  "dh.vernon.wants.kingsley": {
+    "contentHash": "6807659b180e964c0c4cd6bf58b0fff712aa9661a79306e10355c8d2947387a5",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Vernon is impressed by Kingsley and asks why he cannot protect them.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh3/"
+  },
+  "dh.voldemort.borrows.lucius": {
+    "contentHash": "5661662f4c270300b9b9b7121d652f41d577c11bc52997fff874679bedc55928",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Voldemort takes Lucius's wand for his next confrontation with Harry.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh1/"
+  },
+  "movies.alnwick.flying": {
+    "contentHash": "d223245bfe1e0a7a6aced2717565d6a51661157f1a2e2b4dc205c3500e5e19af",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The lesson was filmed in Alnwick's Outer Bailey.",
+    "source": "Alnwick Castle: Harry Potter filming, first two films",
+    "verificationURL": "https://www.alnwickcastle.com/about-alnwick-castle/alnwick-castle-on-screen/harry-potter-at-alnwick-castle"
+  },
+  "movies.aragog.span": {
+    "contentHash": "6d1ba741178cb4a497949beb3952ef452a426fcb7f79b33dcd8af8e86b218832",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The practical creature spanned more than eighteen feet.",
+    "source": "Warner Bros. Studio Tour: Creature Effects, original film models",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/creature-effects/"
+  },
+  "movies.art.director.lamont": {
+    "contentHash": "51808f43d850f09468f55fbb1d2e7aa15c307dbc30ea32a76bf478a360b4d0b7",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Neil Lamont was recognised with the creative team.",
+    "source": "Art Directors Guild, Perspective December 2011/January 2012: Harry Potter creative team",
+    "verificationURL": "https://assets.adg.org/media/perspective/pdf/Perspective_2011_Dec-2012_Jan.pdf"
+  },
+  "movies.ashridge.portkey": {
+    "contentHash": "d84dffd7801b3dc92cb7d6fb306b70b7c95e8d3766d68d397aa7f7e7b4b180b6",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The World Cup departure sequence used Ashridge's grounds.",
+    "source": "Creative England: Twenty years of Harry Potter filming locations",
+    "verificationURL": "https://www.filminginengland.co.uk/discovering-englands-wizarding-world-20-years-of-harry-potter-filming-locations/"
+  },
+  "movies.basilisk.jaws.depth": {
+    "contentHash": "55d46dcda4ab1fd390ad9f396cc136dc70c74c53e662a8b8508fb79ae4ad0ce0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The moving model had jaws three feet deep.",
+    "source": "Warner Bros. Studio Tour: Creature Effects, original film models",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/creature-effects/"
+  },
+  "movies.blenheim.memory": {
+    "contentHash": "9c5efcecbcd24fa7ebbf17caacbf9d060e5332352b99385423ef6fdb03ccd4e5",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The flashback was filmed beside a cedar at Blenheim.",
+    "source": "Creative England: Twenty years of Harry Potter filming locations",
+    "verificationURL": "https://www.filminginengland.co.uk/discovering-englands-wizarding-world-20-years-of-harry-potter-filming-locations/"
+  },
+  "movies.bridge.clocktower": {
+    "contentHash": "390f3571fb2479308181358bca4e15cc14e81d573753fe4b2dea51a1d23194da",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The bridge runs from the Clock Tower towards the stone circle.",
+    "source": "Warner Bros. Studio Tour: Film Sets",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/"
+  },
+  "movies.buckbeak.feathers.hand": {
+    "contentHash": "5a631eb7450e8db76e1f595fbe831e61f3478cd3c583bb7f715a8bfbeb6d2828",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The creature team attached each feather separately.",
+    "source": "Warner Bros. Studio Tour: Creature Effects, original film models",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/creature-effects/"
+  },
+  "movies.castle.model.firstfilm": {
+    "contentHash": "f24212a6335d1a6ecc03ca17f2e7ff18ddda20c2a10f02002ef506f2c9dad7e5",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The model was built for the first film and combined with digital effects.",
+    "source": "Warner Bros. Studio Tour: Art Department",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/art-department/"
+  },
+  "movies.cedric.pattinson": {
+    "contentHash": "a5f7908616acd92e1d18f3af79c7db75187967ed15075a6da091892dff022b1d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Robert Pattinson portrays the Hufflepuff champion.",
+    "source": "Original film credits: Goblet Of Fire; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_goblet_of_fire/cast-and-crew"
+  },
+  "movies.cloak.green.lining": {
+    "contentHash": "71357439c3526282a185877e3aa7e40ec12333d2db52f1e15be8e7406dba5341",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The green fabric enabled the invisibility visual effect.",
+    "source": "Warner Bros. Studio Tour: Special and Visual Effects",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sfx-vfx/"
+  },
+  "movies.crouch.senior.lloydpack": {
+    "contentHash": "f1521f46d1eb64a036f3b27ebf107dca809833b2576ab38a4c7550e4a3983f05",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Roger Lloyd-Pack portrays the Ministry official.",
+    "source": "Original film credits: Goblet Of Fire; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_goblet_of_fire/cast-and-crew"
+  },
+  "movies.cs.director": {
+    "contentHash": "33b4d80f65e7a5bc674edd54281d5c20b3c90ae5232b488f1676623b1036421b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Chris Columbus directed the second film.",
+    "source": "Harry Potter and the Chamber of Secrets in Concert: original film credits",
+    "verificationURL": "https://whartoncenterassets.com/wcpa/program/2024-2025/Harry-Potter-2.pdf"
+  },
+  "movies.cs.editor": {
+    "contentHash": "73a228d4cf72aec7ec52736722257a300ec21f0eb971e511dfa9b4b4452bf09e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Peter Honess is credited as the film's editor.",
+    "source": "Harry Potter and the Chamber of Secrets in Concert: original film credits",
+    "verificationURL": "https://whartoncenterassets.com/wcpa/program/2024-2025/Harry-Potter-2.pdf"
+  },
+  "movies.cs.sound.midgley": {
+    "contentHash": "9152072e70b9570c6715172d71810a1331aa6dc5743a9d54e95c55372a5a378e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The record's Sound credit names John Midgley.",
+    "source": "British Council film credits: Chamber of Secrets (2002)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-chamber-of-secrets"
+  },
+  "movies.dean.enoch": {
+    "contentHash": "c73692a5ffaec8b1717ca1d48a79a41b11c3c3a25d931c37358bc4c91be22e60",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Alfred Enoch portrays Dean.",
+    "source": "Original film credits: Prisoner Of Azkaban; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_prisoner_of_azkaban/cast-and-crew"
+  },
+  "movies.duke.humfrey.library": {
+    "contentHash": "4d1e291c38d2d6412cccb869c25c7d37aeab478dc0ea278c1b6c19a8ceb18922",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Duke Humfrey's provided the historic library interior.",
+    "source": "Creative England: Twenty years of Harry Potter filming locations",
+    "verificationURL": "https://www.filminginengland.co.uk/discovering-englands-wizarding-world-20-years-of-harry-potter-filming-locations/"
+  },
+  "movies.durham.chapterhouse": {
+    "contentHash": "fc82706187ad39e66a21a24f077bace96d57cf59382d270c486280eeb14d7873",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Chapter House became the classroom.",
+    "source": "Durham Cathedral: Chapter House filming in the first two films",
+    "verificationURL": "https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/the-chapter-house"
+  },
+  "movies.express.engine.number": {
+    "contentHash": "96dda966513930586f9ed948f00aee5d35f0a480d176cc539a9f920325b4af76",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The film locomotive carries the number 5972.",
+    "source": "Warner Bros. Studio Tour London: Hogwarts Express display photograph",
+    "verificationURL": "https://www.wbstudiotour.co.uk/plan-your-visit/getting-here/"
+  },
+  "movies.fred.james": {
+    "contentHash": "87ca97977ac9a272c1a3c4e14d4bba82f11ae216a2d285ce48fd07014a6e756e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: James portrays Fred in the film.",
+    "source": "Original film credits: Goblet Of Fire; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_goblet_of_fire/cast-and-crew"
+  },
+  "movies.freshwater.shell": {
+    "contentHash": "0935fcaa1c4b2f3bb82bdbcfcbec2eee36f138b46016a57c6045d8d6c1a67056",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The temporary cottage stood at Freshwater West in Pembrokeshire.",
+    "source": "National Trust: Harry Potter filming locations, Shell Cottage",
+    "verificationURL": "https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations"
+  },
+  "movies.fudge.hardy": {
+    "contentHash": "b236652264e2b99ccf4364e73881f7ebad96ad74da911eff561cb3917651ae44",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Robert Hardy portrays the Minister.",
+    "source": "Original film credits: Goblet Of Fire; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_goblet_of_fire/cast-and-crew"
+  },
+  "movies.gf.cinematographer": {
+    "contentHash": "a4b7a723f21273779b86d7d570fea93509133f2cafc0fada52fc450e1ded701b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Roger Pratt photographed the fourth film.",
+    "source": "British Council film credits: Goblet of Fire (2005)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-goblet-of-fire"
+  },
+  "movies.gf.editor": {
+    "contentHash": "60a2d580377ffd8bcf572491f392a5cd9c80c2f0d8031000ef36fb1d2393b74e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Mick Audsley is credited as editor.",
+    "source": "British Council film credits: Goblet of Fire (2005)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-goblet-of-fire"
+  },
+  "movies.goathland.station": {
+    "contentHash": "3ea63036373845878576e4da6c49fee9be998f1bc4e22cfbb3e09b2ad0232624",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The first film used Goathland Station.",
+    "source": "North Yorkshire Moors Railway: Goathland as Hogsmeade in the first film",
+    "verificationURL": "https://www.nymr.co.uk/plan-your-visit/our-heritage-stations/goathland-station/"
+  },
+  "movies.goblin.sixty.actors": {
+    "contentHash": "aeffbca0ab79691ad6cff1c016d7957e8b709ba3fb255ee1b0891fa7814ea1c2",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The make-up team prepared sixty performers for the scene.",
+    "source": "Warner Bros. Studio Tour: Creature Effects, original film models",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/creature-effects/"
+  },
+  "movies.greathall.capacity": {
+    "contentHash": "f1dcb6ae9ab3ebfbda0cd20681695c908fe9abbc9b4da4f54a0783a7dfb7e1fd",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The set was designed to seat four hundred children.",
+    "source": "Warner Bros. Studio Tour: Great Hall film set",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/the-great-hall/"
+  },
+  "movies.greathall.dimensions": {
+    "contentHash": "86053d0a2b075516a83a61a1e00bb9caf2b85ddbb66f32350b18ead6f9f642d0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The set measures almost 120 by 40 feet.",
+    "source": "Warner Bros. Studio Tour: Great Hall film set",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/the-great-hall/"
+  },
+  "movies.gringotts.crystals.plastic": {
+    "contentHash": "a839e00c1dbb230048fffa78a4c147d8f835ca82888f33437e7f9437a74ccce0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The chandeliers use plastic crystals.",
+    "source": "Warner Bros. Studio Tour: Gringotts set construction",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/gringotts-wizarding-bank/"
+  },
+  "movies.gringotts.dragon.species": {
+    "contentHash": "3be1d205956cc282c93cb9aad48bb5a0040b9c460f21c47419927709e8fcdd32",
+    "decision": "rejected",
+    "reason": "Same Gringotts dragon breed as ga_13_03. Film attribution does not make this a new fact.",
+    "source": "Warner Bros. Studio Tour: Film Sets",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/"
+  },
+  "movies.gryffindor.cushions": {
+    "contentHash": "dca8862d55fb2b2a3f657c232d0e5124fc8313d18b2758d670955cb27b0141fa",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Production designer Stuart Craig designed the cushions.",
+    "source": "Official Harry Potter: Behind the scenes, Gryffindor common room",
+    "verificationURL": "https://www.harrypotter.com/features/gryffindor-common-room"
+  },
+  "movies.gryffindor.tapestry": {
+    "contentHash": "2e4a21f944c033d8f8b855db953b800721d7786214855cc7898e439873e53817",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The set uses a reproduction of The Lady and the Unicorn.",
+    "source": "Official Harry Potter: Behind the scenes, Gryffindor common room",
+    "verificationURL": "https://www.harrypotter.com/features/gryffindor-common-room"
+  },
+  "movies.hbp.cinematographer": {
+    "contentHash": "b0b2b2b12cb1a761e56347c926ece2df6e79c90b3a462b56ad41dbaedf4cd58b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Bruno Delbonnel photographed the sixth film.",
+    "source": "British Council film credits: Half-Blood Prince (2009)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-half-blood-prince"
+  },
+  "movies.hedwig.protects": {
+    "contentHash": "a0229bc7d8562768f881ba7711471dfde4e29ab9d01a6e7e1922fe979f04b38b",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The film shows Hedwig trying to protect Harry during the attack.",
+    "source": "Official Harry Potter: Hedwig, Deathly Hallows film distinction",
+    "verificationURL": "https://www.harrypotter.com/features/4-reasons-hedwig-was-better-than-everyone-else-at-hogwarts"
+  },
+  "movies.hermione.gown.months": {
+    "contentHash": "f63be9eaeb1809f3198ccdfea8014836058553ec5c82224b3f588bbe9ac46d80",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The costume department spent three months creating it.",
+    "source": "Warner Bros. Studio Tour: Costumes, Yule Ball",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/costumes/"
+  },
+  "movies.hermione.pink.gown": {
+    "contentHash": "93c6ae0bc4c60377cdd9268e84e71e21678351d6a350572e8b96ca8a5aa699d3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The film costume uses pink silk and layered chiffon.",
+    "source": "Warner Bros. Studio Tour: Costumes, Yule Ball",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/costumes/"
+  },
+  "movies.hooch.wanamaker": {
+    "contentHash": "cc092ca1dbed11b046ac9b16a1674f9e175895021ad04c67c1147015edead8bb",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Zoë Wanamaker plays the flying instructor.",
+    "source": "Original film credits: Sorcerers Stone; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone/cast-and-crew"
+  },
+  "movies.leadenhall.cauldron": {
+    "contentHash": "cceb336d8e6b9a6bc3e065eaf331c3f14b7c3a12fd2754c5d5b5222eaf4b89a4",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The first film used Leadenhall Market for the pub's approach and entrance location.",
+    "source": "City of London: The City on Screen, Philosopher’s Stone filming",
+    "verificationURL": "https://www.cityoflondon.gov.uk/things-to-do/walks-and-itineraries/self-guided-walks-and-trails/the-city-on-screen-self-guided-walk"
+  },
+  "movies.marge.ferris": {
+    "contentHash": "72c6f6c163efbd7be64098dc9ea4fce69e3994cac89008d2d59c80b0b4007321",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Pam Ferris portrays Vernon's sister.",
+    "source": "Original film credits: Prisoner Of Azkaban; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_prisoner_of_azkaban/cast-and-crew"
+  },
+  "movies.maxime.delatour": {
+    "contentHash": "91004eff7c0c3d602b6488502989a1e9a0ba7a3b50052d6225f79c54e359111a",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Frances de la Tour portrays the Beauxbatons headmistress.",
+    "source": "Original film credits: Goblet Of Fire; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_goblet_of_fire/cast-and-crew"
+  },
+  "movies.memory.filch.label": {
+    "contentHash": "1b2e5be424dec4ffb46798ea332576e8675f46e96585e049f5fe79d4c667c9a2",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The cabinet's labels include a memory bearing Filch's name.",
+    "source": "Warner Bros. Studio Tour: Props",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/props/"
+  },
+  "movies.millennium.bridge": {
+    "contentHash": "2ee68fe94698d8be167bb367def8c8c183b7ecea10c3755c2efbcdd04872cb46",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The sequence depicts the destruction of the Millennium Bridge.",
+    "source": "City of London: Lights, Camera, Action, Half-Blood Prince opening",
+    "verificationURL": "https://www.cityoflondon.gov.uk/assets/Things-to-do/lights-camera-action-walk.pdf"
+  },
+  "movies.neville.gillyweed": {
+    "contentHash": "264326df2febda938a38ce8ca639642a9651ab53a6b93873cd350e3ad08329a3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: In the film, Neville provides the plant.",
+    "source": "Official Harry Potter: Gillyweed, Goblet of Fire film distinction",
+    "verificationURL": "https://www.harrypotter.com/fact-file/plants-and-potions/gillyweed"
+  },
+  "movies.ollivander.hurt": {
+    "contentHash": "0e907b6682b5e4e9fc806261f676fbed726c2088aa0c16223910b5ea438201c8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: John Hurt portrays the wandmaker.",
+    "source": "Original film credits: Sorcerers Stone; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone/cast-and-crew"
+  },
+  "movies.op.composer": {
+    "contentHash": "4dda655d3fcd7729ddf49334f0398a1a3045099cefae271b8780457148cd2d5e",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The film's music is credited to Nicholas Hooper.",
+    "source": "British Council film credits: Order of the Phoenix (2007)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/index.php/projects/harry-potter-and-the-order-of-the-phoenix"
+  },
+  "movies.op.screenwriter": {
+    "contentHash": "ce26e7ed94ef1722cf32c60f9ea2375ceec2b6cefb43fc3afc800b0478822d2a",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Michael Goldenberg is the credited screenwriter.",
+    "source": "British Council film credits: Order of the Phoenix (2007)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/index.php/projects/harry-potter-and-the-order-of-the-phoenix"
+  },
+  "movies.pa.casting.jay": {
+    "contentHash": "7874a195ccd7a1d6b3f2b435a65916ef820c8ed55736f252337fb132effc9006",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The casting credit names Jina Jay.",
+    "source": "Original film credits: Prisoner Of Azkaban; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_prisoner_of_azkaban/cast-and-crew"
+  },
+  "movies.pa.cinematographer": {
+    "contentHash": "7014cdd27fa79e84cd8c3b756829fe3e9cf811be59d38cf3f85468880a743bf1",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Michael Seresin photographed the third film.",
+    "source": "British Council film credits: Prisoner of Azkaban (2004)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-prisoner-of-azkaban"
+  },
+  "movies.pa.editor": {
+    "contentHash": "88d89c359a7d6d6198960f95d5f79585f4dea465f81f8a7f7d116453b524248d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Steven Weisberg is the credited film editor.",
+    "source": "British Council film credits: Prisoner of Azkaban (2004)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-prisoner-of-azkaban"
+  },
+  "movies.pa.head.voice": {
+    "contentHash": "cc96c92cbf897cea0ee61969343c6d1161c7af0f22867dee9398ec2ddf8ab660",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Lenny Henry supplies the head's voice.",
+    "source": "Prisoner of Azkaban (2004): Lenny Henry screen credit",
+    "verificationURL": "https://www.imdb.com/title/tt0304141/characters/nm0377901/"
+  },
+  "movies.pettigrew.spall": {
+    "contentHash": "b5dd37a9f3e5c1d7378ead6a6b8a2a08c4025693c664ef52f9bddfe4b76a5f4d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Timothy Spall portrays Pettigrew.",
+    "source": "Original film credits: Prisoner Of Azkaban; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_prisoner_of_azkaban/cast-and-crew"
+  },
+  "movies.petunia.shaw": {
+    "contentHash": "cec695a3c7c8002ea41db9d7e5b9e25b261831c061b87f8b9f71e4aa5c8bfa4c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Fiona Shaw portrays Harry's aunt.",
+    "source": "British Council film credits: Chamber of Secrets (2002)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-chamber-of-secrets"
+  },
+  "movies.prophet.ironing": {
+    "contentHash": "b58f81b215b50fb52b86c1345939f24ef20f5fb17aa8c46b660f1423d2e8ef49",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The dried newspapers were ironed smooth.",
+    "source": "Warner Bros. Studio Tour: Art Department",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/art-department/"
+  },
+  "movies.ps.cinematographer": {
+    "contentHash": "f605be91313f539b798ca36541150e747a9ab07447b1a8a7fd6ea443bfe29117",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: John Seale photographed the first film.",
+    "source": "British Council film credits: Philosopher’s Stone (2001)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-philosophers-stone-aka-harry-potter-and-the-sorcerers-stone"
+  },
+  "movies.ps.costume.makovsky": {
+    "contentHash": "c2e7463c61a2f2e655e846343ba9712eefbea96c70036a5e32db923101e19417",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Judianna Makovsky is the credited costume designer.",
+    "source": "Original film credits: Sorcerers Stone; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone/cast-and-crew"
+  },
+  "movies.ps.editor": {
+    "contentHash": "3643285968c0df011ec310c098d91519a58cf8c3615381e05c6d16734d376ee0",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Richard Francis-Bruce edited the first film.",
+    "source": "British Council film credits: Philosopher’s Stone (2001)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-philosophers-stone-aka-harry-potter-and-the-sorcerers-stone"
+  },
+  "movies.ps.screenwriter": {
+    "contentHash": "d99f130f3112ea55865fb3eb30515f8879c039234c002674ec1eecdc0d45f1f3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Steve Kloves wrote the screenplay based on Rowling's novel.",
+    "source": "British Council film credits: Philosopher’s Stone (2001)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-philosophers-stone-aka-harry-potter-and-the-sorcerers-stone"
+  },
+  "movies.quirrell.hart": {
+    "contentHash": "a164e544ed1a0ceb881a05c24f77f40fbbb9e0015ebca33bf139e9f5da37f865",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Ian Hart portrays the first film's Defence teacher.",
+    "source": "Original film credits: Sorcerers Stone; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone/cast-and-crew"
+  },
+  "movies.rosmerta.christie": {
+    "contentHash": "623a99a1a1cf31295f8707d02a74e7a782ccd1e1f0cd8e86c660d2d822069622",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Julie Christie portrays Rosmerta.",
+    "source": "Original film credits: Prisoner Of Azkaban; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_prisoner_of_azkaban/cast-and-crew"
+  },
+  "movies.seamus.murray": {
+    "contentHash": "1149354c526a5b86c4e3841c0b84badc72d2fd82fc1c0a098f3d94dd30f97b57",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Devon Murray portrays Seamus.",
+    "source": "Original film credits: Prisoner Of Azkaban; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_prisoner_of_azkaban/cast-and-crew"
+  },
+  "movies.set.decorator": {
+    "contentHash": "88eafc5fbf933963512a1fd4dc7019a3de086b68be3d0c60f53c7c12bbf2d47f",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The Guild names Stephenie McMillan as set decorator.",
+    "source": "Art Directors Guild, Perspective December 2011/January 2012: Harry Potter creative team",
+    "verificationURL": "https://assets.adg.org/media/perspective/pdf/Perspective_2011_Dec-2012_Jan.pdf"
+  },
+  "movies.shop.build.months": {
+    "contentHash": "8387d875c219583ef482a8e7cb695f92ffbc0cfdeba0217b5aa70a5cf17d22d8",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Construction took over three months, including its large moving figure.",
+    "source": "Warner Bros. Studio Tour: Props",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/props/"
+  },
+  "movies.train.backdrop.screens": {
+    "contentHash": "6197895159672f5c665223db8550282fd9432bac05c81b9ae469598f3578fa2c",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The visual-effects team replaced coloured screens with moving backgrounds.",
+    "source": "Warner Bros. Studio Tour: Hogwarts Express filming",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/platform-9-%C2%BE/"
+  },
+  "movies.vernon.griffiths": {
+    "contentHash": "673d1b700266c2e1f10e55f6a721160c02a300b8b68e5dfd440c22582dca3cb3",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Richard Griffiths portrays Harry's uncle.",
+    "source": "British Council film credits: Chamber of Secrets (2002)",
+    "verificationURL": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-chamber-of-secrets"
+  },
+  "movies.wood.biggerstaff": {
+    "contentHash": "d721fd705086d23be6f142378992f0ce4370f24e1ca3a0074477523938c26f61",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: Sean Biggerstaff portrays the Gryffindor captain.",
+    "source": "Original film credits: Sorcerers Stone; Rotten Tomatoes cast and crew",
+    "verificationURL": "https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone/cast-and-crew"
+  },
+  "movies.yule.extra.staff": {
+    "contentHash": "211524d0b148a4424ad72f95589dfe01b4b07d9bde1640e66f8fb9869f77527d",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: More than one hundred additional staff helped make the costumes.",
+    "source": "Warner Bros. Studio Tour: Costumes, Yule Ball",
+    "verificationURL": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/costumes/"
+  },
+  "movies.zoo.reptile": {
+    "contentHash": "5e4a36c399fc66426eccaf5f56b40329e056f7aac09111f662411f7fe3153464",
+    "decision": "approved",
+    "reason": "Reviewed the distinct fact: The scene was filmed in London Zoo's Reptile House.",
+    "source": "London Zoo: Films shot at the zoo, Philosopher’s Stone",
+    "verificationURL": "https://www.londonzoo.org/zoo-stories/news/films-shot-london-zoo"
+  }
+}

@@ -85,6 +85,7 @@ public struct GameArchive: Codable, Equatable, Sendable {
     public var statistics: GameStatistics?
     public var questionContentRevision: Int?
     public var study: StudySession?
+    public var studyResults: [StudyResult]?
     public var playerProgress: PlayerProgress?
     public init() {}
     public var recordsOnly: GameArchive {
@@ -173,6 +174,7 @@ public struct GameEngine: Sendable {
         var statistics = archive.statistics ?? GameStatistics()
         var learning = progress
         learning.record(q, correct: selected == q.correctIndex, studying: false, at: now, calendar: calendar)
+        archive.study?.details?.deferredProgress?.record(q, correct: selected == q.correctIndex, studying: false, at: now, calendar: calendar)
         archive.playerProgress = learning
         statistics.record(question: q, correct: selected == q.correctIndex)
         if selected == q.correctIndex {
@@ -301,6 +303,9 @@ public struct GameEngine: Sendable {
                 guard let q = bank.question(id) else { return false }
                 return study.scope.category == nil || q.libraryCategory == study.scope.category
             }) else { throw GameError.invalidSave }
+        }
+        if let results = archive.studyResults {
+            guard results.allSatisfy(\.isValid), Set(results.map(\.id)).count == results.count else { throw GameError.invalidSave }
         }
         guard let g = game else { return }
         if let category = g.libraryCategory {

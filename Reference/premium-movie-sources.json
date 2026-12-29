@@ -1,0 +1,134 @@
+{
+  "creatures": {
+    "url": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/creature-effects/",
+    "title": "Warner Bros. Studio Tour: Creature Effects, original film models"
+  },
+  "costumes": {
+    "url": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/costumes/",
+    "title": "Warner Bros. Studio Tour: Costumes, Yule Ball"
+  },
+  "art": {
+    "url": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/art-department/",
+    "title": "Warner Bros. Studio Tour: Art Department"
+  },
+  "sfx": {
+    "url": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sfx-vfx/",
+    "title": "Warner Bros. Studio Tour: Special and Visual Effects"
+  },
+  "sets": {
+    "url": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/",
+    "title": "Warner Bros. Studio Tour: Film Sets"
+  },
+  "props": {
+    "url": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/props/",
+    "title": "Warner Bros. Studio Tour: Props"
+  },
+  "alnwick": {
+    "url": "https://www.alnwickcastle.com/about-alnwick-castle/alnwick-castle-on-screen/harry-potter-at-alnwick-castle",
+    "title": "Alnwick Castle: Harry Potter filming, first two films"
+  },
+  "locations": {
+    "url": "https://www.filminginengland.co.uk/discovering-englands-wizarding-world-20-years-of-harry-potter-filming-locations/",
+    "title": "Creative England: Twenty years of Harry Potter filming locations"
+  },
+  "gryffindor": {
+    "url": "https://www.harrypotter.com/features/gryffindor-common-room",
+    "title": "Official Harry Potter: Behind the scenes, Gryffindor common room"
+  },
+  "bcop": {
+    "url": "https://filmsandfestivals.britishcouncil.org/index.php/projects/harry-potter-and-the-order-of-the-phoenix",
+    "title": "British Council film credits: Order of the Phoenix (2007)"
+  },
+  "imdbpa": {
+    "url": "https://www.imdb.com/title/tt0304141/characters/nm0377901/",
+    "title": "Prisoner of Azkaban (2004): Lenny Henry screen credit"
+  },
+  "adg": {
+    "url": "https://assets.adg.org/media/perspective/pdf/Perspective_2011_Dec-2012_Jan.pdf",
+    "title": "Art Directors Guild, Perspective December 2011/January 2012: Harry Potter creative team"
+  },
+  "cschamber": {
+    "url": "https://whartoncenterassets.com/wcpa/program/2024-2025/Harry-Potter-2.pdf",
+    "title": "Harry Potter and the Chamber of Secrets in Concert: original film credits"
+  },
+  "bcps": {
+    "url": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-philosophers-stone-aka-harry-potter-and-the-sorcerers-stone",
+    "title": "British Council film credits: Philosopher’s Stone (2001)"
+  },
+  "bcpa": {
+    "url": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-prisoner-of-azkaban",
+    "title": "British Council film credits: Prisoner of Azkaban (2004)"
+  },
+  "bcgf": {
+    "url": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-goblet-of-fire",
+    "title": "British Council film credits: Goblet of Fire (2005)"
+  },
+  "bchbp": {
+    "url": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-half-blood-prince",
+    "title": "British Council film credits: Half-Blood Prince (2009)"
+  },
+  "bccs": {
+    "url": "https://filmsandfestivals.britishcouncil.org/projects/harry-potter-and-the-chamber-of-secrets",
+    "title": "British Council film credits: Chamber of Secrets (2002)"
+  },
+  "rtps": {
+    "url": "https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone/cast-and-crew",
+    "title": "Original film credits: Sorcerers Stone; Rotten Tomatoes cast and crew"
+  },
+  "rtpa": {
+    "url": "https://www.rottentomatoes.com/m/harry_potter_and_the_prisoner_of_azkaban/cast-and-crew",
+    "title": "Original film credits: Prisoner Of Azkaban; Rotten Tomatoes cast and crew"
+  },
+  "rtgf": {
+    "url": "https://www.rottentomatoes.com/m/harry_potter_and_the_goblet_of_fire/cast-and-crew",
+    "title": "Original film credits: Goblet Of Fire; Rotten Tomatoes cast and crew"
+  },
+  "goathland": {
+    "url": "https://www.nymr.co.uk/plan-your-visit/our-heritage-stations/goathland-station/",
+    "title": "North Yorkshire Moors Railway: Goathland as Hogsmeade in the first film"
+  },
+  "leadenhall": {
+    "url": "https://www.cityoflondon.gov.uk/things-to-do/walks-and-itineraries/self-guided-walks-and-trails/the-city-on-screen-self-guided-walk",
+    "title": "City of London: The City on Screen, Philosopher’s Stone filming"
+  },
+  "gillyweed": {
+    "url": "https://www.harrypotter.com/fact-file/plants-and-potions/gillyweed",
+    "title": "Official Harry Potter: Gillyweed, Goblet of Fire film distinction"
+  },
+  "hedwig": {
+    "url": "https://www.harrypotter.com/features/4-reasons-hedwig-was-better-than-everyone-else-at-hogwarts",
+    "title": "Official Harry Potter: Hedwig, Deathly Hallows film distinction"
+  },
+  "greatHall": {
+    "url": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/the-great-hall/",
+    "title": "Warner Bros. Studio Tour: Great Hall film set"
+  },
+  "gringotts": {
+    "url": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/gringotts-wizarding-bank/",
+    "title": "Warner Bros. Studio Tour: Gringotts set construction"
+  },
+  "platform": {
+    "url": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/platform-9-%C2%BE/",
+    "title": "Warner Bros. Studio Tour: Hogwarts Express filming"
+  },
+  "zoo": {
+    "url": "https://www.londonzoo.org/zoo-stories/news/films-shot-london-zoo",
+    "title": "London Zoo: Films shot at the zoo, Philosopher’s Stone"
+  },
+  "durham": {
+    "url": "https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/the-chapter-house",
+    "title": "Durham Cathedral: Chapter House filming in the first two films"
+  },
+  "freshwater": {
+    "url": "https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations",
+    "title": "National Trust: Harry Potter filming locations, Shell Cottage"
+  },
+  "bridge": {
+    "url": "https://www.cityoflondon.gov.uk/assets/Things-to-do/lights-camera-action-walk.pdf",
+    "title": "City of London: Lights, Camera, Action, Half-Blood Prince opening"
+  },
+  "expressnumber": {
+    "title": "Warner Bros. Studio Tour London: Hogwarts Express display photograph",
+    "url": "https://www.wbstudiotour.co.uk/plan-your-visit/getting-here/"
+  }
+}

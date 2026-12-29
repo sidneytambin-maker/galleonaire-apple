@@ -65,6 +65,27 @@ import GalleonaireCore
                 errorMessage = "Your saved records could not be read. They will be preserved before a new game starts."
             }
         } catch { errorMessage = error.localizedDescription }
+        #if DEBUG
+        if testing && ProcessInfo.processInfo.arguments.contains("--reset-test-game"), var fixture = engine {
+            let deferred = ProcessInfo.processInfo.arguments.contains("--study-fixture-deferred")
+            let exhausted = ProcessInfo.processInfo.arguments.contains("--study-fixture-last")
+            if deferred || exhausted {
+                do {
+                    try fixture.beginStudy(exhausted ? .book6 : .all, feedbackMode: deferred ? .deferred : .immediate, seed: 1968)
+                    if exhausted {
+                        for _ in 0..<(fixture.study!.deck.count - 1) {
+                            let question = fixture.study!.question
+                            _ = fixture.answerStudy(question.correctIndex, questionID: question.id)
+                            _ = try fixture.nextStudyQuestion()
+                        }
+                    }
+                    try fixture.validateArchive()
+                    try persistence.save(fixture.archive)
+                    engine = fixture
+                } catch { errorMessage = "Study test fixture could not be saved." }
+            }
+        }
+        #endif
         feedback.settings = settings
         sync = SettingsSync { [weak self] incoming in self?.receive(incoming) }
         sync?.start(settings)
@@ -92,20 +113,21 @@ import GalleonaireCore
     }
 
     func newGame(category: LibraryCategory? = nil) {
-        let chosen = category ?? game?.libraryCategory
-        if transact({ try $0.newGame(category: chosen); return true }) { lastAnswer = nil; feedback.play(.nextQuestion) }
+        if transact({ try $0.newGame(category: category); return true }) { lastAnswer = nil; feedback.play(.nextQuestion) }
     }
     var study: StudySession? { engine?.study }
     var progress: PlayerProgress { engine?.progress ?? PlayerProgress() }
     @discardableResult func beginStudy(_ scope: StudyScope) -> Bool {
-        transact { try $0.beginStudy(scope); return true }
+        let mode: StudyFeedbackMode = settings.enabled(.studyDeferredFeedback) ? .deferred : .immediate
+        return transact { try $0.beginStudy(scope, feedbackMode: mode); return true }
     }
     @discardableResult func answerStudy(_ index: Int, questionID: String) -> Bool {
         let saved = transact { $0.answerStudy(index, questionID: questionID) }
-        if saved { feedback.play(study?.wasCorrect == true ? .correct : .nextQuestion) }
+        if saved, study?.feedbackMode == .immediate { feedback.play(study?.wasCorrect == true ? .correct : .incorrect) }
         return saved
     }
     @discardableResult func nextStudyQuestion() -> Bool { transact { try $0.nextStudyQuestion() } }
+    @discardableResult func reshuffleStudy() -> Bool { transact { try $0.reshuffleStudy() } }
     @discardableResult func finishStudy() -> Bool { transact { $0.finishStudy() } }
     @discardableResult func answer(_ index: Int, questionID: String) -> Bool {
         var outcome: AnswerOutcome?

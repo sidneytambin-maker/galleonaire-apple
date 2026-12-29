@@ -187,7 +187,10 @@ def make_icons():
         metadata = {"author": "xcode", "version": 1}
         write_json(root / "Contents.json", {"info": metadata})
         path = root / "AppIcon.appiconset"
-        export_icon(APP / "GalleonMaster.png", path / "AppIcon.png")
+        # Faithful 1024px render of the owner's approved simplified coin SVG.
+        # Keep icon regeneration independent of the obsolete promotional master.
+        path.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / "Reference/Branding/approved-coin-1024.png", path / "AppIcon.png")
         write_json(path / "Contents.json", {"images": [{"filename": "AppIcon.png", "idiom": "universal", "platform": platform, "size": "1024x1024"}], "info": metadata})
         path = root / "GalleonMark.imageset"
         path.mkdir(parents=True, exist_ok=True)

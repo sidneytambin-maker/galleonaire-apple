@@ -27,7 +27,12 @@ final class GalleonaireWatchUITests: XCTestCase {
         XCTAssertTrue(element("studyFeedback").waitForExistence(timeout: 5))
         XCTAssertTrue(element("studyFeedback").label.contains(question.answers[question.correctIndex]))
         capture("study-answer-feedback")
-        tap(element("studyNext"))
+        let advanced = NSPredicate { [unowned self] _, _ in
+            let next = self.element("studyQuestion")
+            return next.exists && next.label != first && self.element("studyAnswer0").exists
+        }
+        expectation(for: advanced, evaluatedWith: nil)
+        waitForExpectations(timeout: 60)
         let second = element("studyQuestion").label
         XCTAssertNotEqual(first, second)
         let answers = (0..<4).map { app.buttons["studyAnswer\($0)"].label }
@@ -39,26 +44,74 @@ final class GalleonaireWatchUITests: XCTestCase {
         let next = try XCTUnwrap(bank.questions.first { second.hasSuffix($0.text) })
         let correct = try XCTUnwrap((0..<4).first { answers[$0] == next.answers[next.correctIndex] })
         tap(element("studyAnswer\(correct)"))
-        XCTAssertTrue(element("studyFeedback").label.contains("Correct!"))
+        XCTAssertTrue(element("studyFeedback").label.contains("Correct."))
         tap(element("finishStudy"))
         XCTAssertTrue(element("studyResult").waitForExistence(timeout: 5))
-        XCTAssertTrue(element("studyResult").label.contains("2 questions answered. 1 correct."))
+        XCTAssertTrue(element("studyResult").label.contains("1 correct. 1 incorrect. 50 percent accuracy."))
         tap(app.buttons["Done"])
         tap(app.buttons["tab-statistics"])
         reveal(element("overallAccuracy"))
         XCTAssertTrue(element("overallAccuracy").label.contains("1 correct out of 2 answered"))
         capture("library-study-statistics")
     }
+    func testPremiumStudyDeferredResumeAndExhaustion() throws {
+        app.terminate()
+        app.launchArguments = ["--ui-testing", "--reset-test-game", "--study-fixture-deferred"]
+        app.launch()
+        XCTAssertEqual(element("gameHeading").label, "Galleonaire. Master the magic. Make your mark.")
+        XCTAssertEqual(element("directClassic").label, "Classic Galleonaire")
+        XCTAssertEqual(element("newGame").label, "Book and Film Quizzes")
+        XCTAssertEqual(element("examMode").label, "Wizarding Exams")
+        tap(element("resumeStudy"))
+        let bank = try QuestionBank.bundled()
+        let first = element("studyQuestion").label
+        let q = try XCTUnwrap(bank.questions.first { first.hasSuffix($0.text) })
+        let correct = try XCTUnwrap((0..<4).first { app.buttons["studyAnswer\($0)"].label == q.answers[q.correctIndex] })
+        tap(element("studyAnswer\(correct)"))
+        let nextReady = NSPredicate { [unowned self] _, _ in
+            self.element("studyAnswer0").exists && self.element("studyQuestion").label != first
+        }
+        expectation(for: nextReady, evaluatedWith: nil)
+        waitForExpectations(timeout: 15)
+        XCTAssertFalse(element("studyFeedback").exists)
+        XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "percent accuracy")).firstMatch.exists)
+        let saved = element("studyQuestion").label
+        capture("study-deferred-neutral-progress")
+        tap(element("closeStudy"))
+        app.terminate(); app.launchArguments = ["--ui-testing"]; app.launch()
+        tap(element("resumeStudy"))
+        XCTAssertEqual(element("studyQuestion").label, saved)
+        tap(element("finishStudy"))
+        XCTAssertTrue(element("studyResult").label.contains("1 correct. 0 incorrect. 100 percent accuracy."))
+        XCTAssertTrue(element("studyResult").label.contains("Unique questions attempted: 1 of 1968"))
+        capture("study-deferred-finished-results")
+
+        app.terminate()
+        app.launchArguments = ["--ui-testing", "--reset-test-game", "--study-fixture-last"]
+        app.launch(); tap(element("resumeStudy"))
+        let last = element("studyQuestion").label
+        let lastQuestion = try XCTUnwrap(bank.questions.first { last.hasSuffix($0.text) })
+        let lastAnswer = try XCTUnwrap((0..<4).first { app.buttons["studyAnswer\($0)"].label == lastQuestion.answers[lastQuestion.correctIndex] })
+        tap(element("studyAnswer\(lastAnswer)"))
+        XCTAssertTrue(element("reshuffleStudy").waitForExistence(timeout: 60))
+        XCTAssertFalse(element("studyAnswer0").exists)
+        capture("study-explicit-bank-exhaustion")
+        tap(element("reshuffleStudy"))
+        XCTAssertTrue(element("studyAnswer0").waitForExistence(timeout: 5))
+        XCTAssertNotEqual(element("studyQuestion").label, last)
+        XCTAssertTrue(element("studyQuestion").label.hasPrefix("Question 1 of 200."))
+        tap(element("finishStudy"))
+        XCTAssertTrue(element("studyResult").label.contains("200 correct. 0 incorrect."))
+    }
+
     private func startClassic() {
-        tap(app.buttons["newGame"])
-        tap(element("category-book1"))
-        tap(element("beginClassic"))
+        tap(element("directClassic"))
     }
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
     @discardableResult private func reveal(_ element: XCUIElement) -> Bool {
         _ = element.waitForExistence(timeout: 2)
         if element.exists, element.isHittable,
-           element.identifier.hasPrefix("tab-") || ["Save and Close", "Save and Close Study", "Close Library", "Close", "Done"].contains(element.label) { return true }
+           element.identifier.hasPrefix("tab-") || ["Save and Close", "Save and resume later", "Close Book and Film Quizzes", "Close", "Done"].contains(element.label) { return true }
         // The key window can be only the scroll indicator. Keep drags above the fixed tabs.
         let window = app.windows.allElementsBoundByIndex.max {
             $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height
@@ -249,7 +302,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         capture("watch-home")
         XCTAssertTrue(app.buttons["newGame"].isHittable)
         XCTAssertLessThanOrEqual(app.buttons["newGame"].frame.maxY, app.buttons["tab-game"].frame.minY)
-        XCTAssertEqual(element("gameHeading").label, "Galleonaire: a magical quiz game")
+        XCTAssertEqual(element("gameHeading").label, "Galleonaire. Master the magic. Make your mark.")
         startClassic()
         XCTAssertTrue(element("questionText").waitForExistence(timeout: 5))
         capture("watch-question")

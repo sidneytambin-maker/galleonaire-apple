@@ -60,6 +60,10 @@ def inspect_ipa(ipa, build, temporary, version):
     expected_questions = encoded(classic)
     expected_exam = EXAM_BANK.read_bytes()
     exam = json.loads(expected_exam)
+    expected_library = EXAM_BANK.with_name("library-bank.json").read_bytes()
+    expected_supplement = EXAM_BANK.with_name("exam-additions.json").read_bytes()
+    library = json.loads(expected_library)
+    supplement = json.loads(expected_supplement)
     with zipfile.ZipFile(ipa) as package:
         names = package.namelist()
         phone = "Payload/Galleonaire.app/"
@@ -77,6 +81,9 @@ def inspect_ipa(ipa, build, temporary, version):
             exam_banks = [name for name in resources if name.endswith("exam-bank.json")]
             assert len(exam_banks) == 1, "Each app needs exactly one exam bank"
             assert package.read(prefix + exam_banks[0]) == expected_exam, "Each app must contain the identical reviewed exam bank"
+            for filename, expected in [("library-bank.json", expected_library), ("exam-additions.json", expected_supplement)]:
+                paths = [name for name in resources if name.endswith("/" + filename) or name == filename]
+                assert len(paths) == 1 and package.read(prefix + paths[0]) == expected, "Reviewed library or exam supplement differs in packaged app"
             assert all(name + ".wav" in resources for name in AUDIO), "Each app needs the complete audio collection"
             assert prefix + "Assets.car" in names
             assert prefix + "PrivacyInfo.xcprivacy" in names
@@ -90,9 +97,11 @@ def inspect_ipa(ipa, build, temporary, version):
     original_ids = {question["id"] for question in classic["questions"]}
     added_ids = {item["question"]["id"] for item in exam["items"]} - original_ids
     report = {"name": "Galleonaire", "version": version, "build": build, "phoneBundle": BUNDLES["Phone"], "watchBundle": BUNDLES["Watch"],
-              "watchEmbedded": True, "questionCountPerApp": len(original_ids) + len(added_ids),
-              "originalQuestionCountPerApp": len(original_ids), "additionalQuestionCountPerApp": len(added_ids),
-              "examEligibleQuestionCountPerApp": len(exam["items"]), "questionBanksMatchReviewedSource": True,
+              "watchEmbedded": True, "questionCountPerApp": len(library["questions"]),
+              "originalQuestionCountPerApp": len(original_ids), "additionalQuestionCountPerApp": len(library["questions"]) - len(original_ids),
+              "examEligibleQuestionCountPerApp": len(exam["items"]) + len(supplement["items"]), "questionBanksMatchReviewedSource": True,
+              "libraryBankSHA256": hashlib.sha256(expected_library).hexdigest(),
+              "examSupplementSHA256": hashlib.sha256(expected_supplement).hexdigest(),
               "examBanksMatchReviewedSource": True, "questionBankSHA256": hashlib.sha256(expected_questions).hexdigest(),
               "examBankSHA256": hashlib.sha256(expected_exam).hexdigest(),
               "distributionProfilesVerified": True, "uploaded": False}

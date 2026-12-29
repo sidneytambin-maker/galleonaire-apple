@@ -43,10 +43,10 @@ class PackageValidationTests(unittest.TestCase):
             for prefix, bundle, build in apps:
                 info = {"CFBundleIdentifier": bundle, "CFBundleDisplayName": "Galleonaire", "CFBundleVersion": build, "CFBundleShortVersionString": phone_version if prefix == phone else watch_version, "WKApplication": True, "WKCompanionAppBundleIdentifier": release.BUNDLES["Phone"]}
                 archive.writestr(prefix + "Info.plist", plistlib.dumps(info))
-                for name in ["Assets.car", "PrivacyInfo.xcprivacy", "_CodeSignature/CodeResources", "questions.json", "exam-bank.json", "embedded.mobileprovision"] + [name + ".wav" for name in release.AUDIO]:
+                for name in ["Assets.car", "PrivacyInfo.xcprivacy", "_CodeSignature/CodeResources", "questions.json", "exam-bank.json", "library-bank.json", "exam-additions.json", "embedded.mobileprovision"] + [name + ".wav" for name in release.AUDIO]:
                     if prefix + name == missing_resource: continue
                     data = release.encoded(release.check_pack()) if name == "questions.json" else b"synthetic test fixture"
-                    if name == "exam-bank.json": data = release.EXAM_BANK.read_bytes()
+                    if name in ["exam-bank.json", "library-bank.json", "exam-additions.json"]: data = release.EXAM_BANK.with_name(name).read_bytes()
                     archive.writestr(prefix + name, b'{"questions": []}' if prefix + name == stale_resource else data)
             if extra_secret: archive.writestr(phone + "AuthKey_test.p8", b"not a real key")
 
@@ -63,9 +63,16 @@ class PackageValidationTests(unittest.TestCase):
         self.assertTrue(result["watchEmbedded"])
         self.assertFalse(result["uploaded"])
         self.assertEqual(result["version"], "0.2.0")
-        self.assertEqual(result["questionCountPerApp"], 1500)
-        self.assertEqual(result["additionalQuestionCountPerApp"], 500)
+        self.assertEqual(result["questionCountPerApp"], 1968)
+        self.assertEqual(result["additionalQuestionCountPerApp"], 968)
         self.assertTrue(result["examBanksMatchReviewedSource"])
+
+    def test_missing_or_stale_library_and_supplement_on_either_app_is_rejected(self):
+        for app in ["Payload/Galleonaire.app/", "Payload/Galleonaire.app/Watch/GalleonaireWatch.app/"]:
+            for name in ["library-bank.json", "exam-additions.json"]:
+                for key in ["missing_resource", "stale_resource"]:
+                    with self.subTest(app=app, name=name, key=key), self.assertRaisesRegex(AssertionError, "Reviewed library"):
+                        self.verify_fixture(**{key: app + name})
 
     def test_release_version_must_match_project_request_and_metadata(self):
         spec = {"settings": {"base": {"MARKETING_VERSION": "0.2.0"}}}

@@ -80,9 +80,17 @@ public struct ExamBank: Codable, Sendable {
             throw GameError.invalidBank("missing exam bank")
         }
         let original = try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
+        guard let additionsURL = Bundle.module.url(forResource: "exam-additions", withExtension: "json") else {
+            throw GameError.invalidBank("missing reviewed exam additions")
+        }
+        let additions = try JSONDecoder().decode(ExamSupplement.self, from: Data(contentsOf: additionsURL))
+        guard additions.schemaVersion == 1 else { throw GameError.invalidBank("exam additions version") }
         let reviewed = Dictionary(uniqueKeysWithValues: try LibraryBank.bundled().questions.map { ($0.id, $0) })
+        guard additions.items.allSatisfy({ reviewed[$0.id] == $0.question }) else {
+            throw GameError.invalidBank("exam additions differ from the reviewed library")
+        }
         let bank = Self(schemaVersion: original.schemaVersion, classifications: original.classifications,
-                        items: original.items.map { item in
+                        items: (original.items + additions.items).map { item in
                             ExamItem(question: reviewed[item.id] ?? item.question, subject: item.subject,
                                      difficulty: item.difficulty, conflictKeys: item.conflictKeys)
                         }, classicCorrections: original.classicCorrections)
@@ -111,6 +119,11 @@ public struct ExamBank: Codable, Sendable {
             }
         }
     }
+}
+
+private struct ExamSupplement: Decodable {
+    let schemaVersion: Int
+    let items: [ExamItem]
 }
 
 public struct ExamPaperQuestion: Codable, Equatable, Identifiable, Sendable {

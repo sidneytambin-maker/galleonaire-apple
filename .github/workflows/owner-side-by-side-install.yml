@@ -1,14 +1,20 @@
 name: Isolated private owner testing
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/owner-side-by-side-install.yml']
+  workflow_run:
+    workflows: [TestFlight Release]
+    types: [completed]
   workflow_dispatch:
+    inputs:
+      verified_run:
+        description: Successful main-branch TestFlight Release run ID
+        required: true
+        type: string
 permissions:
   contents: read
   actions: read
 jobs:
   prepare:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     environment: testflight
@@ -16,6 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,13 +46,13 @@ jobs:
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           APPLE_DISTRIBUTION_P12_BASE64: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
           APPLE_DISTRIBUTION_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_PASSWORD }}
-        run: python Scripts/owner_side_by_side_install.py
+        run: python Scripts/owner_side_by_side_install.py --verified-run '${{ github.event.workflow_run.id || inputs.verified_run }}'
       - uses: actions/upload-artifact@v4
         with:
-          name: galleonaire-owner-test-68-encrypted
+          name: galleonaire-owner-test-${{ github.event.workflow_run.run_number || inputs.verified_run }}-encrypted
           path: |
-            Artifacts/OwnerSideBySide68/Galleonaire-68-owner-test.encrypted
-            Artifacts/OwnerSideBySide68/verification.json
+            Artifacts/OwnerSideBySide/*.encrypted
+            Artifacts/OwnerSideBySide/verification.json
           retention-days: 1
           if-no-files-found: error
 

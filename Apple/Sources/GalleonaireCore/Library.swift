@@ -83,13 +83,26 @@ public struct StudySession: Codable, Equatable, Sendable, Identifiable {
     public var selectedAnswer: Int?
     public var answers = AnswerRecord()
     public var random: RandomState
+    /// Optional so build 68 sessions decode without resetting their answers or place.
+    public var details: StudyDetails?
+    public var feedbackMode: StudyFeedbackMode { details?.feedbackMode ?? .immediate }
+    public var awaitingReshuffle: Bool { details?.awaitingReshuffle ?? false }
+    public var uniqueAttempted: Int { Set(details?.history.map { $0.question.id } ?? []).count }
+    public var feedbackText: String {
+        guard selectedAnswer != nil else { return "" }
+        guard feedbackMode == .immediate else { return "Answer recorded." }
+        let answer = wasCorrect ? "Correct." : "Incorrect. The correct answer is \(question.answers[question.correctIndex])."
+        return "\(answer) \(question.explanation) Reference: \(question.source)"
+    }
     public var wasCorrect: Bool { selectedAnswer == question.correctIndex }
     public var isValid: Bool {
         !deck.isEmpty && Set(deck).count == deck.count && deck.indices.contains(index) &&
         deck[index] == question.id && cycle > 0 && answers.isValid &&
         question.answers.count == 4 && (0..<4).contains(question.correctIndex) &&
         (selectedAnswer.map { (0..<4).contains($0) } ?? true) &&
-        (scope.category == nil || question.libraryCategory == scope.category)
+        (scope.category == nil || question.libraryCategory == scope.category) &&
+        (details?.isValid ?? true) &&
+        (!awaitingReshuffle || (index == deck.count - 1 && selectedAnswer != nil))
     }
 }
 
@@ -170,12 +183,17 @@ extension GameEngine {
     public var progress: PlayerProgress { archive.playerProgress ?? PlayerProgress(legacy: archive.statistics) }
     public var study: StudySession? { archive.study }
 
-    public mutating func beginStudy(_ scope: StudyScope, seed: UInt64 = UInt64.random(in: 0...UInt64.max)) throws {
+    public mutating func beginStudy(_ scope: StudyScope, feedbackMode: StudyFeedbackMode = .immediate, seed: UInt64 = UInt64.random(in: 0...UInt64.max)) throws {
         var random = RandomState(seed: seed)
         let deck = bank.questions.filter { scope.category == nil || $0.libraryCategory == scope.category }.map(\.id).shuffled(using: &random)
         guard let id = deck.first, let q = bank.question(id) else { throw GameError.noQuestion }
+        // A fresh session finalises any saved answers, including deferred results.
+        if study != nil { _ = finishStudy() }
+        var details = StudyDetails(feedbackMode: feedbackMode, bankCount: deck.count)
+        if feedbackMode == .deferred { details.deferredProgress = progress }
         archive.study = StudySession(scope: scope, deck: deck, index: 0,
-                                     question: q.reordered(Array(0..<4).shuffled(using: &random)), random: random)
+                                     question: q.reordered(Array(0..<4).shuffled(using: &random)), random: random,
+                                     details: details)
     }
     @discardableResult public mutating func answerStudy(_ answer: Int, questionID: String, at now: Date = Date(), calendar: Calendar = .current) -> Bool {
         guard var session = study, session.question.id == questionID, session.selectedAnswer == nil,
@@ -183,29 +201,63 @@ extension GameEngine {
         session.selectedAnswer = answer
         let success = answer == session.question.correctIndex
         session.answers.record(success)
-        var updated = progress
-        updated.record(session.question, correct: success, studying: true, at: now, calendar: calendar)
-        archive.playerProgress = updated; archive.study = session
+        var details = session.details ?? StudyDetails(feedbackMode: .immediate, bankCount: session.deck.count)
+        details.history.append(StudyAnswer(question: session.question, selectedAnswer: answer, date: now, timeZone: calendar.timeZone.identifier))
+        details.currentStreak = success ? details.currentStreak + 1 : 0
+        details.bestStreak = max(details.bestStreak, details.currentStreak)
+        details.deferredProgress?.record(session.question, correct: success, studying: true, at: now, calendar: calendar)
+        session.details = details
+        if session.feedbackMode == .immediate {
+            var updated = progress
+            updated.record(session.question, correct: success, studying: true, at: now, calendar: calendar)
+            archive.playerProgress = updated
+        }
+        archive.study = session
         return true
     }
     @discardableResult public mutating func nextStudyQuestion() throws -> Bool {
-        guard var session = study, session.selectedAnswer != nil else { return false }
-        session.index += 1
-        if session.index == session.deck.count {
-            let previous = session.question.id
-            session.deck = bank.questions.filter { session.scope.category == nil || $0.libraryCategory == session.scope.category }.map(\.id).shuffled(using: &session.random)
-            if session.deck.count > 1, session.deck.first == previous { session.deck.swapAt(0, 1) }
-            session.index = 0; session.cycle += 1
+        guard var session = study, session.selectedAnswer != nil, !session.awaitingReshuffle else { return false }
+        if session.index == session.deck.count - 1 {
+            var details = session.details ?? StudyDetails(feedbackMode: .immediate, bankCount: session.deck.count)
+            details.awaitingReshuffle = true; session.details = details
+            archive.study = session
+            return true
         }
+        session.index += 1
         guard let q = bank.question(session.deck[session.index]) else { throw GameError.noQuestion }
         session.question = q.reordered(Array(0..<4).shuffled(using: &session.random))
         session.selectedAnswer = nil; archive.study = session
         return true
     }
+    @discardableResult public mutating func reshuffleStudy() throws -> Bool {
+        guard var session = study, session.awaitingReshuffle else { return false }
+        let previous = session.question.id
+        session.deck = bank.questions.filter { session.scope.category == nil || $0.libraryCategory == session.scope.category }.map(\.id).shuffled(using: &session.random)
+        guard !session.deck.isEmpty else { throw GameError.noQuestion }
+        if session.deck.count > 1, session.deck.first == previous { session.deck.swapAt(0, 1) }
+        session.index = 0; session.cycle += 1
+        guard let q = bank.question(session.deck[0]) else { throw GameError.noQuestion }
+        session.question = q.reordered(Array(0..<4).shuffled(using: &session.random))
+        session.selectedAnswer = nil
+        session.details?.awaitingReshuffle = false
+        session.details?.bankCount = session.deck.count
+        archive.study = session
+        return true
+    }
     @discardableResult public mutating func finishStudy() -> Bool {
         guard let session = study else { return false }
         var updated = progress
+        if session.feedbackMode == .deferred, let recorded = session.details?.deferredProgress {
+            updated = recorded
+        } else if session.feedbackMode == .deferred {
+            for answer in session.details?.history ?? [] {
+                var calendar = Calendar(identifier: .gregorian)
+                calendar.timeZone = TimeZone(identifier: answer.timeZone) ?? TimeZone(secondsFromGMT: 0)!
+                updated.record(answer.question, correct: answer.correct, studying: true, at: answer.date, calendar: calendar)
+            }
+        }
         if session.answers.answered > 0 { updated.studySessionsCompleted += 1 }
+        archive.studyResults = (archive.studyResults ?? []) + [StudyResult(session: session)]
         archive.playerProgress = updated; archive.study = nil
         return true
     }

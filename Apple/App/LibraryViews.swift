@@ -1,7 +1,7 @@
 import SwiftUI
 import GalleonaireCore
 
-private enum LibraryRoute: Hashable { case category(LibraryCategory), study(StudyScope) }
+private enum LibraryRoute: Hashable { case category(StudyScope), study(StudyScope) }
 
 struct LibraryView: View {
     @EnvironmentObject private var store: GameStore
@@ -31,8 +31,8 @@ struct LibraryView: View {
                             Text("Explore a familiar book, the wider series or the screen adaptations. Then choose a challenge or learn at your own pace.")
                                 .font(.subheadline)
                             LazyVGrid(columns: columns, spacing: 18) {
-                                ForEach(LibraryCategory.allCases) { category in
-                                    NavigationLink(value: LibraryRoute.category(category)) {
+                                ForEach(Array(LibraryCategory.allCases.prefix(7)) + [.movies, .series]) { category in
+                                    NavigationLink(value: LibraryRoute.category(StudyScope(category: category))) {
                                         LibraryCard(category: category, count: count(category))
                                     }.buttonStyle(.plain)
                                         .accessibilityElement(children: .ignore)
@@ -41,8 +41,8 @@ struct LibraryView: View {
                                         .accessibilityIdentifier("category-\(category.rawValue)")
                                 }
                             }
-                            NavigationLink(value: LibraryRoute.study(.all)) {
-                                Label("Unlimited Study: All Questions", systemImage: "infinity")
+                            NavigationLink(value: LibraryRoute.category(.all)) {
+                                Label("All Questions · \(store.engine?.bank.questions.count ?? 0) questions", systemImage: "infinity")
                                     .font(.headline).padding().frame(maxWidth: .infinity, alignment: .leading)
                                     .background(Palette.panel, in: RoundedRectangle(cornerRadius: 16))
                             }.accessibilityIdentifier("studyAll")
@@ -54,10 +54,10 @@ struct LibraryView: View {
             }
             .navigationDestination(for: LibraryRoute.self) { route in
                 switch route {
-                case .category(let category):
-                    LibraryModeView(category: category) {
-                        store.newGame(category: category)
-                        if store.game?.libraryCategory == category, store.errorMessage == nil { beginClassic(); dismiss() }
+                case .category(let scope):
+                    LibraryModeView(scope: scope) {
+                        store.newGame(category: scope.category)
+                        if store.game?.libraryCategory == scope.category, store.errorMessage == nil { beginClassic(); dismiss() }
                     }
                 case .study(let scope):
                     StudyBriefingView(scope: scope) {
@@ -74,7 +74,7 @@ struct LibraryView: View {
     }
     private var closeButton: some View {
         Button { dismiss() } label: { Image(systemName: "xmark").accessibilityHidden(true) }
-            .accessibilityLabel(studying && store.study != nil ? "Save and Close Study" : "Close Library")
+            .accessibilityLabel(studying && store.study != nil ? "Save and resume later" : "Close Book and Film Quizzes")
             .accessibilityIdentifier("closeLibrary")
     }
     private func count(_ category: LibraryCategory) -> Int {
@@ -118,23 +118,26 @@ private struct LibraryCrest: View {
 }
 
 private struct LibraryModeView: View {
-    let category: LibraryCategory
+    @EnvironmentObject private var store: GameStore
+    let scope: StudyScope
     let begin: () -> Void
     @AccessibilityFocusState private var heading: Bool
+    private var count: Int { store.engine?.bank.questions.filter { scope.category == nil || $0.libraryCategory == scope.category }.count ?? 0 }
     var body: some View {
         List {
             Section {
-                Text(category.name).font(.system(.title3, design: .serif, weight: .bold))
+                Text(scope.name).font(.system(.title3, design: .serif, weight: .bold))
                     .foregroundStyle(Palette.gold).accessibilityAddTraits(.isHeader).accessibilityFocused($heading)
-                Text(StudyScope(category: category).warning)
+                Text("\(count) questions").accessibilityIdentifier("bankQuestionCount")
+                Text(scope.warning).accessibilityIdentifier("bankSpoilerNotice")
             }
             Section("Classic Galleonaire") {
-                Text("15 questions, three lifelines and the million-galleon ladder. One wrong answer ends the game. Every question comes from this category.")
+                Text("15 questions, three lifelines and the million-galleon ladder. One wrong answer ends the game. Every question comes from this bank.")
                 Button("Begin Classic Galleonaire", action: begin).accessibilityIdentifier("beginClassic")
             }
-            Section("Unlimited Study Mode") {
-                Text("No timer, no game over. Learn from every answer, with no repeats until this bank has been exhausted. Your place is saved automatically.")
-                NavigationLink("Choose Unlimited Study Mode", value: LibraryRoute.study(StudyScope(category: category)))
+            Section("Unlimited Study") {
+                Text("No timer and no game over. Questions advance after feedback. Finish when you choose, or save and return later. At the end of the bank, choose whether to reshuffle.")
+                NavigationLink("Choose Unlimited Study", value: LibraryRoute.study(scope))
                     .accessibilityIdentifier("chooseStudy")
             }
         }.examStyle().navigationTitle("How to Play").onAppear { heading = true }
@@ -151,9 +154,9 @@ private struct StudyBriefingView: View {
             Text("Unlimited Study: \(scope.name)").font(.headline)
                 .accessibilityAddTraits(.isHeader).accessibilityFocused($heading)
             Text(scope.warning).accessibilityIdentifier("studySpoilerNotice")
-            Text("Answer at your own pace. The correct answer and an explanation appear immediately. Mistakes are opportunities to practise: you can always continue.")
+            Text(store.settings.enabled(.studyDeferredFeedback) ? "Results at the end: answers are recorded neutrally. Correctness, references and statistics are revealed only when you finish. Save and resume later keeps results hidden." : "Immediate feedback: hear the answer and its source, then move automatically to the next question. There is no time limit to choose an answer. You can pause feedback or save at any time.")
             if let existing = store.study {
-                Text("A saved session in \(existing.scope.name) has \(existing.answers.answered) answers. Beginning a fresh session replaces that saved place. All recorded answers and achievements are kept.")
+                Text("A saved session in \(existing.scope.name) has \(existing.answers.answered) answers. Beginning a fresh session replaces that saved place. The saved session will be finished and its results kept, including any deferred answers.")
             }
             Button(store.study == nil ? "Begin Study Session" : "Begin a Fresh Study Session", action: begin)
                 .accessibilityIdentifier("beginStudy")
@@ -169,84 +172,11 @@ struct StudyModeView: View {
             StudyPlayView { dismiss() }
                 .toolbar { ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Image(systemName: "xmark").accessibilityHidden(true) }
-                        .accessibilityLabel(store.study == nil ? "Close" : "Save and Close Study").accessibilityIdentifier("closeStudy")
+                        .accessibilityLabel(store.study == nil ? "Close" : "Save and resume later").accessibilityIdentifier("closeStudy")
                 } }
         }.tint(Palette.gold).preferredColorScheme(.dark)
             .alert("Progress Not Saved", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
                 Button("OK") { store.errorMessage = nil }
             } message: { Text(store.errorMessage ?? "") }
-    }
-}
-
-private struct StudyPlayView: View {
-    @EnvironmentObject private var store: GameStore
-    @AccessibilityFocusState private var focus: StudyFocus?
-    @State private var completed: AnswerRecord?
-    let done: () -> Void
-    private enum StudyFocus: Hashable { case question, feedback, result }
-    private var focusKey: String { "\(store.study?.id.uuidString ?? "finished"): \(store.study?.cycle ?? 0): \(store.study?.index ?? 0): \(store.study?.selectedAnswer ?? -1)" }
-    var body: some View {
-        ScrollViewReader { scroll in
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    if let session = store.study {
-                        Text("Unlimited Study").font(.system(.title2, design: .serif, weight: .bold)).foregroundStyle(Palette.gold)
-                        Text(session.scope.name).font(.headline)
-                        Text("\(session.answers.answered) answered this session · \(session.answers.correct) correct")
-                            .font(.caption).accessibilityElement(children: .combine)
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text("Question \(session.index + 1) of \(session.deck.count) in this shuffle").font(.caption).foregroundStyle(Palette.mint)
-                            ProgressView(value: Double(session.index + 1), total: Double(session.deck.count)).accessibilityHidden(true)
-                            Text(session.question.text).font(.system(.headline, design: .serif, weight: .semibold))
-                        }.padding().background(Palette.panel, in: RoundedRectangle(cornerRadius: 16))
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel("Question \(session.index + 1) of \(session.deck.count) in this shuffle. \(session.question.text)")
-                            .accessibilityAddTraits(.isHeader).accessibilityFocused($focus, equals: .question)
-                            .accessibilityIdentifier("studyQuestion").id("studyQuestion")
-                        if session.selectedAnswer == nil {
-                            ForEach(0..<4, id: \.self) { index in
-                                command(session.question.answers[index], icon: "circle") {
-                                    _ = store.answerStudy(index, questionID: session.question.id)
-                                }.accessibilityIdentifier("studyAnswer\(index)").accessibilityHint("Records your answer and shows feedback")
-                            }
-                        } else {
-                            VStack(alignment: .leading, spacing: 10) {
-                                Label(session.wasCorrect ? "Correct!" : "Keep learning", systemImage: session.wasCorrect ? "checkmark.seal.fill" : "book.fill")
-                                    .font(.headline).foregroundStyle(session.wasCorrect ? Palette.mint : Palette.gold)
-                                if !session.wasCorrect, let selected = session.selectedAnswer { Text("Your answer: \(session.question.answers[selected])") }
-                                Text("Correct answer: \(session.question.answers[session.question.correctIndex])").fontWeight(.semibold)
-                                Text(session.question.explanation)
-                                Text(session.question.source).font(.caption)
-                            }.padding().background(Palette.panel, in: RoundedRectangle(cornerRadius: 16))
-                                .accessibilityElement(children: .combine).accessibilityFocused($focus, equals: .feedback)
-                                .accessibilityIdentifier("studyFeedback").id("studyFeedback")
-                            command("Next Question", icon: "arrow.right", emphasized: true) { _ = store.nextStudyQuestion() }
-                                .accessibilityHint("Moves to the next question").accessibilityIdentifier("studyNext")
-                        }
-                        Text("Progress is saved. Close to resume later, or finish this session below.").font(.caption)
-                        command("Finish Study Session", icon: "checkmark.circle") {
-                            let record = session.answers
-                            if store.finishStudy() { completed = record }
-                        }.accessibilityIdentifier("finishStudy")
-                    } else if let record = completed {
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text("Study session complete").font(.title2.bold()).foregroundStyle(Palette.gold)
-                            Text("\(record.answered) questions answered. \(record.correct) correct. \(record.accuracy) percent accuracy.")
-                            Text("Every answer helps you learn. Your progress is in Statistics.")
-                        }.accessibilityElement(children: .combine).accessibilityFocused($focus, equals: .result)
-                            .accessibilityIdentifier("studyResult").id("studyResult")
-                        command("Done", icon: "checkmark", action: done)
-                    }
-                }.fixedSize(horizontal: false, vertical: true).padding().frame(maxWidth: 720).frame(maxWidth: .infinity)
-            }
-            .task(id: focusKey) {
-                focus = nil
-                await Task.yield()
-                guard !Task.isCancelled else { return }
-                let target = store.study == nil ? "studyResult" : store.study?.selectedAnswer == nil ? "studyQuestion" : "studyFeedback"
-                scroll.scrollTo(target, anchor: .top)
-                focus = store.study == nil ? .result : store.study?.selectedAnswer == nil ? .question : .feedback
-            }
-        }.background(Palette.background.ignoresSafeArea()).foregroundStyle(Palette.text)
     }
 }

@@ -97,6 +97,7 @@ def verify_archive(path, signed=False):
         assert any(app.rglob("questions.json")), "Missing question resource bundle"
         assert any(app.rglob("exam-bank.json")), "Missing reviewed exam resource bundle"
         assert any(app.rglob("library-bank.json")), "Missing classified library resource bundle"
+        assert any(app.rglob("exam-additions.json")), "Missing reviewed exam supplement"
         assert (app / "PrivacyInfo.xcprivacy").exists(), "Missing privacy manifest"
     (ARTIFACTS / "archive-verification.json").write_text(json.dumps({"phoneBundle": info["CFBundleIdentifier"], "watchBundle": watch_info["CFBundleIdentifier"], "version": info["CFBundleShortVersionString"], "build": info["CFBundleVersion"], "watchEmbedded": True, "signed": signed}, indent=2))
 
@@ -108,10 +109,10 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
         target = "GalleonaireWatchUITests" if platform == "watchOS" else "GalleonaireUITests"
         tests = ["testExamEntryNeutralAnswersSubmissionAndReview",
                  "testNEWTNextNavigationAndSavedAnswer", "testSupportedModelClassicExamAndStatisticsSmoke",
-                 "testLibraryStudyResumeAndFinish"]
+                 "testLibraryStudyResumeAndFinish", "testPremiumStudyDeferredResumeAndExhaustion"]
         if statistics_followup:
             tests = ["testSupportedModelClassicExamAndStatisticsSmoke", "testLibraryStudyResumeAndFinish"]
-        if name == "iPad": tests = ["testLibraryStudyResumeAndFinish"]
+        if name == "iPad": tests = ["testLibraryStudyResumeAndFinish", "testHomeAccessibilityAudit"]
         from reuse_validation import reused_focused_tests
         passed = reused_focused_tests("watch" if platform == "watchOS" else "phone", target, tests, name)
         tests = [test for test in tests if test not in passed]

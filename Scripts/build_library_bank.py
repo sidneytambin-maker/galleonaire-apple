@@ -33,7 +33,7 @@ def clean(value):
     return unicodedata.normalize('NFC', value)
 
 
-def compile_bank():
+def compile_bank(include_premium=True):
     original = read('Reference/library-original-1500.json')['questions']
     assert len(original) == 1500
     patches = read('Reference/library-corrections.json')
@@ -62,6 +62,11 @@ def compile_bank():
     additions = read('Reference/library-additions.json')
     for addition in additions:
         questions.append(clean({k: v for k, v in addition.items() if k != 'editorialReason'}))
+    if include_premium:
+        from premium_questions import approved
+        premium = [item['question'] for item in approved()]
+        questions.extend(premium)
+        additions = additions + premium
     ids, facts, prompts = set(), set(), set()
     for q in questions:
         assert q['id'] not in ids and q['factKey'] not in facts, q['id']
@@ -102,10 +107,18 @@ if __name__ == '__main__':
     args = parser.parse_args()
     bank, report = compile_bank()
     content = json.dumps(bank, ensure_ascii=False, indent=2) + '\n'
+    from premium_questions import approved
+    exam_items = [dict(question=item['question'], subject=item['question']['category'],
+                       difficulty=item['examDifficulty'], conflictKeys=[item['question']['factKey']])
+                  for item in approved() if item['examDifficulty'] != 'ineligible']
+    exam_content = json.dumps({'schemaVersion': 1, 'items': exam_items}, ensure_ascii=False, indent=2) + '\n'
+    exam_path = RESOURCE.with_name('exam-additions.json')
     if args.check:
         assert RESOURCE.read_text(encoding='utf-8') == content, 'Compiled library is stale'
+        assert exam_path.read_text(encoding='utf-8') == exam_content, 'Compiled exam additions are stale'
     else:
         RESOURCE.write_text(content, encoding='utf-8')
+        exam_path.write_text(exam_content, encoding='utf-8')
         (ROOT / 'Reference/library-reconciliation.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f"{report['originalCount']} reviewed originals + {report['additions']} additions = {report['finalCount']} questions; all nine Classic ladders support Swap.")
     for row in report['categories']:

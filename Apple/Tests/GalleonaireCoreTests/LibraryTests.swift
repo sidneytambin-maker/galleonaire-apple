@@ -4,8 +4,8 @@ import XCTest
 final class LibraryTests: XCTestCase {
     func testEveryCategorySupportsFifteenLevelsAndSwapWithoutCrossingBanks() throws {
         let bank = try QuestionBank.bundled()
-        XCTAssertEqual(bank.questions.count, 1522)
-        XCTAssertEqual(Set(bank.questions.map(\.id)).count, 1522)
+        XCTAssertEqual(bank.questions.count, 1968)
+        XCTAssertEqual(Set(bank.questions.map(\.id)).count, 1968)
         XCTAssertTrue(bank.questions.allSatisfy { $0.libraryCategory != nil })
         XCTAssertTrue(bank.questions.filter { $0.id.hasPrefix("lib_") }.allSatisfy { TopicPerformance.subject(questionID: $0.id) != nil })
         XCTAssertEqual(TopicPerformance.subject(questionID: "ga_02_64"), .characters)
@@ -55,6 +55,10 @@ final class LibraryTests: XCTestCase {
             XCTAssertFalse(engine.answerStudy(session.question.correctIndex, questionID: session.question.id))
             XCTAssertTrue(try engine.nextStudyQuestion())
         }
+        XCTAssertEqual(engine.study?.cycle, 1); XCTAssertEqual(engine.study?.index, count - 1)
+        XCTAssertEqual(engine.study?.awaitingReshuffle, true)
+        XCTAssertFalse(try engine.nextStudyQuestion())
+        XCTAssertTrue(try engine.reshuffleStudy())
         XCTAssertEqual(engine.study?.cycle, 2); XCTAssertEqual(engine.study?.index, 0)
         XCTAssertEqual(engine.progress.study.answers, AnswerRecord(answered: count, correct: 0))
         XCTAssertEqual(engine.progress.practice, count)
@@ -62,7 +66,7 @@ final class LibraryTests: XCTestCase {
         XCTAssertTrue(engine.finishStudy()); XCTAssertFalse(engine.finishStudy())
         XCTAssertEqual(engine.progress.studySessionsCompleted, 1)
         try engine.beginStudy(.all, seed: 87)
-        XCTAssertEqual(engine.study?.deck.count, 1522)
+        XCTAssertEqual(engine.study?.deck.count, 1968)
         XCTAssertEqual(engine.progress.studySessionsCompleted, 1)
         try engine.validateArchive()
     }

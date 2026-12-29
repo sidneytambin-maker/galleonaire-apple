@@ -24,8 +24,25 @@ struct StatisticsView: View {
                     Text("Master a question with two consecutive correct answers across Classic and Study. A wrong answer marks it for practice. Daily streaks and mastery are recorded from this update; earlier totals are retained. Exams have separate records.").font(.caption)
                 }.listRowBackground(Palette.panel)
                 Section("Unlimited Study") {
+                    if store.study?.feedbackMode == .deferred {
+                        Text("Your saved Study session uses Results at the end. Its answers will be included here when you finish.").font(.caption)
+                    }
                     accuracy("Study accuracy", record: progress.study.answers)
                     summary("Sessions completed", "\(progress.studySessionsCompleted)")
+                    if let results = store.engine?.archive.studyResults, !results.isEmpty {
+                        NavigationLink("Completed Study sessions") {
+                            List(results.reversed()) { result in
+                                NavigationLink {
+                                    ScrollView { StudyResultView(result: result).padding() }.background(Palette.background)
+                                } label: {
+                                    VStack(alignment: .leading) {
+                                        Text(result.scope.name)
+                                        Text("\(result.answers.correct) of \(result.answers.answered) correct · \(result.answers.accuracy) percent").font(.caption)
+                                    }.accessibilityElement(children: .combine)
+                                }
+                            }.examStyle().navigationTitle("Study results")
+                        }
+                    }
                     summary("Study answer streak", "Current: \(progress.study.currentStreak). Longest: \(progress.study.bestStreak).")
                     let days = progress.study.dailyStreak()
                     summary("Study daily streak", "Current: \(dayCount(days.current)). Longest: \(dayCount(days.longest)).")

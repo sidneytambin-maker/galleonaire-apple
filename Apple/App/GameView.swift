@@ -19,12 +19,13 @@ struct GameView: View {
     @ScaledMetric(relativeTo: .headline) private var answerLetterWidth: CGFloat = 22
     @AccessibilityFocusState private var focus: Focus?
     @State private var sheet: Sheet?
-    @State private var showingMenu = false
+    @State private var showingMenu = true
     @State private var confirmation: Confirmation?
     @State private var lifelineResult: Lifeline?
     @State private var announceLifeline = false
     @State private var lifelinePulse = 0
-    private enum Focus: Hashable { case heading, question(String), result, examMenu }
+    private enum Focus: Hashable { case heading, question(String), result, examMenu, libraryMenu, studyMenu }
+    @State private var menuReturnFocus: Focus?
     @State private var returningFromExam = false
     private var questionFocus: Focus { store.question.map { .question($0.id) } ?? .heading }
     private var destination: Focus { store.game == nil || showingMenu ? .heading : store.game?.phase == .question ? questionFocus : .result }
@@ -75,10 +76,13 @@ struct GameView: View {
                 }
                 AccessibilityNotification.Announcement(message).post()
                 announceLifeline = false
-            } else { focus = returningFromExam ? .examMenu : destination; returningFromExam = false }
+            } else {
+                focus = returningFromExam ? .examMenu : menuReturnFocus == .studyMenu && store.study == nil ? .heading : menuReturnFocus ?? destination
+                returningFromExam = false; menuReturnFocus = nil
+            }
         }) { selected in
             switch selected {
-            case .library: LibraryView { showingMenu = false }
+            case .library: LibraryView { showingMenu = false; menuReturnFocus = nil }
             case .study: StudyModeView()
             case .exams: ExamModeView()
             case .resumeExam: ExamModeView(resume: true)
@@ -108,8 +112,8 @@ struct GameView: View {
     }
 
     private func restartClassic() {
-        if store.game?.libraryCategory == nil { sheet = .library }
-        else { store.newGame() }
+        store.newGame(category: store.game?.libraryCategory)
+        showingMenu = false
     }
 
     private var answerEffect: MagicalEffect? {
@@ -134,7 +138,7 @@ struct GameView: View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Galleonaire").font(brandFont).foregroundStyle(Palette.gold)
-                Text("The magical knowledge challenge")
+                Text("Master the magic. Make your mark.")
                     #if os(watchOS)
                     .font(.caption)
                     #else
@@ -145,7 +149,7 @@ struct GameView: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Galleonaire: a magical quiz game")
+        .accessibilityLabel("Galleonaire. Master the magic. Make your mark.")
         .accessibilityAddTraits(.isHeader)
         .accessibilitySortPriority(1000)
         .accessibilityFocused($focus, equals: .heading)
@@ -154,35 +158,28 @@ struct GameView: View {
 
     private var home: some View {
         VStack(alignment: .leading, spacing: pageSpacing) {
-            #if os(iOS)
-            VStack(spacing: 0) {
-                Color.clear.frame(height: 210).accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("THE MILLION-GALLEON CHALLENGE").font(.system(.title3, design: .serif, weight: .bold)).foregroundStyle(Palette.gold)
-                    Text("15 questions · 3 lifelines · 1 million galleons").font(.subheadline.weight(.semibold))
-                    Text("Test your Harry Potter knowledge").font(.subheadline)
-                    PrizeTrack(completed: 0).padding(.top, 8)
-                }.fixedSize(horizontal: false, vertical: true)
-                    .foregroundStyle(.white).padding(16)
-                    .frame(maxWidth: .infinity, alignment: .leading).background(.black.opacity(0.86))
-            }.background { EnchantedChamber(level: store.game?.level ?? 1) }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Fifteen questions. Three lifelines. One million galleons.")
-            #endif
-            command("Choose a Book or Movie", icon: "books.vertical.fill", emphasized: true) { sheet = .library }
-                .disabled(store.engine == nil)
-                .accessibilityIdentifier("newGame")
+            Text("Choose your magical challenge").font(.subheadline)
+            BrandCoinOpening()
+            command("Classic Galleonaire", icon: "sparkles", emphasized: true) {
+                store.newGame(category: nil)
+                if store.errorMessage == nil { showingMenu = false }
+            }.disabled(store.engine == nil).accessibilityIdentifier("directClassic")
+                .accessibilityHint("Starts the fifteen-question million-galleon challenge")
+            command("Book and Film Quizzes", icon: "books.vertical.fill") {
+                menuReturnFocus = .libraryMenu; sheet = .library
+            }.disabled(store.engine == nil).accessibilityIdentifier("newGame")
+                .accessibilityFocused($focus, equals: .libraryMenu)
+            command("Wizarding Exams", icon: "graduationcap.fill") {
+                returningFromExam = true; sheet = .exams
+            }.accessibilityIdentifier("examMode").accessibilityFocused($focus, equals: .examMenu)
             if let game = store.game, !game.isFinished {
                 command("Resume Classic: \(game.libraryCategory?.name ?? "Saved game"), question \(game.level) of 15", icon: "play.fill") { showingMenu = false }
                     .accessibilityIdentifier("resumeClassic")
             }
             if let session = store.study {
-                command("Resume Study: \(session.scope.name), \(session.answers.answered) answered", icon: "book.fill") { sheet = .study }
-                    .accessibilityIdentifier("resumeStudy")
+                command("Resume Study: \(session.scope.name), \(session.answers.answered) answered", icon: "book.fill") { menuReturnFocus = .studyMenu; sheet = .study }
+                    .accessibilityIdentifier("resumeStudy").accessibilityFocused($focus, equals: .studyMenu)
             }
-            command("Exam Mode", icon: "graduationcap.fill") {
-                returningFromExam = true; sheet = .exams
-            }.accessibilityIdentifier("examMode").accessibilityFocused($focus, equals: .examMenu)
             if let a = exams.active {
                 command("Resume Exam: \(a.subject.name), \(a.qualification.name), question \(a.currentIndex + 1) of \(a.questions.count)", icon: "arrow.clockwise") {
                     returningFromExam = true; sheet = .resumeExam
@@ -190,10 +187,6 @@ struct GameView: View {
             } else if exams.resultID != nil {
                 command("View Completed Exam", icon: "checkmark.seal") { returningFromExam = true; sheet = .resumeExam }
             }
-            #if os(watchOS)
-            EnchantedChamber(level: store.game?.level ?? 1).aspectRatio(1.7, contentMode: .fit).accessibilityHidden(true)
-            Text("Fifteen questions. One million galleons.").font(.caption)
-            #endif
             Text("Highest prize reached: \(galleons(store.highScore))").font(.subheadline)
             command("Prize Ladder", icon: "list.number") { sheet = .ladder }
         }

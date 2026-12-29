@@ -1,5 +1,5 @@
-"""Prepare an isolated owner-only build 68 alongside the production app. No source rebuild, original bundle modification, or public upload."""
-import base64, fnmatch, hashlib, io, json, os, plistlib, subprocess, tempfile, urllib.parse, zipfile
+"""Prepare the validated release as an isolated owner-only update alongside the production app. No source rebuild, original bundle modification, or public upload."""
+import argparse, base64, fnmatch, hashlib, io, json, os, plistlib, subprocess, tempfile, urllib.parse, zipfile
 from pathlib import Path
 from cryptography.hazmat.primitives import serialization, hashes
 from cryptography.hazmat.primitives.serialization import pkcs12
@@ -29,8 +29,18 @@ dtce0CfLuylnVi2ZJqxOOtBsgXnmpjWsPdgIwCPFVlu7AgMBAAE=
 """
 
 def main():
-    run = native_gate("52455568794")
-    assert str(run["run_number"])=="68" and run["head_sha"]=="1b792cbb10e7a5ae73981524d93d7ca110a466e2"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verified-run", required=True)
+    args = parser.parse_args()
+    run = native_gate(args.verified_run)
+    build = str(run["run_number"])
+    assert int(build) > 68, "Owner update must be newer than the installed build"
+    metadata = json.loads((ROOT / "Docs/TestFlight-Metadata.json").read_text(encoding="utf-8"))
+    version = metadata["version"]
+    artifacts = json.loads(subprocess.check_output(["gh", "api", f"repos/sidneytambin-maker/galleonaire-apple/actions/runs/{args.verified_run}/artifacts?per_page=100"]))["artifacts"]
+    matches = [a for a in artifacts if a["name"] == f"galleonaire-testflight-package-{build}" and not a["expired"]]
+    assert len(matches) == 1, "Validated release package is missing or expired"
+    artifact_id = matches[0]["id"]
     apple=Apple(base64.b64decode(os.environ["APP_STORE_CONNECT_KEY_BASE64"],validate=True),
                 os.environ["APP_STORE_CONNECT_KEY_ID"],os.environ["APP_STORE_CONNECT_ISSUER_ID"])
     cert_data=base64.b64decode(os.environ["APPLE_DISTRIBUTION_P12_BASE64"],validate=True)
@@ -50,14 +60,17 @@ def main():
                  hashlib.sha256(d["attributes"]["udid"].lower().encode()).hexdigest()[:16]==udid_hash]
         assert len(matches)==1, "Exact registered owner device unavailable"
         selected[label]=matches[0]
-    raw=subprocess.check_output(["gh","api","repos/sidneytambin-maker/galleonaire-apple/actions/artifacts/18120280164/zip"])
+    raw=subprocess.check_output(["gh","api",f"repos/sidneytambin-maker/galleonaire-apple/actions/artifacts/{artifact_id}/zip"])
     with zipfile.ZipFile(io.BytesIO(raw)) as outer:
         ipas=[n for n in outer.namelist() if n.endswith(".ipa")]
         assert len(ipas)==1
         original=outer.read(ipas[0])
     expected=(ROOT/"Apple/Sources/GalleonaireCore/Resources/library-bank.json").read_bytes()
-    assert len(json.loads(expected)["questions"])==1522
-    out=ROOT/"Artifacts/OwnerSideBySide68"
+    count = len(json.loads(expected)["questions"])
+    reconciliation = json.loads((ROOT / "Reference/premium-reconciliation.json").read_text(encoding="utf-8"))
+    assert count == reconciliation["final"]
+    expected_supplement = (ROOT/"Apple/Sources/GalleonaireCore/Resources/exam-additions.json").read_bytes()
+    out=ROOT/"Artifacts/OwnerSideBySide"
     out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         work=Path(tmp)
@@ -80,7 +93,7 @@ def main():
         for label,bundle in BUNDLES.items():
             bundle_path=next(p for p in app_bundles if plistlib.loads((p/"Info.plist").read_bytes()).get("CFBundleIdentifier")==bundle)
             info=plistlib.loads((bundle_path/"Info.plist").read_bytes())
-            assert info["CFBundleVersion"]=="68" and info["CFBundleShortVersionString"]=="1.1.0"
+            assert info["CFBundleVersion"]==build and info["CFBundleShortVersionString"]==version
             executable=bundle_path/info["CFBundleExecutable"]
             executable.chmod(0o755)
             source_ent=plistlib.loads(signature_blobs(next(slices(executable.read_bytes())))[5][8:])
@@ -146,13 +159,15 @@ def main():
                 assert plistlib.loads(blobs[5][8:])==ent
                 cms_signature(blobs,cp,"openssl",work,info["CFBundleIdentifier"])
             verification.append({"platform":label,"nativeSectionsUnchanged":True,"cmsVerified":True,"exactDeviceProfileVerified":True})
-        ipa=work/"Galleonaire-1.1.0-68-OwnerTest.ipa"
+        ipa=work/f"Galleonaire-{version}-{build}-OwnerTest.ipa"
         make_ipa(app,ipa)
         r=verify(ipa)
         assert len(r)==2 and not any(x["failures"] for x in r),"Signed resource or code hash verification failed"
         with zipfile.ZipFile(ipa) as z:
             banks=[n for n in z.namelist() if n.endswith("/library-bank.json")]
             assert len(banks)==2 and all(z.read(n)==expected for n in banks)
+            supplements=[n for n in z.namelist() if n.endswith("/exam-additions.json")]
+            assert len(supplements)==2 and all(z.read(n)==expected_supplement for n in supplements)
             assert z.testzip() is None
             exe_paths={str((target/plistlib.loads((target/"Info.plist").read_bytes())["CFBundleExecutable"]).relative_to(work)).replace(os.sep,"/") for target,_,_ in entitlements_by_label.values()}
             changed_plists={str((target/"Info.plist").relative_to(work)).replace(os.sep,"/") for target,_,_ in entitlements_by_label.values()}
@@ -164,9 +179,9 @@ def main():
         pub=serialization.load_pem_public_key(PUBLIC_KEY)
         wrapped=pub.encrypt(key,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
         encrypted=b"GAL1"+wrapped+nonce+AESGCM(key).encrypt(nonce,data,b"GAL1")
-        (out/"Galleonaire-68-owner-test.encrypted").write_bytes(encrypted)
-        report={"version":"1.1.0","build":"68","onlyRegisteredOwnerPhoneAndWatch":True,"verified":verification,
-                "questionCount":1522,"sourceCodeUnchanged":True,"separateBundleIdentifier":"com.sidneytambin.galleonaire.ownertest","displayName":"Galleonaire Owner Test","ipaSHA256":hashlib.sha256(data).hexdigest(),
+        (out/f"Galleonaire-{build}-owner-test.encrypted").write_bytes(encrypted)
+        report={"version":version,"build":build,"releaseRunId":args.verified_run,"releaseCommit":run["head_sha"],"releaseArtifactId":artifact_id,"onlyRegisteredOwnerPhoneAndWatch":True,"verified":verification,
+                "questionCount":count,"sourceCodeUnchanged":True,"separateBundleIdentifier":"com.sidneytambin.galleonaire.ownertest","displayName":"Galleonaire Owner Test","ipaSHA256":hashlib.sha256(data).hexdigest(),
                 "ipaSize":len(data),"outputEncrypted":True,"testflightUpload":False}
         (out/"verification.json").write_text(json.dumps(report,indent=2)+"\n")
         print(json.dumps(report),flush=True)

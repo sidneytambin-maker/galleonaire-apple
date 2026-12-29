@@ -1,6 +1,6 @@
 import Foundation
 
-public enum SettingKey: String, Codable, CaseIterable, Sendable { case musicEnabled, musicVolume, effectsEnabled, effectsVolume, hapticsEnabled }
+public enum SettingKey: String, Codable, CaseIterable, Sendable { case musicEnabled, musicVolume, effectsEnabled, effectsVolume, hapticsEnabled, studyDeferredFeedback }
 
 public struct SettingValue: Codable, Equatable, Sendable {
     public var value: Int
@@ -13,7 +13,7 @@ public struct GameSettings: Codable, Equatable, Sendable {
     public private(set) var values: [SettingKey: SettingValue] = [:]
     public init() {}
     public func value(_ key: SettingKey) -> Int {
-        values[key]?.value ?? (key == .musicVolume ? 15 : key == .effectsVolume ? 35 : 1)
+        values[key]?.value ?? (key == .studyDeferredFeedback ? 0 : key == .musicVolume ? 15 : key == .effectsVolume ? 35 : 1)
     }
     public func enabled(_ key: SettingKey) -> Bool { value(key) == 1 }
     public var musicGain: Float { enabled(.musicEnabled) ? Float(value(.musicVolume)) / 100 : 0 }

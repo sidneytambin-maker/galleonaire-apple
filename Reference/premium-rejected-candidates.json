@@ -1,0 +1,10 @@
+[
+  {
+    "factKey": "cs.burrow.village.ottery",
+    "decision": "Rejected before compilation: same tested fact as ga_06_28, despite different book-specific phrasing."
+  },
+  {
+    "factKey": "hbp.bill.rare.steaks",
+    "decision": "Rejected before authoring: same tested fact as ex_n24_075 in the existing bank."
+  }
+]
