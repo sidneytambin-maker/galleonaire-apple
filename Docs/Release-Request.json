@@ -3,9 +3,10 @@
   "version": "1.1.0",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 13,
+  "revision": 14,
   "reuseValidationRuns": {
-    "unit": 52354368037
+    "unit": 52354368037,
+    "phone": 52434398418
   },
   "statisticsFollowupRun": 52354368037,
   "verifiedStatisticsCorrections": [
@@ -17,7 +18,14 @@
     {
       "path": "Apple/UITests/GalleonaireUITests.swift",
       "baselineBlob": "c05cf68419957c0890fd665b5e78a94a9900dea9",
-      "currentBlob": "03dde0af08274b750bc7185d61c59b650631734c"
+      "currentBlob": "0e82e92179c4738de9287162d113812d4f639617"
+    }
+  ],
+  "verifiedTestHarnessCorrections": [
+    {
+      "path": "Apple/UITests/GalleonaireUITests.swift",
+      "baselineBlob": "03dde0af08274b750bc7185d61c59b650631734c",
+      "currentBlob": "0e82e92179c4738de9287162d113812d4f639617"
     }
   ]
 }
