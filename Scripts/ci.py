@@ -12,7 +12,28 @@ ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "Artifacts"
 
 
+def native_configuration():
+    return json.loads((ROOT / "Docs/Release-Request.json").read_text()).get("nativeToolchain", {})
+
+
+def runtime_candidates(runtimes, platform, configuration):
+    available = [r for r in runtimes if r.get("isAvailable")
+                 and f".SimRuntime.{platform}-" in r["identifier"]
+                 and r.get("supportedDeviceTypes")
+                 and "beta" not in r.get("name", "").lower()]
+    if configuration.get("runtimeSelection") != "latest-installed":
+        return [r for r in available if r["version"] == "27.2"]
+    major = configuration["xcodeMajor"]
+    available = [r for r in available if int(r["version"].split('.')[0]) == major]
+    if not available:
+        return []
+    latest = max(tuple(map(int, r["version"].split('.'))) for r in available)
+    return [r for r in available if tuple(map(int, r["version"].split('.'))) == latest]
+
+
 def select_xcode():
+    configuration = native_configuration()
+    required_major = configuration.get("xcodeMajor", 27)
     candidates = []
     for app in Path("/Applications").glob("Xcode*.app"):
         if any(marker in str(app.resolve()).lower() for marker in ["beta", "release_candidate"]): continue
@@ -20,11 +41,20 @@ def select_xcode():
         if not info.exists(): continue
         version = plistlib.loads(info.read_bytes()).get("CFBundleShortVersionString", "0")
         numbers = tuple(map(int, re.findall(r"\d+", version)))
-        if numbers and numbers[0] >= 27: candidates.append((numbers, app))
-    if not candidates: raise RuntimeError("This release requires a stable Xcode 27 or newer installation")
+        if numbers and numbers[0] == required_major: candidates.append((numbers, app))
+    if not candidates: raise RuntimeError(f"This release requires stable Xcode {required_major}")
     _, app = max(candidates, key=lambda item: item[0])
     os.environ["DEVELOPER_DIR"] = str(app / "Contents/Developer")
     print("Selected " + app.name, flush=True)
+    sdks = {sdk: subprocess.check_output(["xcrun", "--sdk", sdk, "--show-sdk-version"], text=True).strip()
+            for sdk in ["iphoneos", "watchos"]}
+    minimum = configuration.get("minimumSDKMajor", 27)
+    if any(int(version.split('.')[0]) < minimum for version in sdks.values()):
+        raise RuntimeError(f"Distribution requires iOS and watchOS SDK {minimum} or later")
+    ARTIFACTS.mkdir(exist_ok=True)
+    (ARTIFACTS / "native-toolchain.json").write_text(json.dumps({"xcode": app.name,
+        "developerDirectory": os.environ["DEVELOPER_DIR"], "sdks": sdks,
+        "configuration": configuration}, indent=2))
 
 
 def run(name, command, cwd=ROOT):
@@ -59,15 +89,19 @@ def simulator(platform, name):
 
 
 def ensure_runtimes(platform):
-    """Require the current public runtime; never silently substitute an older OS."""
-    version = "27.2"
+    """Use the explicit release route and record its actual installed OS version."""
+    configuration = native_configuration()
     runtimes = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "--json"]))["runtimes"]
-    matches = [r for r in runtimes if r.get("isAvailable") and platform in r["identifier"] and r["version"] == version]
+    matches = runtime_candidates(runtimes, platform, configuration)
     if not matches or max(len(r.get("supportedDeviceTypes", [])) for r in matches) < 2:
-        run(platform.lower() + "-runtime-download", ["xcodebuild", "-downloadPlatform", platform, "-buildVersion", version])
+        command = ["xcodebuild", "-downloadPlatform", platform]
+        if configuration.get("runtimeSelection") != "latest-installed":
+            command += ["-buildVersion", "27.2"]
+        run(platform.lower() + "-runtime-download", command)
         runtimes = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "--json"]))["runtimes"]
-        matches = [r for r in runtimes if r.get("isAvailable") and platform in r["identifier"] and r["version"] == version]
-    if not matches: raise RuntimeError(f"Required {platform} {version} simulator is unavailable")
+        matches = runtime_candidates(runtimes, platform, configuration)
+    if not matches: raise RuntimeError(f"No supported {platform} simulator for the configured native route")
+    print(f"Selected {platform} runtime {matches[0]['version']}; actual OS evidence only", flush=True)
     ARTIFACTS.mkdir(exist_ok=True)
     (ARTIFACTS / (platform.lower() + "-runtime-inventory.json")).write_text(json.dumps(matches, indent=2))
     return matches

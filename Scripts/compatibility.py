@@ -36,7 +36,7 @@ def verify(platform, shard_index=0, shard_count=1):
     runtimes = ensure_runtimes(os_name)
     all_models = model_plan(runtimes, prefix)
     models = assigned_models(all_models, shard_index, shard_count)
-    report = {"platform": os_name, "runtime": "27.2",
+    report = {"platform": os_name, "runtime": ", ".join(sorted({r["version"] for r in runtimes})),
               "shardIndex": shard_index, "shardCount": shard_count,
               "allSupportedModels": [d["name"] for _, d in all_models],
               "expectedModels": [d["name"] for _, d in models], "complete": False, "models": []}
