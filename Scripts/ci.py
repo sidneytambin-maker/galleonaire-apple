@@ -103,6 +103,21 @@ def verify_archive(path, signed=False):
 
 def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False, focused=False, statistics_followup=False):
     result = ARTIFACTS / f"{name}.xcresult"
+    selection = ["-only-testing:GalleonaireWatchUITests/GalleonaireWatchUITests/testWatchTabsSwapQuestionAndSettingsPreserveGame"] if watch_settings_only else []
+    if focused:
+        target = "GalleonaireWatchUITests" if platform == "watchOS" else "GalleonaireUITests"
+        tests = ["testExamEntryNeutralAnswersSubmissionAndReview",
+                 "testNEWTNextNavigationAndSavedAnswer", "testSupportedModelClassicExamAndStatisticsSmoke",
+                 "testLibraryStudyResumeAndFinish"]
+        if statistics_followup:
+            tests = ["testSupportedModelClassicExamAndStatisticsSmoke", "testLibraryStudyResumeAndFinish"]
+        if name == "iPad": tests = ["testLibraryStudyResumeAndFinish"]
+        from reuse_validation import reused_focused_tests
+        passed = reused_focused_tests("watch" if platform == "watchOS" else "phone", target, tests, name)
+        tests = [test for test in tests if test not in passed]
+        if not tests:
+            return
+        selection = [f"-only-testing:{target}/{target}/{test}" for test in tests]
     # Compile before booting a simulator. Share the iOS test build between phone
     # and tablet, and shut down each simulator before starting the next one.
     base = base + ["-derivedDataPath", str(ROOT / (".watch-test-build" if platform == "watchOS" else ".phone-test-build"))]
@@ -112,21 +127,6 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
     subprocess.run(["xcrun", "simctl", "boot", device], capture_output=True)
     run(name.lower() + "-boot", ["xcrun", "simctl", "bootstatus", device, "-b"])
     try:
-        selection = ["-only-testing:GalleonaireWatchUITests/GalleonaireWatchUITests/testWatchTabsSwapQuestionAndSettingsPreserveGame"] if watch_settings_only else []
-        if focused:
-            target = "GalleonaireWatchUITests" if platform == "watchOS" else "GalleonaireUITests"
-            tests = ["testExamEntryNeutralAnswersSubmissionAndReview",
-                     "testNEWTNextNavigationAndSavedAnswer", "testSupportedModelClassicExamAndStatisticsSmoke",
-                     "testLibraryStudyResumeAndFinish"]
-            if statistics_followup:
-                tests = ["testSupportedModelClassicExamAndStatisticsSmoke", "testLibraryStudyResumeAndFinish"]
-            if name == "iPad": tests = ["testLibraryStudyResumeAndFinish"]
-            from reuse_validation import reused_focused_tests
-            passed = [] if name == "iPad" else reused_focused_tests("watch" if platform == "watchOS" else "phone", target, tests)
-            tests = [test for test in tests if test not in passed]
-            if not tests:
-                return
-            selection = [f"-only-testing:{target}/{target}/{test}" for test in tests]
         action = "test-without-building"
         run(name.lower() + "-ui-tests", base + ["-scheme", scheme, "-destination", "id=" + device, "-parallel-testing-enabled", "NO", "-resultBundlePath", str(result), action] + selection)
     finally:

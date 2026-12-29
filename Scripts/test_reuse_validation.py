@@ -9,6 +9,17 @@ from reuse_validation import eligible, reviewed_test_changes, parse_model_report
 
 
 class ReuseValidationTests(unittest.TestCase):
+    def test_device_evidence_cannot_cross_from_tablet_to_failed_phone(self):
+        log = ("Starting iphone-ui-tests\nTest Case '-[Tests.Tests study]' failed\nStarting iphone-summary\n"
+               "Starting ipad-ui-tests\nTest Case '-[Tests.Tests study]' passed\nStarting ipad-summary\n")
+        self.assertEqual(passed_focused_tests(reuse_validation.device_test_log(log, "iPhone"), "Tests", ["study"]), [])
+        self.assertEqual(passed_focused_tests(reuse_validation.device_test_log(log, "iPad"), "Tests", ["study"]), ["study"])
+
+    def test_device_evidence_requires_one_completed_unambiguous_section(self):
+        self.assertEqual(reuse_validation.device_test_log("Starting ipad-ui-tests", "iPad"), "")
+        self.assertEqual(reuse_validation.device_test_log("Starting ipad-summary\nStarting ipad-ui-tests", "iPad"), "")
+        self.assertEqual(reuse_validation.device_test_log("Starting ipad-ui-tests\nStarting ipad-ui-tests\nStarting ipad-summary", "iPad"), "")
+
     def statistics_followup(self, paths=None, wrong_blob=False, failed_exam=False):
         corrections = [{"path": name, "baselineBlob": "old", "currentBlob": "new"} for name in
             ["Apple/App/StatisticsView.swift", "Apple/UITests/GalleonaireUITests.swift"]]

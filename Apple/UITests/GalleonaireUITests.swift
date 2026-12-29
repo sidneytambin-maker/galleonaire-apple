@@ -84,21 +84,27 @@ final class GalleonaireUITests: XCTestCase {
     private func tap(_ element: XCUIElement) { reveal(element); element.tap() }
     private func centerForAudit(_ element: XCUIElement) {
         reveal(element)
-        // SwiftUI list containers can report a cached row as hittable after a
-        // fast swipe has moved past it. Align the actual frame, not that flag.
+        // Require the actual row to be visible above the native tab bar.
+        // Exact centring is not an accessibility requirement and can oscillate
+        // with native scroll deceleration even when the entire row is readable.
         for _ in 0..<12 {
-            let viewport = app.frame
+            var viewport = app.frame.insetBy(dx: 4, dy: 12)
+            let tabBar = app.tabBars.firstMatch
+            if tabBar.exists && tabBar.frame.minY > viewport.midY {
+                viewport.size.height = tabBar.frame.minY - 8 - viewport.minY
+            }
             let frame = element.frame
             let delta = viewport.midY - frame.midY
-            if !frame.isEmpty && viewport.contains(frame) && abs(delta) < viewport.height * 0.12 {
-                screenshot("centred-statistics-audit-target")
+            if !frame.isEmpty && viewport.contains(frame) {
+                screenshot("fully-visible-statistics-audit-target")
                 return
             }
             let distance = max(-viewport.height * 0.4, min(viewport.height * 0.4, delta))
             let start = scrollContainer().coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: distance)))
+            start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: distance)),
+                        withVelocity: XCUIGestureVelocity(200), thenHoldForDuration: 0.2)
         }
-        XCTFail("Statistics audit target is not fully visible and centred: \(element.debugDescription)")
+        XCTFail("Statistics audit target is not fully visible: \(element.debugDescription)")
     }
     private func scrollContainer() -> XCUIElement {
         (app.scrollViews.allElementsBoundByIndex + app.collectionViews.allElementsBoundByIndex)

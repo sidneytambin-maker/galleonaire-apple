@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import time
+from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "sidneytambin-maker/galleonaire-apple"
@@ -50,6 +51,7 @@ def baseline_run(request, stage):
     return request.get("reuseValidationRuns", {}).get(stage, request.get("reuseValidationRun"))
 
 
+@lru_cache(maxsize=None)
 def baseline_context(stage, shard, shards, allow_partial=False):
     request = json.loads((ROOT / "Docs/Release-Request.json").read_text())
     baseline = baseline_run(request, stage)
@@ -151,17 +153,30 @@ def verified_statistics_followup(stage):
     return True
 
 
-def reused_focused_tests(stage, target, tests):
+def device_test_log(log, device):
+    start, end = f"Starting {device.lower()}-ui-tests", f"Starting {device.lower()}-summary"
+    if log.count(start) != 1 or log.count(end) != 1:
+        return ""
+    section = log.split(start, 1)[1]
+    return section.split(end, 1)[0] if end in section else ""
+
+
+@lru_cache(maxsize=None)
+def completed_job_log(job):
+    return subprocess.check_output(["gh", "api", f"repos/{REPO}/actions/jobs/{job}/logs",
+                                    "--allow-escape-sequences"], text=True)
+
+
+def reused_focused_tests(stage, target, tests, device):
     source = baseline_context(stage, 0, 1, allow_partial=True)
     if not source:
         return []
-    log = subprocess.check_output(["gh", "api", f"repos/{REPO}/actions/jobs/{source['sourceJob']}/logs",
-                                   "--allow-escape-sequences"], text=True)
+    log = device_test_log(completed_job_log(source["sourceJob"]), device)
     passed = passed_focused_tests(log, target, tests)
     output = ROOT / "Artifacts"
     output.mkdir(exist_ok=True)
-    (output / "focused-test-reuse.json").write_text(json.dumps({"source": source, "passedTests": passed}, indent=2))
-    print("Reused successful unchanged scenarios: " + ", ".join(passed), flush=True)
+    (output / (device.lower() + "-focused-test-reuse.json")).write_text(json.dumps({"source": source, "device": device, "passedTests": passed}, indent=2))
+    print("Reused successful unchanged " + device + " scenarios: " + ", ".join(passed), flush=True)
     return passed
 
 
