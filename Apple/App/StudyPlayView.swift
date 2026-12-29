@@ -118,6 +118,7 @@ private struct StudyAnswerFeedback: View {
 struct StudyResultView: View {
     let result: StudyResult
     @AccessibilityFocusState private var heading: Bool
+    @State private var reviewExpanded = false
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
@@ -138,7 +139,22 @@ struct StudyResultView: View {
                         .font(.subheadline).accessibilityElement(children: .combine)
                 }
             }
-            DisclosureGroup("Review incorrect answers (\(result.missed.count))") {
+            #if os(watchOS)
+            Button {
+                reviewExpanded.toggle()
+            } label: {
+                Label("Review incorrect answers (\(result.missed.count))", systemImage: reviewExpanded ? "chevron.up" : "chevron.down")
+            }.accessibilityValue(reviewExpanded ? "Expanded" : "Collapsed")
+                .accessibilityIdentifier("studyMissedReview")
+            if reviewExpanded { missedAnswers }
+            #else
+            DisclosureGroup("Review incorrect answers (\(result.missed.count))") { missedAnswers }
+                .accessibilityIdentifier("studyMissedReview")
+            #endif
+        }.onAppear { heading = true }
+    }
+    private var missedAnswers: some View {
+        VStack(alignment: .leading, spacing: 8) {
                 ForEach(result.missed) { answer in
                     VStack(alignment: .leading, spacing: 8) {
                         Text(answer.question.text).font(.headline)
@@ -148,7 +164,6 @@ struct StudyResultView: View {
                         Text(answer.question.source).font(.caption)
                     }.padding(.vertical, 8).accessibilityElement(children: .combine)
                 }
-            }.accessibilityIdentifier("studyMissedReview")
-        }.onAppear { heading = true }
+        }
     }
 }

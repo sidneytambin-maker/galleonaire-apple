@@ -3,6 +3,9 @@
   "version": "1.2.0",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 17,
-  "ownerSideBySideAfterValidation": true
+  "revision": 18,
+  "ownerSideBySideAfterValidation": true,
+  "reuseValidationRuns": {
+    "unit": 52522012573
+  }
 }
