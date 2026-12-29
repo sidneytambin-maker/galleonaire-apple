@@ -48,7 +48,7 @@ struct StudyPlayView: View {
                             if store.finishStudy() { completed = store.engine?.archive.studyResults?.last }
                         }.accessibilityIdentifier("finishStudy")
                     } else if let result = completed {
-                        StudyResultView(result: result)
+                        StudyResultView(result: result).id("studyResults")
                         command("Done", icon: "checkmark", action: done)
                     }
                 }.fixedSize(horizontal: false, vertical: true).padding().frame(maxWidth: 720).frame(maxWidth: .infinity)
@@ -56,7 +56,11 @@ struct StudyPlayView: View {
             .task(id: focusKey) {
                 feedback.cancel(); focus = nil
                 await Task.yield()
-                guard !Task.isCancelled, scenePhase == .active, let session = store.study else { return }
+                guard !Task.isCancelled, scenePhase == .active else { return }
+                guard let session = store.study else {
+                    if completed != nil { scroll.scrollTo("studyResults", anchor: .top) }
+                    return
+                }
                 if session.awaitingReshuffle {
                     scroll.scrollTo("studyExhausted", anchor: .top); focus = .exhausted
                 } else if session.selectedAnswer == nil {

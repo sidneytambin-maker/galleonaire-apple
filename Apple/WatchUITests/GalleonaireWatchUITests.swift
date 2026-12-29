@@ -83,7 +83,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         XCTAssertEqual(element("studyQuestion").label, saved)
         tap(element("finishStudy"))
         XCTAssertTrue(element("studyResult").label.contains("1 correct. 0 incorrect. 100 percent accuracy."))
-        XCTAssertTrue(element("studyResult").label.contains("Unique questions attempted: 1 of 1968"))
+        XCTAssertTrue(element("studyResult").label.contains("Unique questions attempted: 1 of 1,968"))
         capture("study-deferred-finished-results")
 
         app.terminate()

@@ -166,6 +166,43 @@ def device_test_log(log, device):
 
 
 @lru_cache(maxsize=None)
+def verified_study_followup(stage):
+    """Retain exact passed non-study scenarios after reviewed Study-only changes."""
+    request = json.loads((ROOT / "Docs/Release-Request.json").read_text())
+    baseline = request.get("studyFollowupRun")
+    if baseline is None:
+        return []
+    run = api(f"actions/runs/{baseline}")
+    if run.get("path") != ".github/workflows/testflight.yml" or run.get("head_branch") != "main":
+        raise ValueError("Invalid Study follow-up baseline")
+    age = (datetime.now(timezone.utc) - datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))).total_seconds()
+    if not 0 <= age <= 86400:
+        raise ValueError("Study follow-up evidence is stale")
+    paths = git("diff", "--name-only", run["head_sha"], "HEAD", "--", "Apple").splitlines()
+    allowed = {item["path"]: item for item in request["verifiedStudyCorrections"]}
+    expected = {"Apple/App/StudyPlayView.swift", "Apple/UITests/GalleonaireUITests.swift", "Apple/WatchUITests/GalleonaireWatchUITests.swift"}
+    if set(paths) != expected or set(allowed) != expected:
+        raise ValueError("Study follow-up cannot retain checks after unrelated changes")
+    for path in paths:
+        if (git("rev-parse", run["head_sha"] + ":" + path), git("rev-parse", "HEAD:" + path)) != (allowed[path]["baselineBlob"], allowed[path]["currentBlob"]):
+            raise ValueError("Study correction differs from the reviewed blobs")
+    jobs = api(f"actions/runs/{baseline}/jobs?per_page=100")["jobs"]
+    matches = [job for job in jobs if job["name"] == f"validation ({stage}, 0, 1)" and job["status"] == "completed"]
+    if len(matches) != 1 or matches[0]["conclusion"] not in {"success", "failure"}:
+        return []
+    target = "GalleonaireWatchUITests" if stage == "watch" else "GalleonaireUITests"
+    tests = ["testExamEntryNeutralAnswersSubmissionAndReview", "testNEWTNextNavigationAndSavedAnswer", "testSupportedModelClassicExamAndStatisticsSmoke"]
+    device = "Watch" if stage == "watch" else "iPhone"
+    passed = passed_focused_tests(device_test_log(completed_job_log(matches[0]["id"]), device), target, tests)
+    output = ROOT / "Artifacts"
+    output.mkdir(exist_ok=True)
+    (output / (stage + "-retained-nonstudy-checks.json")).write_text(json.dumps({"sourceRun": baseline,
+        "sourceCommit": run["head_sha"], "sourceJob": matches[0]["id"], "passedTests": passed,
+        "reviewedChanges": request["verifiedStudyCorrections"], "rerunTests": ["testLibraryStudyResumeAndFinish", "testPremiumStudyDeferredResumeAndExhaustion"]}, indent=2))
+    return passed
+
+
+@lru_cache(maxsize=None)
 def completed_job_log(job):
     return subprocess.check_output(["gh", "api", f"repos/{REPO}/actions/jobs/{job}/logs",
                                     "--allow-escape-sequences"], text=True)

@@ -3,9 +3,27 @@
   "version": "1.2.0",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 18,
+  "revision": 19,
   "ownerSideBySideAfterValidation": true,
   "reuseValidationRuns": {
     "unit": 52522012573
-  }
+  },
+  "studyFollowupRun": 52523622359,
+  "verifiedStudyCorrections": [
+    {
+      "baselineBlob": "35330a39c5a102f2335b3bd866127ef9bb97aaec",
+      "path": "Apple/App/StudyPlayView.swift",
+      "currentBlob": "478157535b2e3fe5c5dd655d8fe5e8fe4b7bd010"
+    },
+    {
+      "baselineBlob": "368a8cef861e730ff02dcf987341065005cb0f66",
+      "path": "Apple/UITests/GalleonaireUITests.swift",
+      "currentBlob": "e5b038d6199a18a3a9549d50b2fdb55580805ca6"
+    },
+    {
+      "baselineBlob": "ded5e5b3b49ac5dbdff5d59fb617ea28cc4f32ca",
+      "path": "Apple/WatchUITests/GalleonaireWatchUITests.swift",
+      "currentBlob": "b30fef05fb5ff2da752e88428fd15bd300c0d6d2"
+    }
+  ]
 }

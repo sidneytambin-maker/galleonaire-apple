@@ -113,8 +113,9 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
         if statistics_followup:
             tests = ["testSupportedModelClassicExamAndStatisticsSmoke", "testLibraryStudyResumeAndFinish"]
         if name == "iPad": tests = ["testLibraryStudyResumeAndFinish", "testHomeAccessibilityAudit"]
-        from reuse_validation import reused_focused_tests
+        from reuse_validation import reused_focused_tests, verified_study_followup
         passed = reused_focused_tests("watch" if platform == "watchOS" else "phone", target, tests, name)
+        if name != "iPad": passed += verified_study_followup("watch" if platform == "watchOS" else "phone")
         tests = [test for test in tests if test not in passed]
         if not tests:
             return
@@ -160,13 +161,14 @@ if __name__ == "__main__":
     # the same phone-stage proof; it must not depend on a second network fetch.
     followups = {}
     if args.focused:
-        from reuse_validation import verified_statistics_followup, baseline_context
+        from reuse_validation import verified_statistics_followup, verified_study_followup, baseline_context
         followups = {stage: verified_statistics_followup(stage) for stage in ("phone", "watch")
                      if args.stage in ("all", stage)}
         # XcodeGen creates untracked Config plists. Verify and cache immutable
         # source evidence while the checkout is still clean, before generation.
         for stage in followups:
             baseline_context(stage, 0, 1, allow_partial=True)
+            verified_study_followup(stage)
     run("generate-project", ["xcodegen", "generate", "--spec", "Apple/project.yml", "--project", "Apple"])
     base = ["xcodebuild", "-project", "Apple/Galleonaire.xcodeproj", "CODE_SIGNING_ALLOWED=NO"]
     failures = []
@@ -176,6 +178,9 @@ if __name__ == "__main__":
         ("watch", "Watch", "GalleonaireWatch", "watchOS", "Apple Watch"),
     ]:
         if args.stage in ["all", stage]:
+            if name == "iPad" and any("iphone-test-build failed" in failure for failure in failures):
+                print("Skipping iPad because its shared test build failed; no simulator started.", flush=True)
+                continue
             try: test_ui(name, scheme, platform, device, base, args.watch_settings_only, args.focused, followups.get(stage, False))
             except RuntimeError as error: failures.append(str(error))
     if args.stage in ["all", "archive"]:
