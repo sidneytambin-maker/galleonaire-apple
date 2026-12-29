@@ -142,8 +142,8 @@ final class GalleonaireWatchUITests: XCTestCase {
                 // Every transition is automatic. There is no Next fallback in this test.
                 XCTAssertFalse(app.buttons["Next Question"].exists)
                 if index == 0 {
-                    recordStudyControls("feedback-" + scope)
                     capture("study-repair-" + scope + (deferred ? "-neutral" : "-feedback"))
+                    recordStudyControls("feedback-" + scope)
                     if element("studyFeedback").exists && deferred { XCTAssertEqual(element("studyFeedback").label, "Answer recorded.") }
                 }
                 if index == 2 {
@@ -169,7 +169,12 @@ final class GalleonaireWatchUITests: XCTestCase {
             XCTAssertTrue(element("studyResult").label.contains("\(count / 2) correct. \(count / 2) incorrect. 50 percent accuracy."))
             capture("study-repair-" + scope + "-results")
             tap(element("studyMissedReview"))
-            XCTAssertTrue(element("studyReviewFilter").waitForExistence(timeout: 5))
+            let filter = app.switches["studyReviewFilter"]
+            reveal(filter)
+            XCTAssertTrue(filter.exists)
+            tap(filter)
+            XCTAssertEqual(filter.value as? String, "1")
+            XCTAssertEqual(app.buttons.matching(identifier: "studyMissedReview").count, 1)
             tap(app.buttons["Done"])
             // Fresh Library route returns to its category menu; resumed route closes.
             if element("closeLibrary").exists { tap(element("closeLibrary")) }

@@ -181,6 +181,13 @@ def verified_study_followup(stage):
     paths = git("diff", "--name-only", run["head_sha"], "HEAD", "--", "Apple").splitlines()
     allowed = {item["path"]: item for item in request["verifiedStudyCorrections"]}
     expected = {"Apple/App/StudyPlayView.swift", "Apple/UITests/GalleonaireUITests.swift", "Apple/WatchUITests/GalleonaireWatchUITests.swift"}
+    if "Apple/App/StudyFeedbackCoordinator.swift" in paths:
+        coordinator = "Apple/App/StudyFeedbackCoordinator.swift"
+        before = git("show", run["head_sha"] + ":" + coordinator)
+        after = git("show", "HEAD:" + coordinator)
+        if after != before.replace("log.info(", "log.notice("):
+            raise ValueError("Speech-driver changes require fresh non-Study evidence")
+        expected.add(coordinator)
     if set(paths) != expected or set(allowed) != expected:
         raise ValueError("Study follow-up cannot retain checks after unrelated changes")
     for path in paths:
@@ -188,6 +195,8 @@ def verified_study_followup(stage):
             raise ValueError("Study correction differs from the reviewed blobs")
     jobs = api(f"actions/runs/{baseline}/jobs?per_page=100")["jobs"]
     matches = [job for job in jobs if job["name"] == f"validation ({stage}, 0, 1)" and job["status"] == "completed"]
+    if not matches:
+        matches = [job for job in jobs if job["name"] == "release" and job["status"] == "completed"]
     if len(matches) != 1 or matches[0]["conclusion"] not in {"success", "failure"}:
         return []
     target = "GalleonaireWatchUITests" if stage == "watch" else "GalleonaireUITests"
@@ -198,7 +207,7 @@ def verified_study_followup(stage):
     output.mkdir(exist_ok=True)
     (output / (stage + "-retained-nonstudy-checks.json")).write_text(json.dumps({"sourceRun": baseline,
         "sourceCommit": run["head_sha"], "sourceJob": matches[0]["id"], "passedTests": passed,
-        "reviewedChanges": request["verifiedStudyCorrections"], "rerunTests": ["testLibraryStudyResumeAndFinish", "testPremiumStudyDeferredResumeAndExhaustion"]}, indent=2))
+        "reviewedChanges": request["verifiedStudyCorrections"], "rerunTests": ["testLibraryStudyResumeAndFinish", "testPremiumStudyDeferredResumeAndExhaustion", "testSustainedStudySpeechSettingsAndRecovery"]}, indent=2))
     return passed
 
 

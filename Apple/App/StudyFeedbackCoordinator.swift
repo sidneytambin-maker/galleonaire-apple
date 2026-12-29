@@ -51,7 +51,7 @@ struct StudyFocusRequest: Equatable {
             let identifier = (notification.userInfo?[UIAccessibility.focusedElementUserInfoKey] as? UIAccessibilityIdentification)?.accessibilityIdentifier ?? "unidentified"
             Task { @MainActor [weak self] in
                 guard let self, self.visible else { return }
-                self.log.info("observed-focus element=\(identifier, privacy: .public) voiceOver=\(Self.voiceOverRunning)")
+                self.log.notice("observed-focus element=\(identifier, privacy: .public) voiceOver=\(Self.voiceOverRunning)")
             }
         }
         #endif
@@ -75,7 +75,7 @@ struct StudyFocusRequest: Equatable {
         apply(flow.exit())
     }
     func focusApplied(_ request: StudyFocusRequest) {
-        log.info("requested-focus session=\(request.position.session.uuidString, privacy: .public) index=\(request.position.index) cycle=\(request.position.cycle) exhausted=\(request.exhausted) serial=\(request.serial) voiceOver=\(Self.voiceOverRunning)")
+        log.notice("requested-focus session=\(request.position.session.uuidString, privacy: .public) index=\(request.position.index) cycle=\(request.position.cycle) exhausted=\(request.exhausted) serial=\(request.serial) voiceOver=\(Self.voiceOverRunning)")
     }
     private func apply(_ effects: [StudyPresentationEffect]) {
         for effect in effects {
@@ -86,7 +86,7 @@ struct StudyFocusRequest: Equatable {
             case .play(let playback): play(playback)
             case .advance(let position):
                 guard active, visible, let session, StudyPosition(session) == position else { continue }
-                log.info("advance session=\(position.session.uuidString, privacy: .public) index=\(position.index) cycle=\(position.cycle)")
+                log.notice("advance session=\(position.session.uuidString, privacy: .public) index=\(position.index) cycle=\(position.cycle)")
                 advance?(position)
             }
         }
@@ -99,7 +99,7 @@ struct StudyFocusRequest: Equatable {
         guard active, visible, let session, StudyPosition(session) == playback.position else { return }
         token = playback
         let text = session.feedbackText
-        log.info("feedback-start session=\(playback.position.session.uuidString, privacy: .public) index=\(playback.position.index) generation=\(playback.generation) spoken=\(self.spoken) deferred=\(session.feedbackMode == .deferred)")
+        log.notice("feedback-start session=\(playback.position.session.uuidString, privacy: .public) index=\(playback.position.index) generation=\(playback.generation) spoken=\(self.spoken) deferred=\(session.feedbackMode == .deferred)")
         if spoken {
             let speech = AVSpeechUtterance(string: text)
             speech.prefersAssistiveTechnologySettings = true
@@ -123,20 +123,20 @@ struct StudyFocusRequest: Equatable {
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
         Task { @MainActor [weak self] in
             guard let self, self.utterance === utterance, let token = self.token else { return }
-            self.log.info("speech-started session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
+            self.log.notice("speech-started session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
         }
     }
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         Task { @MainActor [weak self] in
             guard let self, self.utterance === utterance, let token = self.token else { return }
-            self.log.info("speech-finished session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
+            self.log.notice("speech-finished session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
             self.apply(self.flow.completed(token))
         }
     }
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
         Task { @MainActor [weak self] in
             guard let self, self.utterance === utterance, let token = self.token else { return }
-            self.log.info("speech-interrupted session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
+            self.log.notice("speech-interrupted session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
             self.apply(self.flow.interrupted(token))
         }
     }

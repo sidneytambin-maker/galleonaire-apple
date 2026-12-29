@@ -43,10 +43,9 @@ def simulator(platform, name):
     required = ensure_runtime(platform)
     result = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "--json"]))
     candidates = [(runtime, d) for runtime, devices in result["devices"].items() if runtime == required["identifier"] for d in devices if name in d["name"]]
-    if platform == "watchOS":
-        # The preconfigured Watch can be paired to a sleeping phone. The model
-        # checks use fresh standalone devices and avoid those launch/snapshot stalls.
-        candidates = []
+    # Use one fresh standalone device per platform; hosted images can retain
+    # unhealthy preconfigured simulator state and stalled automation sessions.
+    candidates = []
     if not candidates:
         types = [d for d in required["supportedDeviceTypes"] if name in d["name"]]
         if not types: raise RuntimeError(f"No supported {name} device type for {platform} {required['version']}")
@@ -141,6 +140,13 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
                 try: run(name.lower() + "-" + label, ["xcrun", "xcresulttool"] + command)
                 except RuntimeError as error: print(str(error), flush=True)
         try:
+            # Xcode may shut the device down after a runner crash. Reboot only
+            # for stored-log export; the original test outcome remains unchanged.
+            devices = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "--json"]))
+            state = next(d["state"] for group in devices["devices"].values() for d in group if d["udid"] == device)
+            if state != "Booted":
+                run(name.lower() + "-log-boot", ["xcrun", "simctl", "boot", device])
+                run(name.lower() + "-log-bootstatus", ["xcrun", "simctl", "bootstatus", device, "-b"])
             run(name.lower() + "-study-timeline", ["xcrun", "simctl", "spawn", device, "log", "show", "--last", "90m", "--style", "json", "--info", "--debug", "--predicate", 'subsystem == "com.sidneytambin.galleonaire.study"'])
         except RuntimeError as error: print(str(error), flush=True)
         subprocess.run(["xcrun", "simctl", "shutdown", device], capture_output=True)

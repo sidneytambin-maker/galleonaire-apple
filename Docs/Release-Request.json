@@ -3,7 +3,32 @@
   "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 23,
+  "revision": 24,
   "ownerSideBySideAfterValidation": true,
-  "coreCountFollowupRun": 52566057325
+  "reuseValidationRuns": {
+    "unit": 52567581394
+  },
+  "studyFollowupRun": 52567581394,
+  "verifiedStudyCorrections": [
+    {
+      "path": "Apple/App/StudyFeedbackCoordinator.swift",
+      "baselineBlob": "ef8e91c898c865df262374f78b8cd876aceed00a",
+      "currentBlob": "4acb46b60c5e28c910e23acc45f98e1d29d6f142"
+    },
+    {
+      "path": "Apple/App/StudyPlayView.swift",
+      "baselineBlob": "786181c2d7ede2b4dd59449670728c66f29f4a07",
+      "currentBlob": "0a5ab8f564947b2760707c4bcc6ac9df4bfd6c4f"
+    },
+    {
+      "path": "Apple/UITests/GalleonaireUITests.swift",
+      "baselineBlob": "89e7954cbd8347b9b660700cc43d2e5b9bafab91",
+      "currentBlob": "f49bc8701d02839c3e6edd3a9768d84e7bdbefd7"
+    },
+    {
+      "path": "Apple/WatchUITests/GalleonaireWatchUITests.swift",
+      "baselineBlob": "07da4fafddecc502cb2a1f11e1fd618f13789729",
+      "currentBlob": "df8c707398171154125b9c43ba5ff479a6349149"
+    }
+  ]
 }

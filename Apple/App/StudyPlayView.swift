@@ -57,7 +57,6 @@ struct StudyPlayView: View {
                         }
                     } else if let result = completed {
                         StudyResultView(result: result).id("studyResults")
-                        command("Done", icon: "checkmark", action: done)
                     }
                 }.fixedSize(horizontal: false, vertical: true).padding().frame(maxWidth: 720).frame(maxWidth: .infinity)
             }
@@ -73,6 +72,8 @@ struct StudyPlayView: View {
                             .accessibilityIdentifier("finishStudy")
                             .accessibilityHint("Ends this session and shows results and answer review")
                     }
+                } else if completed != nil {
+                    ToolbarItem(placement: .confirmationAction) { Button("Done", action: done) }
                 }
             }
             .onAppear { feedback.enter(); synchronize() }
@@ -194,29 +195,28 @@ struct StudyResultView: View {
                 }
             }.accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($heading).accessibilityIdentifier("studyResult")
-            ForEach(LibraryCategory.allCases) { category in
+            ForEach(result.scope.category == nil ? LibraryCategory.allCases : []) { category in
                 let answers = result.details.history.filter { $0.question.libraryCategory == category }
                 if !answers.isEmpty {
                     Text("\(category.name). Unique questions attempted: \(Set(answers.map { $0.question.id }).count). Correct answers: \(answers.filter(\.correct).count) of \(answers.count).")
                         .font(.subheadline).accessibilityElement(children: .combine)
                 }
             }
-            #if os(watchOS)
             Button {
                 reviewExpanded.toggle()
             } label: {
-                Label("Review answers (\(result.details.history.count))", systemImage: reviewExpanded ? "chevron.up" : "chevron.down")
+                HStack {
+                    Text("Review answers (\(result.details.history.count))")
+                    Spacer()
+                    Image(systemName: reviewExpanded ? "chevron.up" : "chevron.down").accessibilityHidden(true)
+                }.padding(12).background(Palette.panel, in: RoundedRectangle(cornerRadius: 12))
             }.accessibilityValue(reviewExpanded ? "Expanded" : "Collapsed")
                 .accessibilityIdentifier("studyMissedReview")
             if reviewExpanded { answerReview }
-            #else
-            DisclosureGroup("Review answers (\(result.details.history.count))") { answerReview }
-                .accessibilityIdentifier("studyMissedReview")
-            #endif
         }.onAppear { heading = true }
     }
     private var answerReview: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        LazyVStack(alignment: .leading, spacing: 8) {
                 Toggle("Incorrect answers only", isOn: $missedOnly)
                     .accessibilityIdentifier("studyReviewFilter")
                 ForEach(missedOnly ? result.missed : result.details.history) { answer in

@@ -9,17 +9,20 @@ from reuse_validation import eligible, reviewed_test_changes, parse_model_report
 
 
 class ReuseValidationTests(unittest.TestCase):
-    def study_followup(self, wrong_blob=False, unrelated=False, cancelled=False):
+    def study_followup(self, wrong_blob=False, unrelated=False, cancelled=False, release=False, coordinator=False, driver_change=False):
         names = ["Apple/App/StudyPlayView.swift", "Apple/UITests/GalleonaireUITests.swift", "Apple/WatchUITests/GalleonaireWatchUITests.swift"]
+        if coordinator: names.append("Apple/App/StudyFeedbackCoordinator.swift")
         request = {"studyFollowupRun": 70, "verifiedStudyCorrections": [
             {"path": name, "baselineBlob": "old", "currentBlob": "new"} for name in names]}
         run = {"path": ".github/workflows/testflight.yml", "head_branch": "main", "head_sha": "baseline",
                "created_at": datetime.now(timezone.utc).isoformat()}
-        jobs = {"jobs": [{"name": "validation (watch, 0, 1)", "status": "completed",
+        jobs = {"jobs": [{"name": "release" if release else "validation (watch, 0, 1)", "status": "completed",
                           "conclusion": "cancelled" if cancelled else "failure", "id": 123}]}
         log = ("Starting watch-ui-tests\nTest Case '-[GalleonaireWatchUITests.GalleonaireWatchUITests testNEWTNextNavigationAndSavedAnswer]' passed\n"
                "Test Case '-[GalleonaireWatchUITests.GalleonaireWatchUITests testPremiumStudyDeferredResumeAndExhaustion]' failed\nStarting watch-summary\n")
         def git(*args):
+            if args[0] == "show":
+                return "log.info(event)" if args[1].startswith("baseline:") else "changed driver" if driver_change else "log.notice(event)"
             if args[0] == "diff": return "\n".join(names + (["Apple/App/GameView.swift"] if unrelated else []))
             return "old" if args[1].startswith("baseline:") else "unreviewed" if wrong_blob else "new"
         reuse_validation.verified_study_followup.cache_clear()
@@ -37,6 +40,12 @@ class ReuseValidationTests(unittest.TestCase):
     def test_study_followup_rejects_unrelated_or_unreviewed_changes(self):
         with self.assertRaises(ValueError): self.study_followup(wrong_blob=True)
         with self.assertRaises(ValueError): self.study_followup(unrelated=True)
+
+    def test_combined_release_retains_only_its_passed_device_checks(self):
+        self.assertEqual(self.study_followup(release=True, coordinator=True), ["testNEWTNextNavigationAndSavedAnswer"])
+
+    def test_logging_followup_rejects_a_speech_driver_change(self):
+        with self.assertRaises(ValueError): self.study_followup(release=True, coordinator=True, driver_change=True)
 
     def test_stage_corrections_do_not_change_other_stage_evidence(self):
         request = {"verifiedTestHarnessCorrections": ["phone-change"],
