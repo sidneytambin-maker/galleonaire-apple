@@ -5,6 +5,10 @@ on:
     paths: [.github/workflows/testflight-access.yml]
   workflow_dispatch:
     inputs:
+      resend_owner_invitation:
+        description: Resend invitation only to the verified existing owner
+        type: boolean
+        default: false
       verified_run:
         description: Successful signed release workflow ID
         type: string
@@ -42,6 +46,15 @@ jobs:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: python3 Scripts/grant_owner_build.py
+      - name: Request fresh invitation for existing owner only
+        if: ${{ inputs.resend_owner_invitation || (github.event_name == 'push' && github.event.head_commit.message == 'Request fresh invitation for existing Galleonaire owner tester') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN_ID: ${{ inputs.verified_run || '52455568794' }}
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: python3 Scripts/resend_owner_invitation.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
