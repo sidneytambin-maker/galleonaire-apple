@@ -48,3 +48,5 @@ jobs:
             Artifacts/OwnerPrivateInstall68/verification.json
           retention-days: 1
           if-no-files-found: error
+
+# Use verified explicit App IDs instead of a filtered lookup.

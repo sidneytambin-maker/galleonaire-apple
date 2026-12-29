@@ -89,10 +89,12 @@ def main():
             assert source_ent["application-identifier"]==TEAM+"."+bundle
             assert source_ent["com.apple.developer.team-identifier"]==TEAM and source_ent.get("get-task-allow",False)==False
             source_ent["get-task-allow"]=False
-            ids=pages(apple,query("bundleIds",identifier=bundle))
-            assert len(ids)==1
+            bundle_record=json.loads((ROOT/"Docs/Apple-Identifiers.json").read_text())["identifiers"][label]
+            assert bundle_record["bundle"]==bundle
+            ids=[apple.request("GET","bundleIds/"+bundle_record["id"])["data"]]
+            assert ids[0]["attributes"]["identifier"]==bundle
             name="Galleonaire "+label+" Owner Release Testing"
-            existing=pages(apple,query("profiles",name=name,profileState="ACTIVE"))
+            existing=[p for p in pages(apple,query("profiles",name=name,profileState="ACTIVE")) if p["attributes"].get("name")==name and p["attributes"].get("profileState")=="ACTIVE"]
             assert len(existing)<=1
             if existing:
                 profile=existing[0]
