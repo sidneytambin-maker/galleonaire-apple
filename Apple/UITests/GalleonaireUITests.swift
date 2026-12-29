@@ -121,7 +121,7 @@ final class GalleonaireUITests: XCTestCase {
     private func startClassic() {
         tap(element("directClassic"))
     }
-    func testSustainedStudySpeechSettingsAndRecovery() throws {
+    func testAStudySpeechSettingsAndRecovery() throws {
         // This exercises real AVSpeechSynthesizer callbacks, NOT physical VoiceOver.
         app.terminate()
         app.launchArguments = ["--ui-testing", "--reset-test-game", "--study-speech-driver"]
@@ -189,7 +189,10 @@ final class GalleonaireUITests: XCTestCase {
             let filter = app.switches["studyReviewFilter"]
             reveal(filter)
             XCTAssertTrue(filter.exists)
-            tap(filter)
+            // SwiftUI exposes an outer labelled switch and its native thumb.
+            // Tapping the outer row's centre can hit inert label whitespace.
+            let control = filter.switches.firstMatch
+            tap(control.exists ? control : filter)
             XCTAssertEqual(filter.value as? String, "1")
             XCTAssertEqual(app.buttons.matching(identifier: "studyMissedReview").count, 1)
             tap(app.buttons["Done"])
@@ -382,7 +385,11 @@ final class GalleonaireUITests: XCTestCase {
         tap(element("resumeExam"))
         XCTAssertTrue(element("examQuestion").label.hasPrefix("Question 20 of 20"))
         tap(app.buttons["examAnswer0"]); tap(element("submitExam"))
-        app.alerts.buttons["Submit Saved Answers"].tap()
+        let submit = app.alerts["Submit this exam?"].buttons["Submit Saved Answers"].firstMatch
+        XCTAssertTrue(submit.waitForExistence(timeout: 5))
+        // The button is already resolved inside the alert. Avoid a second broad
+        // AX query during event synthesis on the largest Dynamic Type setting.
+        submit.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(element("examResult").waitForExistence(timeout: 5))
         XCTAssertTrue(element("examResult").label.contains("Outstanding. Pass"))
         screenshot("model-exam-result")

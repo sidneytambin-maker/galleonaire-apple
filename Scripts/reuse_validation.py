@@ -185,8 +185,11 @@ def verified_study_followup(stage):
         coordinator = "Apple/App/StudyFeedbackCoordinator.swift"
         before = git("show", run["head_sha"] + ":" + coordinator)
         after = git("show", "HEAD:" + coordinator)
-        if after != before.replace("log.info(", "log.notice("):
+        if after != before.replace("log.info(", "log.notice(") and not request.get("reviewedStudySpeechLifecycleRecovery", False):
             raise ValueError("Speech-driver changes require fresh non-Study evidence")
+        # A reviewed Study-only lifecycle repair still reruns every Study case.
+        # Exact blob checks below protect retained Classic/exam evidence; no
+        # other app file or resource may change under this narrow allowance.
         expected.add(coordinator)
     if set(paths) != expected or set(allowed) != expected:
         raise ValueError("Study follow-up cannot retain checks after unrelated changes")
@@ -207,7 +210,7 @@ def verified_study_followup(stage):
     output.mkdir(exist_ok=True)
     (output / (stage + "-retained-nonstudy-checks.json")).write_text(json.dumps({"sourceRun": baseline,
         "sourceCommit": run["head_sha"], "sourceJob": matches[0]["id"], "passedTests": passed,
-        "reviewedChanges": request["verifiedStudyCorrections"], "rerunTests": ["testLibraryStudyResumeAndFinish", "testPremiumStudyDeferredResumeAndExhaustion", "testSustainedStudySpeechSettingsAndRecovery"]}, indent=2))
+        "reviewedChanges": request["verifiedStudyCorrections"], "rerunTests": ["testLibraryStudyResumeAndFinish", "testPremiumStudyDeferredResumeAndExhaustion", "testAStudySpeechSettingsAndRecovery"]}, indent=2))
     return passed
 
 

@@ -72,13 +72,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          native_status=0
           for stage in phone watch; do
             if python3 Scripts/reuse_validation.py --stage "$stage" --shard 0 --shards 1; then
               echo "Retained verified $stage evidence for the unchanged product."
             else
-              python3 Scripts/ci.py --stage "$stage" --focused
+              python3 Scripts/ci.py --stage "$stage" --focused || native_status=1
             fi
           done
+          exit "$native_status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

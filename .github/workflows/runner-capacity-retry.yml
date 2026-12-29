@@ -38,7 +38,8 @@ jobs:
                   body = response.read()
                   return json.loads(body) if body else None
           run = api('actions/runs/' + os.environ['RELEASE_RUN'])
-          if run['status'] != 'completed' or run['run_attempt'] >= 8:
+          limit = min(8, max(1, int(json.loads(Path('Docs/Release-Request.json').read_text()).get('runnerAcquisitionAttempts', 8))))
+          if run['status'] != 'completed' or run['run_attempt'] >= limit:
               print('No retry: run active or bounded acquisition retry limit reached.')
               raise SystemExit(0)
           if run['path'] != '.github/workflows/testflight.yml' or run['head_branch'] != 'main':

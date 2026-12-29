@@ -9,11 +9,12 @@ from reuse_validation import eligible, reviewed_test_changes, parse_model_report
 
 
 class ReuseValidationTests(unittest.TestCase):
-    def study_followup(self, wrong_blob=False, unrelated=False, cancelled=False, release=False, coordinator=False, driver_change=False):
+    def study_followup(self, wrong_blob=False, unrelated=False, cancelled=False, release=False, coordinator=False, driver_change=False, reviewed_lifecycle=False):
         names = ["Apple/App/StudyPlayView.swift", "Apple/UITests/GalleonaireUITests.swift", "Apple/WatchUITests/GalleonaireWatchUITests.swift"]
         if coordinator: names.append("Apple/App/StudyFeedbackCoordinator.swift")
         request = {"studyFollowupRun": 70, "verifiedStudyCorrections": [
             {"path": name, "baselineBlob": "old", "currentBlob": "new"} for name in names]}
+        request["reviewedStudySpeechLifecycleRecovery"] = reviewed_lifecycle
         run = {"path": ".github/workflows/testflight.yml", "head_branch": "main", "head_sha": "baseline",
                "created_at": datetime.now(timezone.utc).isoformat()}
         jobs = {"jobs": [{"name": "release" if release else "validation (watch, 0, 1)", "status": "completed",
@@ -46,6 +47,14 @@ class ReuseValidationTests(unittest.TestCase):
 
     def test_logging_followup_rejects_a_speech_driver_change(self):
         with self.assertRaises(ValueError): self.study_followup(release=True, coordinator=True, driver_change=True)
+
+    def test_reviewed_lifecycle_keeps_only_nonstudy_passes_and_exact_scope(self):
+        self.assertEqual(self.study_followup(release=True, coordinator=True, driver_change=True, reviewed_lifecycle=True),
+                         ["testNEWTNextNavigationAndSavedAnswer"])
+        with self.assertRaises(ValueError):
+            self.study_followup(coordinator=True, driver_change=True, reviewed_lifecycle=True, wrong_blob=True)
+        with self.assertRaises(ValueError):
+            self.study_followup(coordinator=True, driver_change=True, reviewed_lifecycle=True, unrelated=True)
 
     def test_stage_corrections_do_not_change_other_stage_evidence(self):
         request = {"verifiedTestHarnessCorrections": ["phone-change"],

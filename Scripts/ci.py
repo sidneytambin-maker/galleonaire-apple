@@ -109,10 +109,10 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
         tests = ["testExamEntryNeutralAnswersSubmissionAndReview",
                  "testNEWTNextNavigationAndSavedAnswer", "testSupportedModelClassicExamAndStatisticsSmoke",
                  "testLibraryStudyResumeAndFinish", "testPremiumStudyDeferredResumeAndExhaustion",
-                 "testSustainedStudySpeechSettingsAndRecovery"]
+                 "testAStudySpeechSettingsAndRecovery"]
         if statistics_followup:
             tests = ["testSupportedModelClassicExamAndStatisticsSmoke", "testLibraryStudyResumeAndFinish"]
-        if name == "iPad": tests = ["testLibraryStudyResumeAndFinish", "testHomeAccessibilityAudit", "testSustainedStudySpeechSettingsAndRecovery"]
+        if name == "iPad": tests = ["testLibraryStudyResumeAndFinish", "testHomeAccessibilityAudit", "testAStudySpeechSettingsAndRecovery"]
         from reuse_validation import reused_focused_tests, verified_study_followup
         passed = reused_focused_tests("watch" if platform == "watchOS" else "phone", target, tests, name)
         if name != "iPad": passed += verified_study_followup("watch" if platform == "watchOS" else "phone")
@@ -147,7 +147,7 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
             if state != "Booted":
                 run(name.lower() + "-log-boot", ["xcrun", "simctl", "boot", device])
                 run(name.lower() + "-log-bootstatus", ["xcrun", "simctl", "bootstatus", device, "-b"])
-            run(name.lower() + "-study-timeline", ["xcrun", "simctl", "spawn", device, "log", "show", "--last", "90m", "--style", "json", "--info", "--debug", "--predicate", 'subsystem == "com.sidneytambin.galleonaire.study"'])
+            run(name.lower() + "-study-timeline", ["xcrun", "simctl", "spawn", device, "log", "show", "--last", "90m", "--style", "json", "--info", "--debug", "--predicate", 'subsystem == "com.sidneytambin.galleonaire.study" OR process == "synthesis" OR subsystem CONTAINS[c] "speech"'])
         except RuntimeError as error: print(str(error), flush=True)
         subprocess.run(["xcrun", "simctl", "shutdown", device], capture_output=True)
 

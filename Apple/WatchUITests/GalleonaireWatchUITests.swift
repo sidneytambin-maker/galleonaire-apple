@@ -107,7 +107,7 @@ final class GalleonaireWatchUITests: XCTestCase {
     private func startClassic() {
         tap(element("directClassic"))
     }
-    func testSustainedStudySpeechSettingsAndRecovery() throws {
+    func testAStudySpeechSettingsAndRecovery() throws {
         // This exercises real AVSpeechSynthesizer callbacks, NOT physical VoiceOver.
         app.terminate()
         app.launchArguments = ["--ui-testing", "--reset-test-game", "--study-speech-driver"]
@@ -172,7 +172,8 @@ final class GalleonaireWatchUITests: XCTestCase {
             let filter = app.switches["studyReviewFilter"]
             reveal(filter)
             XCTAssertTrue(filter.exists)
-            tap(filter)
+            let control = filter.switches.firstMatch
+            tap(control.exists ? control : filter)
             XCTAssertEqual(filter.value as? String, "1")
             XCTAssertEqual(app.buttons.matching(identifier: "studyMissedReview").count, 1)
             tap(app.buttons["Done"])

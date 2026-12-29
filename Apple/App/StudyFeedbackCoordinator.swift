@@ -28,7 +28,7 @@ struct StudyFocusRequest: Equatable {
     private var clockTask: Task<Void, Never>?
     private var utterance: AVSpeechUtterance?
     private var token: StudyPlayback?
-    private let synthesizer = AVSpeechSynthesizer()
+    private var synthesizer: AVSpeechSynthesizer?
     private var focusSerial: UInt64 = 0
     private let log = Logger(subsystem: "com.sidneytambin.galleonaire.study", category: "transition")
     private var focusObserver: NSObjectProtocol?
@@ -42,10 +42,6 @@ struct StudyFocusRequest: Equatable {
     }
     override init() {
         super.init()
-        synthesizer.delegate = self
-        // Let the system manage spoken audio and its interruptions. Observing all
-        // app-audio interruptions here used to pause our own feedback indefinitely.
-        synthesizer.usesApplicationAudioSession = false
         #if os(iOS)
         focusObserver = NotificationCenter.default.addObserver(forName: UIAccessibility.elementFocusedNotification, object: nil, queue: .main) { [weak self] notification in
             let identifier = (notification.userInfo?[UIAccessibility.focusedElementUserInfoKey] as? UIAccessibilityIdentification)?.accessibilityIdentifier ?? "unidentified"
@@ -101,10 +97,16 @@ struct StudyFocusRequest: Equatable {
         let text = session.feedbackText
         log.notice("feedback-start session=\(playback.position.session.uuidString, privacy: .public) index=\(playback.position.index) generation=\(playback.generation) spoken=\(self.spoken) deferred=\(session.feedbackMode == .deferred)")
         if spoken {
+            // An utterance owns its speech driver. Do not send stop commands to
+            // an idle/completed driver and then reuse its asynchronous queue.
+            let driver = AVSpeechSynthesizer()
+            driver.delegate = self
+            driver.usesApplicationAudioSession = false
+            synthesizer = driver
             let speech = AVSpeechUtterance(string: text)
             speech.prefersAssistiveTechnologySettings = true
             utterance = speech
-            synthesizer.speak(speech)
+            driver.speak(speech)
         } else {
             let seconds = max(2.5, Double(text.split(whereSeparator: \.isWhitespace).count) / 2.5)
             clockTask = Task { [weak self] in
@@ -116,9 +118,12 @@ struct StudyFocusRequest: Equatable {
     }
     private func stopDriver() {
         // Invalidate before stopping: the resulting asynchronous didCancel is stale.
+        let driver = synthesizer
+        synthesizer = nil
+        driver?.delegate = nil
         token = nil; utterance = nil
         clockTask?.cancel(); clockTask = nil
-        synthesizer.stopSpeaking(at: .immediate)
+        driver?.stopSpeaking(at: .immediate)
     }
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
         Task { @MainActor [weak self] in
@@ -130,6 +135,9 @@ struct StudyFocusRequest: Equatable {
         Task { @MainActor [weak self] in
             guard let self, self.utterance === utterance, let token = self.token else { return }
             self.log.notice("speech-finished session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
+            // Completion already ended the utterance; there is nothing to stop.
+            self.synthesizer?.delegate = nil
+            self.synthesizer = nil
             self.apply(self.flow.completed(token))
         }
     }
