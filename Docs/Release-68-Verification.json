@@ -1,0 +1,193 @@
+{
+  "version": "1.1.0",
+  "build": "68",
+  "releaseCommit": "1b792cbb10e7a5ae73981524d93d7ca110a466e2",
+  "branch": "codex/books-study-sprint",
+  "releaseRun": 52455568794,
+  "distributionRun": 52460680789,
+  "statusRun": 52461075107,
+  "uploadedAt": "2026-12-29T05:59:15Z",
+  "appleReadback": {
+    "version": "1.1.0",
+    "buildNumber": "68",
+    "releaseRunId": "52455568794",
+    "readAt": "2026-12-29T06:02:36.625722+00:00",
+    "app": "6811170867",
+    "build": "6eb279ec-1d50-43b3-b007-e13e1826bd19",
+    "processingState": "VALID",
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "WAITING_FOR_BETA_REVIEW",
+    "betaReviewState": "WAITING_FOR_REVIEW",
+    "availableForTesting": false,
+    "groups": [
+      {
+        "name": "Owner Testing",
+        "id": "48e2b926-7ee2-4c8a-bed3-8113c9c17209",
+        "containsBuild": true
+      },
+      {
+        "name": "Community Beta",
+        "id": "97d75287-8cd4-44bc-be01-56baeae3401c",
+        "containsBuild": true
+      }
+    ]
+  },
+  "distribution": {
+    "app": "6811170867",
+    "build": "6eb279ec-1d50-43b3-b007-e13e1826bd19",
+    "buildNumber": "68",
+    "notesVerified": true,
+    "groupsVerified": true,
+    "betaReviewState": "WAITING_FOR_REVIEW",
+    "publicLinkEnabledByThisAction": false,
+    "version": "1.1.0",
+    "reviewNotesVerified": true,
+    "automaticNotificationsVerified": true,
+    "groups": [
+      "Owner Testing",
+      "Community Beta"
+    ],
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "WAITING_FOR_BETA_REVIEW",
+    "availableForTesting": false,
+    "releaseRunId": "52455568794",
+    "releaseCommit": "1b792cbb10e7a5ae73981524d93d7ca110a466e2",
+    "monitoringState": "AWAITING_APPLE_REVIEW"
+  },
+  "packagedLibrary": {
+    "version": "1.1.0",
+    "build": "68",
+    "releaseRunId": "52455568794",
+    "sourceCommit": "1b792cbb10e7a5ae73981524d93d7ca110a466e2",
+    "artifactId": 18120280164,
+    "questionCountPerApp": 1522,
+    "phoneAndWatchLibrariesMatchReviewedSource": true,
+    "librarySHA256": "f4fd7542cd890bcc66c1ba979473145af29ffa671936dee3ab4a74b28ceca922",
+    "note": "The older signed-package report counts only the original and exam banks; this report includes the classified library additions."
+  },
+  "ownerTestingAvailable": true,
+  "communityBetaAvailable": false,
+  "onDeviceTestFlightListingObserved": false,
+  "publicAppStoreSubmission": false,
+  "bank": {
+    "originalIDsRetained": 1500,
+    "additions": 22,
+    "total": 1522,
+    "editorialCorrectionRecords": 277,
+    "inverseDuplicateReplacedAtSameIDAndLevel": 1,
+    "categories": [
+      {
+        "category": "Philosopher's Stone",
+        "original": 205,
+        "added": 0,
+        "final": 205
+      },
+      {
+        "category": "Chamber of Secrets",
+        "original": 131,
+        "added": 0,
+        "final": 131
+      },
+      {
+        "category": "Prisoner of Azkaban",
+        "original": 135,
+        "added": 0,
+        "final": 135
+      },
+      {
+        "category": "Goblet of Fire",
+        "original": 151,
+        "added": 1,
+        "final": 152
+      },
+      {
+        "category": "Order of the Phoenix",
+        "original": 132,
+        "added": 3,
+        "final": 135
+      },
+      {
+        "category": "Half-Blood Prince",
+        "original": 103,
+        "added": 3,
+        "final": 106
+      },
+      {
+        "category": "Deathly Hallows",
+        "original": 137,
+        "added": 7,
+        "final": 144
+      },
+      {
+        "category": "Whole Series",
+        "original": 373,
+        "added": 8,
+        "final": 381
+      },
+      {
+        "category": "Movies",
+        "original": 133,
+        "added": 0,
+        "final": 133
+      }
+    ],
+    "examEligible": 1232,
+    "allTwentyExamPapersRetained": true,
+    "classicEveryCategoryHasTwoQuestionsAtEachOfFifteenLevels": true
+  },
+  "validation": {
+    "python": {
+      "checks": 103,
+      "failures": 0,
+      "job": 162280489371
+    },
+    "swiftCore": {
+      "tests": 71,
+      "failures": 0,
+      "sourceJob": 161929997327,
+      "environment": "Ubuntu 24.04, Swift 6.4.3",
+      "unchangedSourceEvidenceRetained": true
+    },
+    "nativeEnvironment": "Xcode 27.2 (27B52)",
+    "phone": {
+      "device": "iPhone 18 Pro Max",
+      "os": "iOS 27.2",
+      "statisticsJob": 162271858627,
+      "studySourceJob": 162201702961,
+      "examSourceJob": 161968895718
+    },
+    "tablet": {
+      "device": "iPad mini (A20 Pro)",
+      "os": "iOS 27.2",
+      "studySourceJob": 162201702961
+    },
+    "watch": {
+      "device": "Apple Watch Ultra 4 (49mm)",
+      "os": "watchOS 27.2",
+      "studyAndStatisticsSourceJob": 162215330061,
+      "examSourceJob": 161929996590
+    },
+    "scope": [
+      "Classic entry",
+      "O.W.L. answering, submission and review",
+      "N.E.W.T. navigation and resume",
+      "Study feedback, continuation, persistence, finishing and category statistics",
+      "Legacy totals, topic details, rotation and large text"
+    ],
+    "automatedStudyAudits": [
+      "sufficientElementDescription",
+      "contrast",
+      "textClipped"
+    ],
+    "largestTextStatistics": "Descriptive-label audit passed in portrait and landscape. Contrast/clipping checked manually in full screenshots and accessibility trees; not claimed as a clean full automated visual audit.",
+    "physicalDeviceVoiceOver": false,
+    "allDeviceModelMatrixRepeated": false
+  },
+  "offlineInvestigation": {
+    "windowsSwift": "6.4.3",
+    "codexIOSPlugin": "Build iOS Apps exists but its simulator tool requires macOS and Xcode; no connected local Mac was available.",
+    "nativeBuildRoute": "Existing authorised GitHub macOS/Xcode runner",
+    "localSigningFallback": "Historical third-party Windows signing requires a native archive. The established Mac signing/upload workflow completed successfully.",
+    "duplicatePassingChecksAvoided": true
+  }
+}

@@ -1,3 +1,25 @@
+# 29 December 2026: version 1.1.0 build 68 available to Owner Testing
+
+Apple reports **VALID** and **IN_BETA_TESTING** internally for Galleonaire **1.1.0 (68)**. The existing **Owner Testing** group contains this exact build. This was independently read back at 06:02:36 UTC; distribution metadata and notes were verified again at 06:03:25 UTC. Community Beta is assigned, but external access remains **WAITING_FOR_BETA_REVIEW**. The owner's physical TestFlight listing was not observed. No public App Store submission or release was made.
+
+This beta adds nine exclusive book/movie banks, category-specific fifteen-question Classic games and Unlimited Study, with saved progress, explanations and no game over. All Questions is a separate Study option with a spoiler notice. Statistics separates Classic, Study and examinations, retains legacy records and adds category performance, mastery and streaks. Existing O.W.L. and N.E.W.T. examinations remain available.
+
+Every original question ID is retained: 1,500 reviewed originals plus 22 sourced category-gap additions, giving **1,522**. The editorial ledger records 277 corrections, including one inverse duplicate replaced at its existing ID and level. Final category counts are Philosopher's Stone 205; Chamber of Secrets 131; Prisoner of Azkaban 135; Goblet of Fire 152; Order of the Phoenix 135; Half-Blood Prince 106; Deathly Hallows 144; Whole Series 381; Movies 133. Every bank supports the complete Classic difficulty ladder; all twenty examination combinations remain supported. See [the reconciliation](../Reference/library-reconciliation.json) and [editorial and implementation review](Library-Sprint.md).
+
+Validation comprises 103 passing Python checks and 71 passing Swift core tests, with unchanged-source evidence retained. Focused native checks passed on iPhone 18 Pro Max and iPad mini (A20 Pro), iOS 27.2, and Apple Watch Ultra 4 (49mm), watchOS 27.2, using Xcode 27.2 (27B52). Coverage includes Classic entry, both examinations, Study feedback/continuation/save/resume/finish, statistics and legacy totals. Ordinary Study screens passed automated label, contrast and clipping audits. Largest-text Statistics passed functional, rotation and descriptive-label checks; contrast and clipping were reviewed manually from full screenshots and accessibility trees after unreliable simulator pixel-audit diagnostics. Physical-device VoiceOver speech and an exhaustive hardware matrix were not tested.
+
+The signed iPhone archive with embedded Watch passed profile/signature checks and uploaded successfully at 05:59:15 UTC. A separate cloud check read the uploaded IPA and verified that both classified libraries are byte-identical to the reviewed 1,522-question source. The older package report's 1,500 count covers only the retained original/exam resources; it is not the total active library count. TestFlight notes state the correct total and describe the new modes.
+
+- [Signed release and upload](https://github.com/sidneytambin-maker/galleonaire-apple/actions/runs/52455568794)
+- [Distribution and saved notes](https://github.com/sidneytambin-maker/galleonaire-apple/actions/runs/52460680789)
+- [Independent Apple status and packaged-library verification](https://github.com/sidneytambin-maker/galleonaire-apple/actions/runs/52461075107)
+- Release source: `1b792cbb10e7a5ae73981524d93d7ca110a466e2`, branch `codex/books-study-sprint`, also on `main`
+- [Exact verification record](Release-68-Verification.json)
+
+No additional archive or upload is needed. External Community Beta access remains subject to Apple's review; Owner Testing is already active.
+
+---
+
 # 25 November 2026: version 1.0.0 build 52 submitted for public App Store review
 
 Apple confirmed **WAITING_FOR_REVIEW** for Galleonaire 1.0.0 (52) at 2026-11-25T01:05:20Z. The exact version, build and review item were read back from App Store Connect. Automatic release after approval is configured. This is a public App Store submission; no TestFlight group assignment or Beta App Review was requested for this build. Apple approval and public availability are still pending.
