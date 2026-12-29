@@ -3,10 +3,10 @@
   "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 26,
+  "revision": 27,
   "ownerSideBySideAfterValidation": true,
   "reuseValidationRuns": {
-    "unit": 52622928012
+    "unit": 52633591378
   },
   "runnerAcquisitionAttempts": 1,
   "recheckValidationStages": [
@@ -14,7 +14,7 @@
     "watch"
   ],
   "nativeToolchain": {
-    "runner": "macos-26",
+    "runner": "macos-26-intel",
     "xcodeMajor": 26,
     "minimumSDKMajor": 26,
     "runtimeSelection": "latest-installed",

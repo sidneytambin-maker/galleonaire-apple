@@ -18,7 +18,7 @@ concurrency:
 jobs:
   validation:
     if: github.ref == 'refs/heads/main'
-    runs-on: ${{ matrix.stage == 'unit' && 'ubuntu-24.04' || 'macos-26' }}
+    runs-on: ${{ matrix.stage == 'unit' && 'ubuntu-24.04' || 'macos-26-intel' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -60,7 +60,7 @@ jobs:
   release:
     needs: validation
     if: github.ref == 'refs/heads/main'
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 120
     environment: testflight
     steps:
