@@ -72,11 +72,13 @@ struct StatisticsView: View {
                     }
                     let classified = progress.classic.categories.values.reduce(0) { $0 + $1.answered }
                     if classified < stats.answers.answered {
-                        summary("Earlier Classic answers", "\(stats.answers.answered - classified) answers predate book tracking. They remain in Classic and overall totals; their book categories cannot be reconstructed reliably.")
+                        summary("Earlier Classic answers", "\(stats.answers.answered - classified) answers included in totals. Books not recorded.")
                     }
                 }.listRowBackground(Palette.panel)
                 NavigationLink("Earlier Topic Records and Subject Breakdown") {
                     List {
+                        Text("Earlier answers remain included in Classic and overall accuracy. Book records begin with this update; earlier book categories cannot be reconstructed reliably.")
+                            .font(.caption).fixedSize(horizontal: false, vertical: true)
                 Section("Earlier topics and subjects") {
                     let topics = TopicPerformance.grouped(stats.categories)
                     ForEach(ExamSubject.allCases) { subject in
