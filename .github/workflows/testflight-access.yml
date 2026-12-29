@@ -5,6 +5,10 @@ on:
     paths: [.github/workflows/testflight-access.yml]
   workflow_dispatch:
     inputs:
+      owner_direct_testing:
+        description: Refresh access through a private one-owner test group
+        type: boolean
+        default: false
       resend_owner_invitation:
         description: Resend invitation only to the verified existing owner
         type: boolean
@@ -55,6 +59,15 @@ jobs:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: python3 Scripts/resend_owner_invitation.py
+      - name: Verify separate owner-only access route
+        if: ${{ inputs.owner_direct_testing || (github.event_name == 'push' && github.event.head_commit.message == 'Create isolated internal TestFlight access for existing owner') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN_ID: ${{ inputs.verified_run || '52455568794' }}
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: python3 Scripts/owner_direct_testing.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
