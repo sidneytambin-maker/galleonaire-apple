@@ -68,6 +68,15 @@ jobs:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: python3 Scripts/owner_direct_testing.py
+      - name: Reset and re-invite the approved named owner only
+        if: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Reset verified Galleonaire owner enrolment with Sidney approval' && github.run_attempt == 1 }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN_ID: '52455568794'
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: python3 Scripts/reset_owner_enrolment.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -75,4 +84,5 @@ jobs:
           path: |
             Artifacts/testflight-access-diagnosis.json
             Artifacts/testflight-owner-assignment.json
+            Artifacts/testflight-owner-reset.json
           retention-days: 3
