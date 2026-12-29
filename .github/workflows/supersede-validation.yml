@@ -31,9 +31,6 @@ jobs:
                   return json.loads(body) if body else None
           runs = api('actions/workflows/testflight.yml/runs?branch=main&per_page=20')['workflow_runs']
           for run in runs:
-              if run['id'] in baselines:
-                  print('Keeping the evidence baseline running:', run['id'])
-                  continue
               if api('branches/main')['commit']['sha'] != current:
                   break
               if run['head_sha'] == current or run['status'] not in {'queued', 'pending', 'in_progress'}:
@@ -41,6 +38,9 @@ jobs:
               if api('compare/' + run['head_sha'] + '...' + current)['status'] != 'ahead':
                   continue
               jobs = api('actions/runs/' + str(run['id']) + '/jobs')['jobs']
+              if run['id'] in baselines and any(job['status'] == 'in_progress' for job in jobs):
+                  print('Keeping active evidence baseline work:', run['id'])
+                  continue
               if any(job['name'] == 'release' for job in jobs):
                   print('Keeping a run that has reached its signing/upload job intact:', run['id'])
                   continue

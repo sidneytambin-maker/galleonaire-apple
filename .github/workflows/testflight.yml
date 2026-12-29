@@ -25,8 +25,6 @@ jobs:
       matrix:
         include:
           - {stage: unit, shard: 0, shards: 1}
-          - {stage: phone, shard: 0, shards: 1}
-          - {stage: watch, shard: 0, shards: 1}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,11 +61,34 @@ jobs:
     needs: validation
     if: github.ref == 'refs/heads/main'
     runs-on: xcode-27
-    timeout-minutes: 35
+    timeout-minutes: 120
     environment: testflight
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: brew install xcodegen
+      - name: Validate native targets in the signing runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for stage in phone watch; do
+            if python3 Scripts/reuse_validation.py --stage "$stage" --shard 0 --shards 1; then
+              echo "Retained verified $stage evidence for the unchanged product."
+            else
+              python3 Scripts/ci.py --stage "$stage" --focused
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: galleonaire-release-tests-native-0-${{ github.run_number }}
+          path: |
+            Artifacts/*.json
+            Artifacts/*.log
+            Artifacts/*.xcresult
+            Artifacts/*-attachments/
+          retention-days: 3
       - name: Prepare release tools
         run: |
           python3 -m venv "$RUNNER_TEMP/galleonaire-release-tools"
