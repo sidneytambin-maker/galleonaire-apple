@@ -11,7 +11,7 @@ from diagnose_testflight_access import named_owner, pages
 
 
 def main():
-    run = native_gate("42338212510")
+    run = native_gate(os.environ["RELEASE_RUN_ID"])
     metadata = json.loads((ROOT / "Docs/TestFlight-Metadata.json").read_text())
     apple = Apple(base64.b64decode(os.environ["APP_STORE_CONNECT_KEY_BASE64"], validate=True),
                   os.environ["APP_STORE_CONNECT_KEY_ID"], os.environ["APP_STORE_CONNECT_ISSUER_ID"])
@@ -49,6 +49,9 @@ def main():
     result["individualAssignmentVerified"] = any(t["id"] == tester_id for t in linked)
     result["groupAssignmentPreserved"] = any(b["id"] == build_id for b in
         pages(apple, "betaGroups/" + owner_group + "/relationships/builds?limit=200"))
+    accessible = pages(apple, "betaTesters/" + tester_id + "/builds?limit=200")
+    result["targetBuildInOwnerTesterBuilds"] = any(b["id"] == build_id for b in accessible)
+    result["ownerTesterBuildNumbers"] = [b["attributes"]["version"] for b in accessible]
     output = ROOT / "Artifacts/testflight-owner-assignment.json"
     output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n")

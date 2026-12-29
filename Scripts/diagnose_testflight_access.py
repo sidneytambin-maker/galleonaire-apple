@@ -34,7 +34,7 @@ def named_owner(item):
 
 
 def main():
-    run = native_gate("42338212510")
+    run = native_gate(os.environ["RELEASE_RUN_ID"])
     metadata = json.loads((ROOT / "Docs/TestFlight-Metadata.json").read_text())
     apple = Apple(base64.b64decode(os.environ["APP_STORE_CONNECT_KEY_BASE64"], validate=True),
                   os.environ["APP_STORE_CONNECT_KEY_ID"], os.environ["APP_STORE_CONNECT_ISSUER_ID"])
@@ -72,8 +72,8 @@ def main():
                 "expectedGroupMemberships": [g["attributes"]["name"] for g in memberships if g["id"] in group_ids],
                 "individuallyAssignedBuildNumbers": [b["attributes"]["version"] for b in individual]})
         report["groups"].append({"name": name, "isInternalGroup": group.get("isInternalGroup"),
-            "containsBuild42": any(b["id"] == build_id for b in builds),
-            "containsBuild27": any(b["attributes"].get("version") == "27" for b in builds),
+            "containsTargetBuild": any(b["id"] == build_id for b in builds),
+            "containsBuild49": any(b["attributes"].get("version") == "49" for b in builds),
             "hasAccessToAllBuilds": group.get("hasAccessToAllBuilds"),
             "publicLinkEnabled": group.get("publicLinkEnabled"),
             "testerCount": len(testers), "testerStates": dict(Counter(t["attributes"].get("state") for t in testers)),
