@@ -230,5 +230,69 @@
   "op.girls.dormitory.stairs": {
     "url": "https://www.hp-lexicon.org/place/hogwarts-school-of-witchcraft-and-wizardry/gryffindor-tower/",
     "note": "OP17 staircase transformation; exclude unrelated floor and room details."
+  },
+  "pa.hooch.first.broom": {
+    "url": "https://www.hp-lexicon.org/character/madam-hooch/",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "cs.hagrid.christmas.fudge": {
+    "url": "https://www.hp-lexicon.org/thing/harry-potters-gifts/",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "cs.lockhart.quiz.length": {
+    "url": "https://spectrum.library.concordia.ca/id/eprint/980796/1/Colannino_MAEd_S2016.pdf",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "gf.archie.campsite.clothes": {
+    "url": "https://www.hp-lexicon.org/quote/healthy-breeze-round-privates/",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "gf.hermione.quidditch.gift": {
+    "url": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "op.sprout.daffodil.noise": {
+    "url": "https://www.hp-lexicon.org/thing/honking-daffodil/",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "op.dobby.christmas.portrait": {
+    "url": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "op.hagrid.wallet.fangs": {
+    "url": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "op.tonks.miniature.broom": {
+    "url": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "op.hermione.homework.diary": {
+    "url": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "hbp.kreacher.christmas.maggots": {
+    "url": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "hbp.slughorn.moustache": {
+    "url": "https://www.hp-lexicon.org/character/horace-slughorn/",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "hbp.lavender.christmas.necklace": {
+    "url": "https://www.harrypotter.com/features/why-lavender-brown-is-one-of-the-most-underrated-harry-potter-characters",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "dh.birthday.razor": {
+    "url": "https://www.harrypotter.com/features/ranked-harry-potters-birthday-presents",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "dh.hermione.birthday.sneakoscope": {
+    "url": "https://www.harrypotter.com/features/ranked-harry-potters-birthday-presents",
+    "note": "Individually checked supporting reference; book/chapter scope checked separately. Only the tested fact is used, without later-book commentary."
+  },
+  "dh.lily.letter.vase": {
+    "url": "https://www.hp-lexicon.org/thing/torn-potter-photograph/",
+    "note": "Lily's letter is explicitly cited to Deathly Hallows chapter 10. The vase detail is used; later revelations about the photograph are excluded."
   }
 }

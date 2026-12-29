@@ -1,24 +1,37 @@
 import SwiftUI
 import AVFoundation
+import GalleonaireCore
+import OSLog
 #if os(iOS)
 import UIKit
 #else
 import WatchKit
 #endif
 
-/// Owns only presentation callbacks. Answers are already durably saved by GameStore.
-/// iOS uses VoiceOver's actual completion event. Watch uses speech synthesis with
-/// the assistive technology's voice/rate and its actual delegate completion.
+struct StudyFocusRequest: Equatable {
+    let position: StudyPosition
+    let exhausted: Bool
+    let serial: UInt64
+}
+
+/// One adapter for the shared transition machine. Question reading belongs to
+/// VoiceOver focus; only answer feedback uses the speech driver. Utterance object
+/// identity, not repeated announcement text, identifies its completion.
 @MainActor final class StudyFeedbackCoordinator: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
-    @Published private(set) var paused = false
-    private var completion: (() -> Void)?
-    private var observer: NSObjectProtocol?
-    private var interruptionObserver: NSObjectProtocol?
-    private var visualTask: Task<Void, Never>?
+    @Published private(set) var focusRequest: StudyFocusRequest?
+    private var flow = StudyPresentation()
+    private var session: StudySession?
+    private var visible = false
+    private var active = false
+    private var spoken = false
+    private var advance: ((StudyPosition) -> Void)?
+    private var clockTask: Task<Void, Never>?
     private var utterance: AVSpeechUtterance?
+    private var token: StudyPlayback?
     private let synthesizer = AVSpeechSynthesizer()
-    private var message = ""
-    private var generation = UUID()
+    private var focusSerial: UInt64 = 0
+    private let log = Logger(subsystem: "com.sidneytambin.galleonaire.study", category: "transition")
+    private var focusObserver: NSObjectProtocol?
 
     static var voiceOverRunning: Bool {
         #if os(iOS)
@@ -30,72 +43,101 @@ import WatchKit
     override init() {
         super.init()
         synthesizer.delegate = self
+        // Let the system manage spoken audio and its interruptions. Observing all
+        // app-audio interruptions here used to pause our own feedback indefinitely.
         synthesizer.usesApplicationAudioSession = false
-    }
-    func play(_ text: String, completion: @escaping () -> Void) {
-        cancel()
-        message = text; self.completion = completion
-        let token = generation
-        interruptionObserver = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] _ in
-            Task { @MainActor in self?.pause() }
-        }
-        guard Self.voiceOverRunning else {
-            // A reading allowance proportional to the actual visible feedback, never
-            // used to infer VoiceOver completion. Pause remains available throughout.
-            let seconds = max(2.5, Double(text.split(whereSeparator: \.isWhitespace).count) / 2.5)
-            visualTask = Task { [weak self] in
-                try? await Task.sleep(for: .seconds(seconds))
-                guard !Task.isCancelled, let self, self.generation == token else { return }
-                self.finish()
-            }
-            return
-        }
         #if os(iOS)
-        observer = NotificationCenter.default.addObserver(forName: UIAccessibility.announcementDidFinishNotification, object: nil, queue: .main) { [weak self] notification in
-            let spoken = notification.userInfo?[UIAccessibility.announcementStringValueUserInfoKey] as? String
-            let success = notification.userInfo?[UIAccessibility.announcementWasSuccessfulUserInfoKey] as? Bool ?? false
-            Task { @MainActor in
-                guard let self, self.generation == token, spoken == self.message else { return }
-                if success { self.finish() } else { self.pause() }
+        focusObserver = NotificationCenter.default.addObserver(forName: UIAccessibility.elementFocusedNotification, object: nil, queue: .main) { [weak self] notification in
+            let identifier = (notification.userInfo?[UIAccessibility.focusedElementUserInfoKey] as? UIAccessibilityIdentification)?.accessibilityIdentifier ?? "unidentified"
+            Task { @MainActor [weak self] in
+                guard let self, self.visible else { return }
+                self.log.info("observed-focus element=\(identifier, privacy: .public) voiceOver=\(Self.voiceOverRunning)")
             }
         }
-        let announcement = NSAttributedString(string: text, attributes: [.accessibilitySpeechQueueAnnouncement: true])
-        UIAccessibility.post(notification: .announcement, argument: announcement)
-        #else
-        let speech = AVSpeechUtterance(string: text)
-        speech.prefersAssistiveTechnologySettings = true
-        utterance = speech
-        synthesizer.speak(speech)
         #endif
     }
-    func pause() {
-        guard completion != nil else { return }
-        paused = true
-        visualTask?.cancel(); visualTask = nil
-        utterance = nil
+    deinit {
+        if let focusObserver { NotificationCenter.default.removeObserver(focusObserver) }
+    }
+    func enter() { visible = true }
+    func synchronize(_ session: StudySession?, active: Bool, voiceOver: Bool, advance: @escaping (StudyPosition) -> Void) {
+        self.session = session; self.active = active && visible; self.advance = advance
+        #if DEBUG
+        let testSpeech = ProcessInfo.processInfo.arguments.contains("--ui-testing") && ProcessInfo.processInfo.arguments.contains("--study-speech-driver")
+        spoken = voiceOver || testSpeech
+        #else
+        spoken = voiceOver
+        #endif
+        apply(flow.synchronize(session, active: self.active, spoken: spoken))
+    }
+    func exit() {
+        visible = false; active = false; advance = nil; focusRequest = nil
+        apply(flow.exit())
+    }
+    func focusApplied(_ request: StudyFocusRequest) {
+        log.info("requested-focus session=\(request.position.session.uuidString, privacy: .public) index=\(request.position.index) cycle=\(request.position.cycle) exhausted=\(request.exhausted) serial=\(request.serial) voiceOver=\(Self.voiceOverRunning)")
+    }
+    private func apply(_ effects: [StudyPresentationEffect]) {
+        for effect in effects {
+            switch effect {
+            case .stop: stopDriver()
+            case .focusQuestion(let position): requestFocus(position, exhausted: false)
+            case .focusExhaustion(let position): requestFocus(position, exhausted: true)
+            case .play(let playback): play(playback)
+            case .advance(let position):
+                guard active, visible, let session, StudyPosition(session) == position else { continue }
+                log.info("advance session=\(position.session.uuidString, privacy: .public) index=\(position.index) cycle=\(position.cycle)")
+                advance?(position)
+            }
+        }
+    }
+    private func requestFocus(_ position: StudyPosition, exhausted: Bool) {
+        focusSerial &+= 1
+        focusRequest = StudyFocusRequest(position: position, exhausted: exhausted, serial: focusSerial)
+    }
+    private func play(_ playback: StudyPlayback) {
+        guard active, visible, let session, StudyPosition(session) == playback.position else { return }
+        token = playback
+        let text = session.feedbackText
+        log.info("feedback-start session=\(playback.position.session.uuidString, privacy: .public) index=\(playback.position.index) generation=\(playback.generation) spoken=\(self.spoken) deferred=\(session.feedbackMode == .deferred)")
+        if spoken {
+            let speech = AVSpeechUtterance(string: text)
+            speech.prefersAssistiveTechnologySettings = true
+            utterance = speech
+            synthesizer.speak(speech)
+        } else {
+            let seconds = max(2.5, Double(text.split(whereSeparator: \.isWhitespace).count) / 2.5)
+            clockTask = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(seconds))
+                guard !Task.isCancelled, let self, self.token == playback else { return }
+                self.apply(self.flow.completed(playback))
+            }
+        }
+    }
+    private func stopDriver() {
+        // Invalidate before stopping: the resulting asynchronous didCancel is stale.
+        token = nil; utterance = nil
+        clockTask?.cancel(); clockTask = nil
         synthesizer.stopSpeaking(at: .immediate)
     }
-    func cancel() {
-        generation = UUID(); completion = nil; paused = false
-        visualTask?.cancel(); visualTask = nil
-        if let observer { NotificationCenter.default.removeObserver(observer) }; observer = nil
-        if let interruptionObserver { NotificationCenter.default.removeObserver(interruptionObserver) }; interruptionObserver = nil
-        utterance = nil; synthesizer.stopSpeaking(at: .immediate)
-    }
-    private func finish() {
-        guard !paused, let callback = completion else { return }
-        cancel(); callback()
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
+        Task { @MainActor [weak self] in
+            guard let self, self.utterance === utterance, let token = self.token else { return }
+            self.log.info("speech-started session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
+        }
     }
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         Task { @MainActor [weak self] in
-            guard let self, self.utterance === utterance else { return }
-            self.finish()
+            guard let self, self.utterance === utterance, let token = self.token else { return }
+            self.log.info("speech-finished session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
+            self.apply(self.flow.completed(token))
         }
     }
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
         Task { @MainActor [weak self] in
-            guard let self, self.utterance === utterance else { return }
-            self.pause()
+            guard let self, self.utterance === utterance, let token = self.token else { return }
+            self.log.info("speech-interrupted session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
+            self.apply(self.flow.interrupted(token))
         }
     }
 }

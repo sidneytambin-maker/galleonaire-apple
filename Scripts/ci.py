@@ -109,10 +109,11 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
         target = "GalleonaireWatchUITests" if platform == "watchOS" else "GalleonaireUITests"
         tests = ["testExamEntryNeutralAnswersSubmissionAndReview",
                  "testNEWTNextNavigationAndSavedAnswer", "testSupportedModelClassicExamAndStatisticsSmoke",
-                 "testLibraryStudyResumeAndFinish", "testPremiumStudyDeferredResumeAndExhaustion"]
+                 "testLibraryStudyResumeAndFinish", "testPremiumStudyDeferredResumeAndExhaustion",
+                 "testSustainedStudySpeechSettingsAndRecovery"]
         if statistics_followup:
             tests = ["testSupportedModelClassicExamAndStatisticsSmoke", "testLibraryStudyResumeAndFinish"]
-        if name == "iPad": tests = ["testLibraryStudyResumeAndFinish", "testHomeAccessibilityAudit"]
+        if name == "iPad": tests = ["testLibraryStudyResumeAndFinish", "testHomeAccessibilityAudit", "testSustainedStudySpeechSettingsAndRecovery"]
         from reuse_validation import reused_focused_tests, verified_study_followup
         passed = reused_focused_tests("watch" if platform == "watchOS" else "phone", target, tests, name)
         if name != "iPad": passed += verified_study_followup("watch" if platform == "watchOS" else "phone")
@@ -139,6 +140,9 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
             ]:
                 try: run(name.lower() + "-" + label, ["xcrun", "xcresulttool"] + command)
                 except RuntimeError as error: print(str(error), flush=True)
+        try:
+            run(name.lower() + "-study-timeline", ["xcrun", "simctl", "spawn", device, "log", "show", "--last", "90m", "--style", "json", "--info", "--debug", "--predicate", 'subsystem == "com.sidneytambin.galleonaire.study"'])
+        except RuntimeError as error: print(str(error), flush=True)
         subprocess.run(["xcrun", "simctl", "shutdown", device], capture_output=True)
 
 

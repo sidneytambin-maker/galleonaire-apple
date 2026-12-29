@@ -1,30 +1,8 @@
 {
-  "release": "premium-study-1968",
-  "version": "1.2.0",
+  "release": "study-rescue-2000",
+  "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 21,
-  "ownerSideBySideAfterValidation": true,
-  "reuseValidationRuns": {
-    "unit": 52522012573,
-    "phone": 52541984219
-  },
-  "studyFollowupRun": 52523622359,
-  "verifiedStudyCorrections": [
-    {
-      "baselineBlob": "35330a39c5a102f2335b3bd866127ef9bb97aaec",
-      "path": "Apple/App/StudyPlayView.swift",
-      "currentBlob": "478157535b2e3fe5c5dd655d8fe5e8fe4b7bd010"
-    },
-    {
-      "baselineBlob": "368a8cef861e730ff02dcf987341065005cb0f66",
-      "path": "Apple/UITests/GalleonaireUITests.swift",
-      "currentBlob": "93133f303c9108ffa497d087fe8580d5ef52119b"
-    },
-    {
-      "baselineBlob": "ded5e5b3b49ac5dbdff5d59fb617ea28cc4f32ca",
-      "path": "Apple/WatchUITests/GalleonaireWatchUITests.swift",
-      "currentBlob": "bb5f4340f37c15a43eddae8ec5fedfb0c461648c"
-    }
-  ]
+  "revision": 22,
+  "ownerSideBySideAfterValidation": true
 }

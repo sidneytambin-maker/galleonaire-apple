@@ -3134,5 +3134,236 @@
     "reason": "Reviewed the distinct fact: The scene was filmed in London Zoo's Reptile House.",
     "source": "London Zoo: Films shot at the zoo, Philosopher’s Stone",
     "verificationURL": "https://www.londonzoo.org/zoo-stories/news/films-shot-london-zoo"
+  },
+  "cs.hagrid.christmas.fudge": {
+    "contentHash": "3c1c1231c379bc5f6fc997afbbd53fd1258ae37492c4fd6a8380f1b2297e99df",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Hagrid's tin contains treacle fudge. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 12",
+    "verificationURL": "https://www.hp-lexicon.org/thing/harry-potters-gifts/"
+  },
+  "cs.lockhart.quiz.length": {
+    "contentHash": "f5e215202295de3920c18361ab96046c95e4041f7da9e8907c747d8b73d34274",
+    "decision": "rejected",
+    "reason": "Duplicate of ga_09_54; rejected before inclusion. Rewording does not create a new fact.",
+    "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 6",
+    "verificationURL": "https://spectrum.library.concordia.ca/id/eprint/980796/1/Colannino_MAEd_S2016.pdf"
+  },
+  "pa.divination.north.tower": {
+    "contentHash": "57d5ccd04d5c1ec4cc4b9a85795d24791db57c2e826d54aabd469c46eed0442d",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. The Divination classroom is in the North Tower. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 6",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa6/"
+  },
+  "pa.egypt.percy.soup": {
+    "contentHash": "587cfacdb7e9399b0d03c789ff06c01bb4362e467d3382373d2393f419ce4d7e",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Fred and George slipped beetles into his soup. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 1",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa1/"
+  },
+  "pa.escape.magnolia": {
+    "contentHash": "7cd8501dd713e7bf513d7b0c7004197c297710bf636bf339233adfdf8f20746d",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. He stops in Magnolia Crescent. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/"
+  },
+  "pa.hooch.first.broom": {
+    "contentHash": "1ef2dc630b95f8453f20b0df98638b8f68c2b567b1cd10769934492c0140964a",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. She recalls learning on a Silver Arrow. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 13",
+    "verificationURL": "https://www.hp-lexicon.org/character/madam-hooch/"
+  },
+  "pa.leaky.room.number": {
+    "contentHash": "2d51c4cb5f046b6379322b459beba1cd8584b2953d72d06a2dabb0d35e274ff2",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Harry stays in room eleven. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/"
+  },
+  "pa.lupin.expected.boggart": {
+    "contentHash": "ac50f27e58f1b7762cbc04558150839c5e9a8b1e253fd36070748a2daea91fa1",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Lupin explains that he expected it to imitate Voldemort. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa8/"
+  },
+  "pa.lupin.office.grindylow": {
+    "contentHash": "4eae40b4ffb4955bba174617ec724a14b8ffae05621e070d44809a02b3af0881",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Lupin has a Grindylow in his office. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 8",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa8/"
+  },
+  "pa.marge.dogs.left": {
+    "contentHash": "c0428b88f5a921f0d77bebbdd037a03f3795616f75bc25763357b0d2e511dcc5",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Marge leaves twelve dogs in someone else's care. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa2/"
+  },
+  "pa.marge.glass.bursts": {
+    "contentHash": "32334d4f59a14b7d451ce6ea65c3625457e5ed12f65152e20f540d33e2b95fe4",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Marge's wineglass breaks while she is insulting Harry. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 2",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa2/"
+  },
+  "pa.prediction.servant.deadline": {
+    "contentHash": "8b26a7c031b315bde0d17545ec0e29d1ca2ceec551d8f5113b6e903bc5b385bf",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. The prediction sets a deadline of midnight. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 16",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa16/"
+  },
+  "pa.ron.detention.bedpans": {
+    "contentHash": "46c109c3598b605bb249f3614230e3a99a2feda6e62093808b9443be8359bbf6",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Ron must clean the hospital-wing bedpans by hand. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa9/"
+  },
+  "pa.ron.owl.approval": {
+    "contentHash": "dd2951fa5b538537307126a2250907c58209326000f7995d1bcaed7f4dbbd4f7",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Ron checks the new owl with Crookshanks. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 22",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa22/"
+  },
+  "pa.ron.shack.injury": {
+    "contentHash": "e230443b309354eecfeb3b082f1b9a34fcaacac96b4431c588b361d965177371",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Ron stands up despite his broken leg. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa17/"
+  },
+  "pa.snape.essay.length": {
+    "contentHash": "2e41a1c34a41216bdd41de1fcc88bfa022b1cc991e40bdb023f745e8f87a19f2",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Snape requires two rolls of parchment. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 9",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa9/"
+  },
+  "pa.trelawney.real.total": {
+    "contentHash": "9ebcdfd89466687c2e2f4e0c0cacaff9df4cadfd6feb78953fe1f9222fa6cdb6",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Dumbledore says this brings her total to two. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 22",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa22/"
+  },
+  "pa.willow.crookshanks.stops": {
+    "contentHash": "853e7262ad1f2c02e3dfd9271f4d394ad53c82081a72d84331ae4afb6003a828",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Crookshanks immobilises the tree, allowing them to enter the tunnel. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 17",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa17/"
+  },
+  "gf.archie.campsite.clothes": {
+    "contentHash": "14180ef9c7f4eeae8dafe5a84f2f367e4200e7f7d855e0b4a28ce4889e5fcfc3",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Archie refuses to exchange his floral nightgown for trousers. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/quote/healthy-breeze-round-privates/"
+  },
+  "gf.bill.penfriend.hat": {
+    "contentHash": "895385e889361cc842a7b2c30668b4a97b8c62091067f57acd713b0e46cf7541",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Ron recalls that the hat shrivelled Bill's ears. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 7",
+    "verificationURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf7/"
+  },
+  "gf.hermione.quidditch.gift": {
+    "contentHash": "9d0c91ba892dc584a4d208e3f1b87aea01ae6191b9f01e3805f33655be7dfd54",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Hermione chooses Quidditch Teams of Britain and Ireland. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 23",
+    "verificationURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received"
+  },
+  "op.dobby.christmas.portrait": {
+    "contentHash": "462c82131dd2d87a9ed7d8b853a2b37a2e3c3ff3fdc2ab2e5f9606fd4eb23690",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Dobby gives Harry an unflattering painted portrait. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 23",
+    "verificationURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received"
+  },
+  "op.hagrid.wallet.fangs": {
+    "contentHash": "fcbe6b48fa251e79414e637c40155ac9fea3384b0d630ef7d6b9f1c4dd89e008",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. The wallet's fangs threaten Harry's fingers. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 23",
+    "verificationURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received"
+  },
+  "op.hermione.homework.diary": {
+    "contentHash": "721982fde2b59ba32627c5f067f7b46dd623051b166bcca0915dad5d7404d5cc",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. The diary speaks reminders about completing homework. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 23",
+    "verificationURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received"
+  },
+  "op.sprout.daffodil.noise": {
+    "contentHash": "adece1841dd5e22f5b867d9cc34fa656482f314a07d44a3cd72c690c3c19cf34",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Lavender prefers ordinary flowers to the honking daffodils. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 27",
+    "verificationURL": "https://www.hp-lexicon.org/thing/honking-daffodil/"
+  },
+  "op.tonks.miniature.broom": {
+    "contentHash": "0e03671db69ba0656e91494d3f5a0b82a0b012e8b9df2efab190a0a97ea5bebb",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Tonks gives him a small working Firebolt model. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 23",
+    "verificationURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received"
+  },
+  "hbp.kreacher.christmas.maggots": {
+    "contentHash": "4fcaddd3db512c1bedf0be9b9b8b5e486f90fff01853afb149d18f96e4eaa246",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Kreacher sends Harry a parcel of maggots. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 16",
+    "verificationURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received"
+  },
+  "hbp.lavender.christmas.necklace": {
+    "contentHash": "8c18699eedafd6680f2efc0b538f4b4c37f004366f7438ae38499c49130f120f",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Lavender gives Ron a gold necklace with an affectionate message. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 16",
+    "verificationURL": "https://www.harrypotter.com/features/why-lavender-brown-is-one-of-the-most-underrated-harry-potter-characters"
+  },
+  "hbp.slughorn.moustache": {
+    "contentHash": "a944c42d0b29876ebc038a20c30ffd40ca5f22250109ec3c8beb8563fef3dd63",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. His drooping moustache is described as walrus-like. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 4",
+    "verificationURL": "https://www.hp-lexicon.org/character/horace-slughorn/"
+  },
+  "dh.birthday.razor": {
+    "contentHash": "6b9acb00d561e2c2f2ff75b28847111b70b3f574d71515c36bc8fe09c6334483",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Their gift is an enchanted razor. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 7",
+    "verificationURL": "https://www.harrypotter.com/features/ranked-harry-potters-birthday-presents"
+  },
+  "dh.hermione.birthday.sneakoscope": {
+    "contentHash": "3b001fee7e195e97e1078a2ac59eb377a23a837202ab54e5f9f0881fdae4fc19",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Hermione buys Harry a new Sneakoscope. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 7",
+    "verificationURL": "https://www.harrypotter.com/features/ranked-harry-potters-birthday-presents"
+  },
+  "dh.lily.letter.vase": {
+    "contentHash": "7282f49bd1ab0b569c27328c25e15f26cb67bd877f53d0540112250b75bafbec",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. Lily reports that Harry smashed Petunia's vase. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 10",
+    "verificationURL": "https://www.hp-lexicon.org/thing/torn-potter-photograph/"
+  },
+  "movies.ministry.scotland.location": {
+    "contentHash": "800ef076b9f83555c49530db2197ea18655282188c5f025270942f2e1c3ca3e1",
+    "decision": "approved",
+    "reason": "Reviewed prompt, four choices, answer, explanation, chapter/media scope and cited supporting source. The telephone box was a film prop placed on Scotland Place. Cross-bank comparison checked; related characters or events test different facts without giving this answer.",
+    "source": "Order of the Phoenix (2007), Ministry arrival; Rick Steves: Harry Potter Filming Locations and Sites",
+    "verificationURL": "https://www.ricksteves.com/watch-read-listen/read/articles/harry-potter-sites"
   }
 }

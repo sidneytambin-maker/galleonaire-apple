@@ -1,8 +1,45 @@
 {
   "baseline": 1522,
-  "additions": 446,
-  "final": 1968,
+  "additions": 478,
+  "final": 2000,
   "unchangedBaseline": true,
+  "rescueBaseline": 1968,
+  "rescueAdditions": 32,
+  "unchangedBuild73": true,
+  "rescueNewIDs": [
+    "lib_002_cs_3a238612a21a",
+    "lib_002_pa_c15f7d7f787d",
+    "lib_002_pa_d0462cb7224e",
+    "lib_002_pa_9b47af93936c",
+    "lib_002_pa_18447d210a1e",
+    "lib_002_pa_c663e3cc66fb",
+    "lib_002_pa_896e04e7dfe0",
+    "lib_002_pa_75d8c19e8553",
+    "lib_002_pa_3bead9c61eda",
+    "lib_002_pa_e2bb922a99ed",
+    "lib_002_pa_e114116746db",
+    "lib_002_pa_fbb3932c5a0a",
+    "lib_002_pa_85ef2f1aa97a",
+    "lib_002_pa_189a65f4c4b6",
+    "lib_002_pa_faa52f3a2d50",
+    "lib_002_pa_6a6851dcd432",
+    "lib_002_pa_a33bf908f75c",
+    "lib_002_gf_10e3f820aa67",
+    "lib_002_gf_db532a107779",
+    "lib_002_gf_e078c5e3085f",
+    "lib_002_op_56899c270137",
+    "lib_002_op_1d8eecfbfb81",
+    "lib_002_op_35dda65bccd2",
+    "lib_002_op_ac0063aa70de",
+    "lib_002_op_2dd4d02bec7a",
+    "lib_002_hbp_5db3ca1f69d5",
+    "lib_002_hbp_4ef81cabce70",
+    "lib_002_hbp_6c6035a073e8",
+    "lib_002_dh_b5288057af0d",
+    "lib_002_dh_5d80ae9eff49",
+    "lib_002_dh_d5442810eb1e",
+    "lib_002_movies_6c0bebbaf291"
+  ],
   "categories": [
     {
       "category": "book1",
@@ -13,38 +50,38 @@
     {
       "category": "book2",
       "before": 131,
-      "added": 69,
-      "final": 200
+      "added": 70,
+      "final": 201
     },
     {
       "category": "book3",
       "before": 135,
-      "added": 49,
-      "final": 184
+      "added": 65,
+      "final": 200
     },
     {
       "category": "book4",
       "before": 152,
-      "added": 48,
-      "final": 200
+      "added": 51,
+      "final": 203
     },
     {
       "category": "book5",
       "before": 135,
-      "added": 64,
-      "final": 199
+      "added": 69,
+      "final": 204
     },
     {
       "category": "book6",
       "before": 106,
-      "added": 94,
-      "final": 200
+      "added": 97,
+      "final": 203
     },
     {
       "category": "book7",
       "before": 144,
-      "added": 56,
-      "final": 200
+      "added": 59,
+      "final": 203
     },
     {
       "category": "series",
@@ -55,25 +92,25 @@
     {
       "category": "movies",
       "before": 133,
-      "added": 66,
-      "final": 199
+      "added": 67,
+      "final": 200
     }
   ],
   "examCoverage": [
     {
       "subject": "characters",
-      "intermediate": 120,
-      "expert": 111
+      "intermediate": 123,
+      "expert": 113
     },
     {
       "subject": "spells",
       "intermediate": 69,
-      "expert": 68
+      "expert": 69
     },
     {
       "subject": "potions",
       "intermediate": 57,
-      "expert": 83
+      "expert": 84
     },
     {
       "subject": "transformations",
@@ -82,23 +119,23 @@
     },
     {
       "subject": "creatures",
-      "intermediate": 72,
-      "expert": 80
+      "intermediate": 74,
+      "expert": 82
     },
     {
       "subject": "education",
-      "intermediate": 83,
-      "expert": 80
+      "intermediate": 84,
+      "expert": 82
     },
     {
       "subject": "history",
       "intermediate": 62,
-      "expert": 92
+      "expert": 95
     },
     {
       "subject": "objects",
-      "intermediate": 175,
-      "expert": 137
+      "intermediate": 180,
+      "expert": 146
     },
     {
       "subject": "competitions",
@@ -108,12 +145,13 @@
     {
       "subject": "films",
       "intermediate": 63,
-      "expert": 106
+      "expert": 107
     }
   ],
   "rejected": [
     "op.luna.radish.earrings",
-    "movies.gringotts.dragon.species"
+    "movies.gringotts.dragon.species",
+    "cs.lockhart.quiz.length"
   ],
   "newIDs": [
     "lib_002_cs_ef9d21eea434",
@@ -144,6 +182,7 @@
     "lib_002_cs_95c6c84f3d2b",
     "lib_002_cs_feaf68c56903",
     "lib_002_cs_011979b0f605",
+    "lib_002_cs_3a238612a21a",
     "lib_002_cs_9198b2c1a3c6",
     "lib_002_cs_ef8a17ebb6d8",
     "lib_002_cs_e0ef79223b55",
@@ -195,8 +234,11 @@
     "lib_002_pa_8bab8d726a5f",
     "lib_002_pa_baf8c4fa1541",
     "lib_002_pa_f49583e71598",
+    "lib_002_pa_c15f7d7f787d",
     "lib_002_pa_03824513bdd7",
     "lib_002_pa_7820d5dfedf9",
+    "lib_002_pa_d0462cb7224e",
+    "lib_002_pa_9b47af93936c",
     "lib_002_pa_bd3c3c8bea1e",
     "lib_002_pa_3dc9dd7b1ff8",
     "lib_002_pa_68967e3b03cf",
@@ -209,13 +251,19 @@
     "lib_002_pa_a221b0ed3906",
     "lib_002_pa_9a29e91f3fb8",
     "lib_002_pa_46aca53ea4c6",
+    "lib_002_pa_18447d210a1e",
     "lib_002_pa_56ecc5a3b81f",
+    "lib_002_pa_c663e3cc66fb",
+    "lib_002_pa_896e04e7dfe0",
+    "lib_002_pa_75d8c19e8553",
     "lib_002_pa_27701a876b79",
     "lib_002_pa_f72a511a89df",
     "lib_002_pa_4575434587e0",
     "lib_002_pa_0dd27e3c2e04",
+    "lib_002_pa_3bead9c61eda",
     "lib_002_pa_c21eb834c063",
     "lib_002_pa_8facded5c9fe",
+    "lib_002_pa_e2bb922a99ed",
     "lib_002_pa_a3af06005d68",
     "lib_002_pa_504f443b302a",
     "lib_002_pa_95d83314b260",
@@ -226,18 +274,27 @@
     "lib_002_pa_bfdf2863c4bc",
     "lib_002_pa_32615630c49d",
     "lib_002_pa_1bd29ba1744d",
+    "lib_002_pa_e114116746db",
     "lib_002_pa_a78e258d339f",
     "lib_002_pa_669a8341adc8",
+    "lib_002_pa_fbb3932c5a0a",
+    "lib_002_pa_85ef2f1aa97a",
     "lib_002_pa_312de78bbee5",
+    "lib_002_pa_189a65f4c4b6",
     "lib_002_pa_1159d2bcea28",
     "lib_002_pa_0c259fa9fca4",
+    "lib_002_pa_faa52f3a2d50",
     "lib_002_pa_c42511a915cf",
     "lib_002_pa_ab9604645206",
     "lib_002_pa_ed1b651be63c",
+    "lib_002_pa_6a6851dcd432",
+    "lib_002_pa_a33bf908f75c",
+    "lib_002_gf_10e3f820aa67",
     "lib_002_gf_f0abddb2dd8f",
     "lib_002_gf_21c9f88244e8",
     "lib_002_gf_911c5f02cba0",
     "lib_002_gf_3e830737d396",
+    "lib_002_gf_db532a107779",
     "lib_002_gf_8297f448aeba",
     "lib_002_gf_9aaadbbdea13",
     "lib_002_gf_a735c3ef0866",
@@ -257,6 +314,7 @@
     "lib_002_gf_331c6be8ed3a",
     "lib_002_gf_b38f3d70c715",
     "lib_002_gf_2afd69f1746a",
+    "lib_002_gf_e078c5e3085f",
     "lib_002_gf_08a20d34c137",
     "lib_002_gf_aaf08f6385a3",
     "lib_002_gf_cdaf28bdd724",
@@ -290,6 +348,7 @@
     "lib_002_op_2d45c900b099",
     "lib_002_op_49802b689bef",
     "lib_002_op_158121c218b9",
+    "lib_002_op_56899c270137",
     "lib_002_op_283c6c1053bf",
     "lib_002_op_24e4cdb3cd35",
     "lib_002_op_06118aab4427",
@@ -305,7 +364,9 @@
     "lib_002_op_65f6c080000f",
     "lib_002_op_2ea7afb8c3c8",
     "lib_002_op_23f72da5c080",
+    "lib_002_op_1d8eecfbfb81",
     "lib_002_op_54e7fa73b5a6",
+    "lib_002_op_35dda65bccd2",
     "lib_002_op_1244a734a5d0",
     "lib_002_op_0cd9392f069f",
     "lib_002_op_0147ff2132c2",
@@ -336,7 +397,9 @@
     "lib_002_op_9bde164b6ecb",
     "lib_002_op_b2ae957ae129",
     "lib_002_op_ce827d649d9d",
+    "lib_002_op_ac0063aa70de",
     "lib_002_op_29ccfa2f5699",
+    "lib_002_op_2dd4d02bec7a",
     "lib_002_op_5dfdcb5d423f",
     "lib_002_op_db8dcc0c60fe",
     "lib_002_op_7e958f2adb60",
@@ -397,7 +460,9 @@
     "lib_002_hbp_8b76f1411b8c",
     "lib_002_hbp_58ecb89aef0b",
     "lib_002_hbp_e52e1cba0f80",
+    "lib_002_hbp_5db3ca1f69d5",
     "lib_002_hbp_7ee4fbc8ad3c",
+    "lib_002_hbp_4ef81cabce70",
     "lib_002_hbp_e6ab07a01dd7",
     "lib_002_hbp_713334e99d33",
     "lib_002_hbp_a830a2b12155",
@@ -418,6 +483,7 @@
     "lib_002_hbp_4403d16b3290",
     "lib_002_hbp_dd046ad63dec",
     "lib_002_hbp_2f55fae1bb1c",
+    "lib_002_hbp_6c6035a073e8",
     "lib_002_hbp_7f4b0bcf4898",
     "lib_002_hbp_3f95ba55ae28",
     "lib_002_hbp_7b6b2489a224",
@@ -446,6 +512,7 @@
     "lib_002_dh_b26354cf0e6c",
     "lib_002_dh_95868e8725ca",
     "lib_002_dh_cd4468303842",
+    "lib_002_dh_b5288057af0d",
     "lib_002_dh_da1f8d9366ad",
     "lib_002_dh_d8cba72c2584",
     "lib_002_dh_907de8db6451",
@@ -465,9 +532,11 @@
     "lib_002_dh_12f56c4b2631",
     "lib_002_dh_2b3c5907f0e7",
     "lib_002_dh_f6cb0c2b06ad",
+    "lib_002_dh_5d80ae9eff49",
     "lib_002_dh_739a032d6628",
     "lib_002_dh_3adffb5bb1c6",
     "lib_002_dh_bc1c05b43f42",
+    "lib_002_dh_d5442810eb1e",
     "lib_002_dh_e1ddfaf20a1c",
     "lib_002_dh_c16426b25872",
     "lib_002_dh_a63df7c9bc63",
@@ -537,6 +606,7 @@
     "lib_002_movies_3eb7eb10fd38",
     "lib_002_movies_af282e150118",
     "lib_002_movies_2ac64f6dda09",
+    "lib_002_movies_6c0bebbaf291",
     "lib_002_movies_719940447e6c",
     "lib_002_movies_8cbe7578d700",
     "lib_002_movies_dc48cb469080",
@@ -563,6 +633,6 @@
     "lib_002_movies_16a08aca359b",
     "lib_002_movies_533ae2e976e8"
   ],
-  "sourceWordMaximum": 181,
+  "sourceWordMaximum": 189,
   "note": "Schema, counts, exclusive banks, ID/fact/prompt uniqueness, approved hashes, baseline preservation, source budgets and full paper construction checked. Semantic and factual review is documented separately; similarity scoring is not proof of uniqueness."
 }

@@ -4,8 +4,8 @@ import XCTest
 final class LibraryTests: XCTestCase {
     func testEveryCategorySupportsFifteenLevelsAndSwapWithoutCrossingBanks() throws {
         let bank = try QuestionBank.bundled()
-        XCTAssertEqual(bank.questions.count, 1968)
-        XCTAssertEqual(Set(bank.questions.map(\.id)).count, 1968)
+        XCTAssertEqual(bank.questions.count, 2000)
+        XCTAssertEqual(Set(bank.questions.map(\.id)).count, 2000)
         XCTAssertTrue(bank.questions.allSatisfy { $0.libraryCategory != nil })
         XCTAssertTrue(bank.questions.filter { $0.id.hasPrefix("lib_") }.allSatisfy { TopicPerformance.subject(questionID: $0.id) != nil })
         XCTAssertEqual(TopicPerformance.subject(questionID: "ga_02_64"), .characters)
@@ -66,7 +66,7 @@ final class LibraryTests: XCTestCase {
         XCTAssertTrue(engine.finishStudy()); XCTAssertFalse(engine.finishStudy())
         XCTAssertEqual(engine.progress.studySessionsCompleted, 1)
         try engine.beginStudy(.all, seed: 87)
-        XCTAssertEqual(engine.study?.deck.count, 1968)
+        XCTAssertEqual(engine.study?.deck.count, 2000)
         XCTAssertEqual(engine.progress.studySessionsCompleted, 1)
         try engine.validateArchive()
     }

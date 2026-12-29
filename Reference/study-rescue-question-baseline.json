@@ -1,0 +1,43 @@
+{
+  "build": 73,
+  "sourceCommit": "b160ad929b60162fc9f5e3f784eb2679717bf382",
+  "count": 1968,
+  "canonicalHash": "478d9511f7a51e67a312fa147c3be5acfe45f037434b7918724cce072a6e5362",
+  "newFactKeys": [
+    "pa.egypt.percy.soup",
+    "pa.marge.dogs.left",
+    "pa.marge.glass.bursts",
+    "pa.leaky.room.number",
+    "pa.escape.magnolia",
+    "pa.divination.north.tower",
+    "pa.lupin.office.grindylow",
+    "pa.lupin.expected.boggart",
+    "pa.snape.essay.length",
+    "pa.ron.detention.bedpans",
+    "pa.hooch.first.broom",
+    "pa.prediction.servant.deadline",
+    "pa.willow.crookshanks.stops",
+    "pa.ron.shack.injury",
+    "pa.trelawney.real.total",
+    "pa.ron.owl.approval",
+    "cs.hagrid.christmas.fudge",
+    "gf.archie.campsite.clothes",
+    "gf.bill.penfriend.hat",
+    "gf.hermione.quidditch.gift",
+    "op.sprout.daffodil.noise",
+    "op.dobby.christmas.portrait",
+    "op.hagrid.wallet.fangs",
+    "op.tonks.miniature.broom",
+    "op.hermione.homework.diary",
+    "hbp.kreacher.christmas.maggots",
+    "hbp.slughorn.moustache",
+    "hbp.lavender.christmas.necklace",
+    "dh.birthday.razor",
+    "dh.hermione.birthday.sneakoscope",
+    "movies.ministry.scotland.location",
+    "dh.lily.letter.vase"
+  ],
+  "rejectedDrafts": [
+    "cs.lockhart.quiz.length"
+  ]
+}

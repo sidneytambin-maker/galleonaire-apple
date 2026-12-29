@@ -88,10 +88,19 @@ struct SettingsView: View {
                 Toggle("Haptics", isOn: toggle(.hapticsEnabled))
             }
             Section("Study Mode answer feedback") {
-                Picker("Answer feedback", selection: Binding(get: { store.settings.value(.studyDeferredFeedback) }, set: { store.set(.studyDeferredFeedback, value: $0) })) {
-                    Text("Immediate feedback").tag(0)
-                    Text("Results at the end").tag(1)
-                }.accessibilityIdentifier("studyFeedbackPreference")
+                ForEach(StudyFeedbackMode.allCases) { mode in
+                    let selected = store.settings.enabled(.studyDeferredFeedback) == (mode == .deferred)
+                    Button {
+                        store.set(.studyDeferredFeedback, value: mode == .deferred ? 1 : 0)
+                    } label: {
+                        HStack {
+                            Text(mode == .immediate ? "Immediate feedback" : "Results at the end")
+                            Spacer()
+                            if selected { Image(systemName: "checkmark").foregroundStyle(Palette.gold).accessibilityHidden(true) }
+                        }
+                    }.accessibilityAddTraits(selected ? .isSelected : [])
+                        .accessibilityIdentifier(mode == .immediate ? "studyFeedback-immediate" : "studyFeedback-deferred")
+                }
                 Text("Applies to new Study sessions in every bank. A saved session keeps its original preference. Results at the end hides correctness and adds its statistics only when you finish.").font(.caption)
             }
             Section("Preview Sounds") {

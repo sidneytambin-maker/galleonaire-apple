@@ -63,8 +63,8 @@ class PackageValidationTests(unittest.TestCase):
         self.assertTrue(result["watchEmbedded"])
         self.assertFalse(result["uploaded"])
         self.assertEqual(result["version"], "0.2.0")
-        self.assertEqual(result["questionCountPerApp"], 1968)
-        self.assertEqual(result["additionalQuestionCountPerApp"], 968)
+        self.assertEqual(result["questionCountPerApp"], 2000)
+        self.assertEqual(result["additionalQuestionCountPerApp"], 1000)
         self.assertTrue(result["examBanksMatchReviewedSource"])
 
     def test_missing_or_stale_library_and_supplement_on_either_app_is_rejected(self):

@@ -29400,6 +29400,25 @@
       "factKey": "cs.gryffindor.defeat.threecenturies"
     },
     {
+      "id": "lib_002_cs_3a238612a21a",
+      "level": 12,
+      "difficulty": 12,
+      "category": "objects",
+      "libraryCategory": "book2",
+      "text": "In Chamber of Secrets, which sweet does Hagrid send Harry in a large tin for Christmas?",
+      "answers": [
+        "Chocolate truffles",
+        "Toffee apples",
+        "Treacle fudge",
+        "Peppermint creams"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hagrid's tin contains treacle fudge.",
+      "source": "J. K. Rowling: Harry Potter and the Chamber of Secrets, chapter 12",
+      "sourceURL": "https://www.hp-lexicon.org/thing/harry-potters-gifts/",
+      "factKey": "cs.hagrid.christmas.fudge"
+    },
+    {
       "id": "lib_002_cs_9198b2c1a3c6",
       "level": 5,
       "difficulty": 5,
@@ -30369,6 +30388,25 @@
       "factKey": "pa.crookshanks.steals.passwords"
     },
     {
+      "id": "lib_002_pa_c15f7d7f787d",
+      "level": 7,
+      "difficulty": 7,
+      "category": "education",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, which tower must Harry's class reach for their first Divination lesson?",
+      "answers": [
+        "West Tower",
+        "Astronomy Tower",
+        "Gryffindor Tower",
+        "North Tower"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Divination classroom is in the North Tower.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 6",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa6/",
+      "factKey": "pa.divination.north.tower"
+    },
+    {
       "id": "lib_002_pa_03824513bdd7",
       "level": 10,
       "difficulty": 10,
@@ -30405,6 +30443,44 @@
       "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 2",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa2/",
       "factKey": "pa.dudley.kitchen.television"
+    },
+    {
+      "id": "lib_002_pa_d0462cb7224e",
+      "level": 12,
+      "difficulty": 12,
+      "category": "characters",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, what did the twins put in Percy's soup during the family holiday in Egypt?",
+      "answers": [
+        "Beetles",
+        "Worms",
+        "Grasshoppers",
+        "Slugs"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fred and George slipped beetles into his soup.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 1",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa1/",
+      "factKey": "pa.egypt.percy.soup"
+    },
+    {
+      "id": "lib_002_pa_9b47af93936c",
+      "level": 13,
+      "difficulty": 13,
+      "category": "objects",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, on which street does Harry collapse onto a low wall after leaving the Dursleys?",
+      "answers": [
+        "Magnolia Road",
+        "Magnolia Crescent",
+        "Wisteria Walk",
+        "Privet Drive"
+      ],
+      "correctIndex": 1,
+      "explanation": "He stops in Magnolia Crescent.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/",
+      "factKey": "pa.escape.magnolia"
     },
     {
       "id": "lib_002_pa_bd3c3c8bea1e",
@@ -30635,6 +30711,25 @@
       "factKey": "pa.honeydukes.blue.bubbles"
     },
     {
+      "id": "lib_002_pa_18447d210a1e",
+      "level": 12,
+      "difficulty": 12,
+      "category": "objects",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, which broom does Madam Hooch remember learning to fly on?",
+      "answers": [
+        "A Silver Arrow",
+        "A Shooting Star",
+        "A Cleansweep One",
+        "A Moontrimmer"
+      ],
+      "correctIndex": 0,
+      "explanation": "She recalls learning on a Silver Arrow.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 13",
+      "sourceURL": "https://www.hp-lexicon.org/character/madam-hooch/",
+      "factKey": "pa.hooch.first.broom"
+    },
+    {
       "id": "lib_002_pa_56ecc5a3b81f",
       "level": 7,
       "difficulty": 7,
@@ -30652,6 +30747,63 @@
       "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 21",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa21/",
       "factKey": "pa.lake.patronus.self"
+    },
+    {
+      "id": "lib_002_pa_c663e3cc66fb",
+      "level": 14,
+      "difficulty": 14,
+      "category": "objects",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, which room does Harry occupy at the Leaky Cauldron?",
+      "answers": [
+        "Nine",
+        "Thirteen",
+        "Eleven",
+        "Seven"
+      ],
+      "correctIndex": 2,
+      "explanation": "Harry stays in room eleven.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/",
+      "factKey": "pa.leaky.room.number"
+    },
+    {
+      "id": "lib_002_pa_896e04e7dfe0",
+      "level": 9,
+      "difficulty": 9,
+      "category": "characters",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, whom did Lupin expect the Boggart to become if it faced Harry?",
+      "answers": [
+        "Dudley Dursley",
+        "Sirius Black",
+        "Severus Snape",
+        "Voldemort"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lupin explains that he expected it to imitate Voldemort.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 8",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa8/",
+      "factKey": "pa.lupin.expected.boggart"
+    },
+    {
+      "id": "lib_002_pa_75d8c19e8553",
+      "level": 11,
+      "difficulty": 11,
+      "category": "creatures",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, what aquatic creature does Lupin invite Harry to see in his office?",
+      "answers": [
+        "A Kelpie",
+        "A Hippocampus",
+        "A Plimpy",
+        "A Grindylow"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lupin has a Grindylow in his office.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 8",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa8/",
+      "factKey": "pa.lupin.office.grindylow"
     },
     {
       "id": "lib_002_pa_27701a876b79",
@@ -30730,6 +30882,25 @@
       "factKey": "pa.marge.childhood.gift"
     },
     {
+      "id": "lib_002_pa_3bead9c61eda",
+      "level": 14,
+      "difficulty": 14,
+      "category": "characters",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, how many other dogs does Aunt Marge leave behind when she brings Ripper to the Dursleys?",
+      "answers": [
+        "Fourteen",
+        "Twelve",
+        "Eight",
+        "Ten"
+      ],
+      "correctIndex": 1,
+      "explanation": "Marge leaves twelve dogs in someone else's care.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 2",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa2/",
+      "factKey": "pa.marge.dogs.left"
+    },
+    {
       "id": "lib_002_pa_c21eb834c063",
       "level": 11,
       "difficulty": 11,
@@ -30766,6 +30937,25 @@
       "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/",
       "factKey": "pa.marge.erased.memory"
+    },
+    {
+      "id": "lib_002_pa_e2bb922a99ed",
+      "level": 8,
+      "difficulty": 8,
+      "category": "objects",
+      "libraryCategory": "book3",
+      "text": "During an early meal in Aunt Marge's visit in Prisoner of Azkaban, which object bursts as Harry becomes angry?",
+      "answers": [
+        "A milk jug",
+        "A teapot",
+        "Her wineglass",
+        "A serving bowl"
+      ],
+      "correctIndex": 2,
+      "explanation": "Marge's wineglass breaks while she is insulting Harry.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 2",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa2/",
+      "factKey": "pa.marge.glass.bursts"
     },
     {
       "id": "lib_002_pa_a3af06005d68",
@@ -30958,6 +31148,25 @@
       "factKey": "pa.pettigrew.escape.wand"
     },
     {
+      "id": "lib_002_pa_e114116746db",
+      "level": 11,
+      "difficulty": 11,
+      "category": "history",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, Trelawney predicts that the Dark Lord's servant will break free before what time that night?",
+      "answers": [
+        "Nine o'clock",
+        "Ten o'clock",
+        "Eleven o'clock",
+        "Midnight"
+      ],
+      "correctIndex": 3,
+      "explanation": "The prediction sets a deadline of midnight.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 16",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa16/",
+      "factKey": "pa.prediction.servant.deadline"
+    },
+    {
       "id": "lib_002_pa_a78e258d339f",
       "level": 9,
       "difficulty": 9,
@@ -30996,6 +31205,44 @@
       "factKey": "pa.ron.crocodile.heart"
     },
     {
+      "id": "lib_002_pa_fbb3932c5a0a",
+      "level": 12,
+      "difficulty": 12,
+      "category": "education",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, what must Ron scrub without magic for his detention after challenging Snape in Defence class?",
+      "answers": [
+        "Great Hall plates",
+        "Hospital-wing bedpans",
+        "Dungeon cauldrons",
+        "Trophy-room cups"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ron must clean the hospital-wing bedpans by hand.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 9",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa9/",
+      "factKey": "pa.ron.detention.bedpans"
+    },
+    {
+      "id": "lib_002_pa_85ef2f1aa97a",
+      "level": 10,
+      "difficulty": 10,
+      "category": "creatures",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, whose approval does Ron seek before keeping the tiny owl delivered by Sirius?",
+      "answers": [
+        "Hedwig's",
+        "Errol's",
+        "Fawkes's",
+        "Crookshanks's"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ron checks the new owl with Crookshanks.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 22",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa22/",
+      "factKey": "pa.ron.owl.approval"
+    },
+    {
       "id": "lib_002_pa_312de78bbee5",
       "level": 12,
       "difficulty": 12,
@@ -31013,6 +31260,25 @@
       "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 4",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa4/",
       "factKey": "pa.ron.replacement.wand.length"
+    },
+    {
+      "id": "lib_002_pa_189a65f4c4b6",
+      "level": 8,
+      "difficulty": 8,
+      "category": "characters",
+      "libraryCategory": "book3",
+      "text": "In the Prisoner of Azkaban book, what injury makes Ron struggle to stand in the Shrieking Shack?",
+      "answers": [
+        "A broken leg",
+        "A dislocated shoulder",
+        "A twisted wrist",
+        "A broken collarbone"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ron stands up despite his broken leg.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 17",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa17/",
+      "factKey": "pa.ron.shack.injury"
     },
     {
       "id": "lib_002_pa_1159d2bcea28",
@@ -31051,6 +31317,25 @@
       "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 20",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa20/",
       "factKey": "pa.sirius.home.offer"
+    },
+    {
+      "id": "lib_002_pa_faa52f3a2d50",
+      "level": 13,
+      "difficulty": 13,
+      "category": "education",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, how long must Snape's substitute Defence class essay on werewolves be?",
+      "answers": [
+        "Three rolls of parchment",
+        "Four rolls of parchment",
+        "Two rolls of parchment",
+        "One roll of parchment"
+      ],
+      "correctIndex": 2,
+      "explanation": "Snape requires two rolls of parchment.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 9",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa9/",
+      "factKey": "pa.snape.essay.length"
     },
     {
       "id": "lib_002_pa_c42511a915cf",
@@ -31108,6 +31393,63 @@
       "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 3",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa3/",
       "factKey": "pa.street.explosion.cover"
+    },
+    {
+      "id": "lib_002_pa_6a6851dcd432",
+      "level": 12,
+      "difficulty": 12,
+      "category": "history",
+      "libraryCategory": "book3",
+      "text": "At the end of Prisoner of Azkaban, how many genuine predictions does Dumbledore now credit to Trelawney?",
+      "answers": [
+        "Three",
+        "Four",
+        "Two",
+        "One"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dumbledore says this brings her total to two.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 22",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa22/",
+      "factKey": "pa.trelawney.real.total"
+    },
+    {
+      "id": "lib_002_pa_a33bf908f75c",
+      "level": 7,
+      "difficulty": 7,
+      "category": "creatures",
+      "libraryCategory": "book3",
+      "text": "In Prisoner of Azkaban, who stops the Whomping Willow attacking Harry and Hermione so they can follow Ron?",
+      "answers": [
+        "Hedwig",
+        "Crookshanks",
+        "Lupin",
+        "Hagrid"
+      ],
+      "correctIndex": 1,
+      "explanation": "Crookshanks immobilises the tree, allowing them to enter the tunnel.",
+      "source": "J. K. Rowling: Harry Potter and the Prisoner of Azkaban, chapter 17",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa17/",
+      "factKey": "pa.willow.crookshanks.stops"
+    },
+    {
+      "id": "lib_002_gf_10e3f820aa67",
+      "level": 11,
+      "difficulty": 11,
+      "category": "history",
+      "libraryCategory": "book4",
+      "text": "In the Goblet of Fire book, what does Archie insist on wearing instead of trousers at the World Cup campsite?",
+      "answers": [
+        "A flowered nightgown",
+        "A striped bathing suit",
+        "A velvet dressing gown",
+        "A checked kilt"
+      ],
+      "correctIndex": 0,
+      "explanation": "Archie refuses to exchange his floral nightgown for trousers.",
+      "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 7",
+      "sourceURL": "https://www.hp-lexicon.org/quote/healthy-breeze-round-privates/",
+      "factKey": "gf.archie.campsite.clothes"
     },
     {
       "id": "lib_002_gf_f0abddb2dd8f",
@@ -31184,6 +31526,25 @@
       "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 5",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf5/",
       "factKey": "gf.bill.dragonhide.boots"
+    },
+    {
+      "id": "lib_002_gf_db532a107779",
+      "level": 13,
+      "difficulty": 13,
+      "category": "spells",
+      "libraryCategory": "book4",
+      "text": "In Goblet of Fire, what effect did the cursed hat from Bill's offended pen-friend have?",
+      "answers": [
+        "It made his nose whistle",
+        "It made his ears shrivel",
+        "It made his teeth grow",
+        "It turned his hair blue"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ron recalls that the hat shrivelled Bill's ears.",
+      "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 7",
+      "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf7/",
+      "factKey": "gf.bill.penfriend.hat"
     },
     {
       "id": "lib_002_gf_8297f448aeba",
@@ -31545,6 +31906,25 @@
       "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 9",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf9/",
       "factKey": "gf.hermione.europe.schools.book"
+    },
+    {
+      "id": "lib_002_gf_e078c5e3085f",
+      "level": 12,
+      "difficulty": 12,
+      "category": "objects",
+      "libraryCategory": "book4",
+      "text": "Which book does Hermione give Harry for Christmas in Goblet of Fire?",
+      "answers": [
+        "Quidditch Teams of Britain and Ireland",
+        "Quidditch Through the Ages",
+        "Flying with the Cannons",
+        "The Beaters' Bible"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hermione chooses Quidditch Teams of Britain and Ireland.",
+      "source": "J. K. Rowling: Harry Potter and the Goblet of Fire, chapter 23",
+      "sourceURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+      "factKey": "gf.hermione.quidditch.gift"
     },
     {
       "id": "lib_002_gf_08a20d34c137",
@@ -32174,6 +32554,25 @@
       "factKey": "op.decree.group.three"
     },
     {
+      "id": "lib_002_op_56899c270137",
+      "level": 9,
+      "difficulty": 9,
+      "category": "objects",
+      "libraryCategory": "book5",
+      "text": "In Order of the Phoenix, what homemade Christmas present does Dobby give Harry?",
+      "answers": [
+        "A carved model owl",
+        "A patchwork blanket",
+        "A painted portrait of Harry",
+        "A knitted scarf"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dobby gives Harry an unflattering painted portrait.",
+      "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 23",
+      "sourceURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+      "factKey": "op.dobby.christmas.portrait"
+    },
+    {
       "id": "lib_002_op_283c6c1053bf",
       "level": 8,
       "difficulty": 8,
@@ -32459,6 +32858,25 @@
       "factKey": "op.hagrid.dragon.steak"
     },
     {
+      "id": "lib_002_op_1d8eecfbfb81",
+      "level": 11,
+      "difficulty": 11,
+      "category": "objects",
+      "libraryCategory": "book5",
+      "text": "In Order of the Phoenix, what makes Hagrid's Christmas wallet difficult for Harry to use?",
+      "answers": [
+        "It spits out coins",
+        "It shrinks when opened",
+        "It sticks to his hands",
+        "It has fangs"
+      ],
+      "correctIndex": 3,
+      "explanation": "The wallet's fangs threaten Harry's fingers.",
+      "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 23",
+      "sourceURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+      "factKey": "op.hagrid.wallet.fangs"
+    },
+    {
       "id": "lib_002_op_54e7fa73b5a6",
       "level": 8,
       "difficulty": 8,
@@ -32476,6 +32894,25 @@
       "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 1",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op1/",
       "factKey": "op.harry.flowerbed"
+    },
+    {
+      "id": "lib_002_op_35dda65bccd2",
+      "level": 10,
+      "difficulty": 10,
+      "category": "objects",
+      "libraryCategory": "book5",
+      "text": "What does Hermione's Christmas homework diary do in Order of the Phoenix?",
+      "answers": [
+        "Writes essays automatically",
+        "Marks answers in red",
+        "Erases unfinished assignments",
+        "Speaks reminders to do the work"
+      ],
+      "correctIndex": 3,
+      "explanation": "The diary speaks reminders about completing homework.",
+      "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 23",
+      "sourceURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+      "factKey": "op.hermione.homework.diary"
     },
     {
       "id": "lib_002_op_1244a734a5d0",
@@ -33048,6 +33485,25 @@
       "factKey": "op.snape.soap.bubbles"
     },
     {
+      "id": "lib_002_op_ac0063aa70de",
+      "level": 11,
+      "difficulty": 11,
+      "category": "potions",
+      "libraryCategory": "book5",
+      "text": "In Order of the Phoenix, what unusual behaviour makes Sprout's daffodils unsuitable for Lavender's preferred bouquet?",
+      "answers": [
+        "They honk",
+        "They bite",
+        "They spit sap",
+        "They whistle tunes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lavender prefers ordinary flowers to the honking daffodils.",
+      "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 27",
+      "sourceURL": "https://www.hp-lexicon.org/thing/honking-daffodil/",
+      "factKey": "op.sprout.daffodil.noise"
+    },
+    {
       "id": "lib_002_op_29ccfa2f5699",
       "level": 10,
       "difficulty": 10,
@@ -33065,6 +33521,25 @@
       "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 3",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/op/op3/",
       "factKey": "op.tonks.lawn.competition"
+    },
+    {
+      "id": "lib_002_op_2dd4d02bec7a",
+      "level": 12,
+      "difficulty": 12,
+      "category": "objects",
+      "libraryCategory": "book5",
+      "text": "In Order of the Phoenix, what miniature working object does Tonks give Harry for Christmas?",
+      "answers": [
+        "A Knight Bus",
+        "A Ford Anglia",
+        "A Hogwarts Express",
+        "A Firebolt"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tonks gives him a small working Firebolt model.",
+      "source": "J. K. Rowling: Harry Potter and the Order of the Phoenix, chapter 23",
+      "sourceURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+      "factKey": "op.tonks.miniature.broom"
     },
     {
       "id": "lib_002_op_5dfdcb5d423f",
@@ -34207,6 +34682,25 @@
       "factKey": "hbp.kingscross.warning"
     },
     {
+      "id": "lib_002_hbp_5db3ca1f69d5",
+      "level": 11,
+      "difficulty": 11,
+      "category": "creatures",
+      "libraryCategory": "book6",
+      "text": "In Half-Blood Prince, what unpleasant Christmas present does Kreacher send Harry?",
+      "answers": [
+        "Dead beetles",
+        "Rotten eggs",
+        "Slug slime",
+        "Maggots"
+      ],
+      "correctIndex": 3,
+      "explanation": "Kreacher sends Harry a parcel of maggots.",
+      "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 16",
+      "sourceURL": "https://www.harrypotter.com/features/the-best-and-worst-christmas-gifts-harry-potter-ever-received",
+      "factKey": "hbp.kreacher.christmas.maggots"
+    },
+    {
       "id": "lib_002_hbp_7ee4fbc8ad3c",
       "level": 10,
       "difficulty": 10,
@@ -34224,6 +34718,25 @@
       "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 3",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp3/",
       "factKey": "hbp.kreacher.inheritancetest"
+    },
+    {
+      "id": "lib_002_hbp_4ef81cabce70",
+      "level": 9,
+      "difficulty": 9,
+      "category": "objects",
+      "libraryCategory": "book6",
+      "text": "In Half-Blood Prince, which piece of jewellery does Lavender give Ron for Christmas?",
+      "answers": [
+        "A ruby ring",
+        "A pearl tiepin",
+        "A gold necklace",
+        "A silver bracelet"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lavender gives Ron a gold necklace with an affectionate message.",
+      "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 16",
+      "sourceURL": "https://www.harrypotter.com/features/why-lavender-brown-is-one-of-the-most-underrated-harry-potter-characters",
+      "factKey": "hbp.lavender.christmas.necklace"
     },
     {
       "id": "lib_002_hbp_e6ab07a01dd7",
@@ -34604,6 +35117,25 @@
       "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 4",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp4/",
       "factKey": "hbp.slughorn.flume"
+    },
+    {
+      "id": "lib_002_hbp_6c6035a073e8",
+      "level": 8,
+      "difficulty": 8,
+      "category": "characters",
+      "libraryCategory": "book6",
+      "text": "In the Half-Blood Prince book, Slughorn's large silvery moustache is compared to which animal's?",
+      "answers": [
+        "A walrus's",
+        "A lion's",
+        "A badger's",
+        "A fox's"
+      ],
+      "correctIndex": 0,
+      "explanation": "His drooping moustache is described as walrus-like.",
+      "source": "J. K. Rowling: Harry Potter and the Half-Blood Prince, chapter 4",
+      "sourceURL": "https://www.hp-lexicon.org/character/horace-slughorn/",
+      "factKey": "hbp.slughorn.moustache"
     },
     {
       "id": "lib_002_hbp_7f4b0bcf4898",
@@ -35138,6 +35670,25 @@
       "factKey": "dh.birthday.cake.snitch"
     },
     {
+      "id": "lib_002_dh_b5288057af0d",
+      "level": 11,
+      "difficulty": 11,
+      "category": "objects",
+      "libraryCategory": "book7",
+      "text": "In Deathly Hallows, what enchanted grooming item do Bill and Fleur give Harry for his seventeenth birthday?",
+      "answers": [
+        "A hairbrush",
+        "A comb",
+        "A nail file",
+        "A razor"
+      ],
+      "correctIndex": 3,
+      "explanation": "Their gift is an enchanted razor.",
+      "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 7",
+      "sourceURL": "https://www.harrypotter.com/features/ranked-harry-potters-birthday-presents",
+      "factKey": "dh.birthday.razor"
+    },
+    {
       "id": "lib_002_dh_da1f8d9366ad",
       "level": 13,
       "difficulty": 13,
@@ -35499,6 +36050,25 @@
       "factKey": "dh.harry.three.wands"
     },
     {
+      "id": "lib_002_dh_5d80ae9eff49",
+      "level": 10,
+      "difficulty": 10,
+      "category": "objects",
+      "libraryCategory": "book7",
+      "text": "In Deathly Hallows, which device does Hermione give Harry for his seventeenth birthday?",
+      "answers": [
+        "A Remembrall",
+        "Omnioculars",
+        "A Foe-Glass",
+        "A Sneakoscope"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hermione buys Harry a new Sneakoscope.",
+      "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 7",
+      "sourceURL": "https://www.harrypotter.com/features/ranked-harry-potters-birthday-presents",
+      "factKey": "dh.hermione.birthday.sneakoscope"
+    },
+    {
       "id": "lib_002_dh_739a032d6628",
       "level": 11,
       "difficulty": 11,
@@ -35554,6 +36124,25 @@
       "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 12",
       "sourceURL": "https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh12/",
       "factKey": "dh.kreacher.pie"
+    },
+    {
+      "id": "lib_002_dh_d5442810eb1e",
+      "level": 12,
+      "difficulty": 12,
+      "category": "objects",
+      "libraryCategory": "book7",
+      "text": "According to Lily's letter in Deathly Hallows, what did baby Harry break while riding his toy broomstick?",
+      "answers": [
+        "A plate from Bathilda",
+        "A mirror from Sirius",
+        "A lamp from James",
+        "A vase from Petunia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lily reports that Harry smashed Petunia's vase.",
+      "source": "J. K. Rowling: Harry Potter and the Deathly Hallows, chapter 10",
+      "sourceURL": "https://www.hp-lexicon.org/thing/torn-potter-photograph/",
+      "factKey": "dh.lily.letter.vase"
     },
     {
       "id": "lib_002_dh_e1ddfaf20a1c",
@@ -36865,6 +37454,25 @@
       "source": "City of London: Lights, Camera, Action, Half-Blood Prince opening",
       "sourceURL": "https://www.cityoflondon.gov.uk/assets/Things-to-do/lights-camera-action-walk.pdf",
       "factKey": "movies.millennium.bridge"
+    },
+    {
+      "id": "lib_002_movies_6c0bebbaf291",
+      "level": 12,
+      "difficulty": 12,
+      "category": "films",
+      "libraryCategory": "movies",
+      "text": "Which London street supplied the location for the Ministry's telephone-box entrance in Order of the Phoenix (2007)?",
+      "answers": [
+        "Scotland Place",
+        "Baker Street",
+        "Fleet Street",
+        "Downing Street"
+      ],
+      "correctIndex": 0,
+      "explanation": "The telephone box was a film prop placed on Scotland Place.",
+      "source": "Order of the Phoenix (2007), Ministry arrival; Rick Steves: Harry Potter Filming Locations and Sites",
+      "sourceURL": "https://www.ricksteves.com/watch-read-listen/read/articles/harry-potter-sites",
+      "factKey": "movies.ministry.scotland.location"
     },
     {
       "id": "lib_002_movies_719940447e6c",

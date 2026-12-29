@@ -127,6 +127,12 @@ import GalleonaireCore
         return saved
     }
     @discardableResult func nextStudyQuestion() -> Bool { transact { try $0.nextStudyQuestion() } }
+    @discardableResult func nextStudyQuestion(expected: StudyPosition) -> Bool { transact { try $0.nextStudyQuestion(expected: expected) } }
+    @discardableResult func answerStudy(_ index: Int, expected: StudyPosition) -> Bool {
+        let saved = transact { $0.answerStudy(index, expected: expected) }
+        if saved, study?.feedbackMode == .immediate { feedback.play(study?.wasCorrect == true ? .correct : .incorrect) }
+        return saved
+    }
     @discardableResult func reshuffleStudy() -> Bool { transact { try $0.reshuffleStudy() } }
     @discardableResult func finishStudy() -> Bool { transact { $0.finishStudy() } }
     @discardableResult func answer(_ index: Int, questionID: String) -> Bool {

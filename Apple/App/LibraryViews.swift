@@ -9,6 +9,7 @@ struct LibraryView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var path: [LibraryRoute] = []
     @State private var studying = false
+    @StateObject private var studyFeedback = StudyFeedbackCoordinator()
     @AccessibilityFocusState private var heading: Bool
     let beginClassic: () -> Void
 
@@ -22,7 +23,7 @@ struct LibraryView: View {
     var body: some View {
         NavigationStack(path: $path) {
             Group {
-                if studying { StudyPlayView { studying = false } }
+                if studying { StudyPlayView(feedback: studyFeedback, saveIdentifier: "closeLibrary", saveAndClose: { dismiss() }, done: { studying = false }) }
                 else {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 20) {
@@ -65,7 +66,7 @@ struct LibraryView: View {
                     }
                 }
             }
-            .toolbar { ToolbarItem(placement: .cancellationAction) { closeButton } }
+            .toolbar { if !studying { ToolbarItem(placement: .cancellationAction) { closeButton } } }
         }.foregroundStyle(Palette.text).tint(Palette.gold).preferredColorScheme(.dark)
             .background(Palette.background)
             .alert("Progress Not Saved", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
@@ -154,7 +155,7 @@ private struct StudyBriefingView: View {
             Text("Unlimited Study: \(scope.name)").font(.headline)
                 .accessibilityAddTraits(.isHeader).accessibilityFocused($heading)
             Text(scope.warning).accessibilityIdentifier("studySpoilerNotice")
-            Text(store.settings.enabled(.studyDeferredFeedback) ? "Results at the end: answers are recorded neutrally. Correctness, references and statistics are revealed only when you finish. Save and resume later keeps results hidden." : "Immediate feedback: hear the answer and its source, then move automatically to the next question. There is no time limit to choose an answer. You can pause feedback or save at any time.")
+            Text(store.settings.enabled(.studyDeferredFeedback) ? "Results at the end: answers are recorded neutrally. Correctness, references and statistics are revealed only when you finish. Save and resume later keeps results hidden." : "Immediate feedback: hear the answer and its source, then move automatically to the next question. There is no time limit to choose an answer. Use Save and Close to keep your place, or Finish to see your results.")
             if let existing = store.study {
                 Text("A saved session in \(existing.scope.name) has \(existing.answers.answered) answers. Beginning a fresh session replaces that saved place. The saved session will be finished and its results kept, including any deferred answers.")
             }
@@ -167,13 +168,10 @@ private struct StudyBriefingView: View {
 struct StudyModeView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var store: GameStore
+    @StateObject private var studyFeedback = StudyFeedbackCoordinator()
     var body: some View {
         NavigationStack {
-            StudyPlayView { dismiss() }
-                .toolbar { ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Image(systemName: "xmark").accessibilityHidden(true) }
-                        .accessibilityLabel(store.study == nil ? "Close" : "Save and resume later").accessibilityIdentifier("closeStudy")
-                } }
+            StudyPlayView(feedback: studyFeedback, saveIdentifier: "closeStudy", saveAndClose: { dismiss() }, done: { dismiss() })
         }.tint(Palette.gold).preferredColorScheme(.dark)
             .alert("Progress Not Saved", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
                 Button("OK") { store.errorMessage = nil }

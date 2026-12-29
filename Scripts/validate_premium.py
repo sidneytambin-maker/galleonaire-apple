@@ -5,7 +5,7 @@ import random
 import re
 from pathlib import Path
 from build_library_bank import ROOT, compile_bank
-from premium_questions import approved, candidates, read
+from premium_questions import approved, candidates, read, fingerprint
 
 
 def validate():
@@ -18,6 +18,13 @@ def validate():
     drafted, added = candidates(), approved()
     assert set(decisions) == {r['question']['factKey'] for r in drafted}
     assert len(current) == len(old) + len(added)
+    rescue = read('Reference/study-rescue-question-baseline.json')
+    rescue_keys = set(rescue['newFactKeys'])
+    retained = [q for q in final['questions'] if q['factKey'] not in rescue_keys]
+    assert len(current) == 2000 and len(rescue_keys) == 32
+    assert len(retained) == rescue['count'] == 1968
+    assert fingerprint(retained) == rescue['canonicalHash'], 'Build 73 question data changed'
+    assert rescue_keys <= {q['factKey'] for q in current.values()}
     assert all(re.fullmatch(r'[a-z0-9]+(?:\.[a-z0-9]+)+', r['question']['factKey']) for r in drafted)
     # This limit is conservative: count prompt, correct answer and explanation,
     # including connective text, against each independent researched web source.
@@ -29,6 +36,7 @@ def validate():
     categories = []
     for category in ['book1', 'book2', 'book3', 'book4', 'book5', 'book6', 'book7', 'series', 'movies']:
         pool = [q for q in current.values() if q['libraryCategory'] == category]
+        assert len(pool) >= 200 if category != 'series' else len(pool) == 381
         levels = collections.Counter(q['level'] for q in pool)
         assert all(levels[level] >= 2 for level in range(1, 16))
         categories.append(dict(category=category, before=sum(q['libraryCategory'] == category for q in old.values()),
@@ -54,6 +62,8 @@ def validate():
             row[difficulty] = len(pool)
         coverage.append(row)
     result = dict(baseline=1522, additions=len(added), final=len(current), unchangedBaseline=True,
+                  rescueBaseline=1968, rescueAdditions=32, unchangedBuild73=True,
+                  rescueNewIDs=[q['id'] for q in current.values() if q['factKey'] in rescue_keys],
                   categories=categories, examCoverage=coverage,
                   rejected=[key for key, value in decisions.items() if value['decision'] == 'rejected'],
                   newIDs=[r['question']['id'] for r in added],

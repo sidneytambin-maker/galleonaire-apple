@@ -16,7 +16,7 @@ final class ExamTests: XCTestCase {
         XCTAssertEqual(additions.count, 40)
         XCTAssertEqual(additions.filter { $0.difficulty == .intermediate }.count, 20)
         XCTAssertEqual(additions.filter { $0.difficulty == .expert }.count, 20)
-        XCTAssertEqual(classic.questions.count, 1968)
+        XCTAssertEqual(classic.questions.count, 2000)
         for item in additions {
             XCTAssertEqual(classic.question(item.question.id), item.question)
             XCTAssertTrue((item.difficulty == .expert ? 14...15 : 7...10).contains(item.question.level))
@@ -28,8 +28,8 @@ final class ExamTests: XCTestCase {
         let classic = try QuestionBank.bundled()
         let additions = bank.items.filter { $0.question.id.hasPrefix("ex_n24_") }
         XCTAssertEqual(additions.count, 196)
-        XCTAssertEqual(classic.questions.count, 1968)
-        XCTAssertEqual(Set(classic.questions.map(\.id)).count, 1968)
+        XCTAssertEqual(classic.questions.count, 2000)
+        XCTAssertEqual(Set(classic.questions.map(\.id)).count, 2000)
         for item in additions {
             XCTAssertEqual(classic.question(item.question.id), item.question)
             XCTAssertNotNil(item.question.sourceURL)

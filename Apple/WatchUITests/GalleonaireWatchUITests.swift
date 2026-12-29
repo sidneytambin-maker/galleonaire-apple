@@ -83,7 +83,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         XCTAssertEqual(element("studyQuestion").label, saved)
         tap(element("finishStudy"))
         XCTAssertTrue(element("studyResult").label.contains("1 correct. 0 incorrect. 100 percent accuracy."))
-        XCTAssertTrue(element("studyResult").label.contains("Unique questions attempted: 1 of 1,968"))
+        XCTAssertTrue(element("studyResult").label.contains("Unique questions attempted: 1 of \(bank.questions.count.formatted())"))
         capture("study-deferred-finished-results")
 
         app.terminate()
@@ -99,14 +99,98 @@ final class GalleonaireWatchUITests: XCTestCase {
         tap(element("reshuffleStudy"))
         XCTAssertTrue(element("studyAnswer0").waitForExistence(timeout: 5))
         XCTAssertNotEqual(element("studyQuestion").label, last)
-        XCTAssertTrue(element("studyQuestion").label.hasPrefix("Question 1 of 200."))
+        XCTAssertTrue(element("studyQuestion").label.hasPrefix("Question 1 of \(bank.questions.filter { $0.libraryCategory == .book6 }.count)."))
         tap(element("finishStudy"))
-        XCTAssertTrue(element("studyResult").label.contains("200 correct. 0 incorrect."))
+        XCTAssertTrue(element("studyResult").label.contains("\(bank.questions.filter { $0.libraryCategory == .book6 }.count) correct. 0 incorrect."))
     }
 
     private func startClassic() {
         tap(element("directClassic"))
     }
+    func testSustainedStudySpeechSettingsAndRecovery() throws {
+        // This exercises real AVSpeechSynthesizer callbacks, NOT physical VoiceOver.
+        app.terminate()
+        app.launchArguments = ["--ui-testing", "--reset-test-game", "--study-speech-driver"]
+        app.launch()
+        let bank = try QuestionBank.bundled()
+        let runs: [(String, Bool, Int)] = [("book3", false, 6), ("all", true, 4), ("movies", false, 2), ("series", true, 2)]
+        for (scope, deferred, count) in runs {
+            tap(app.buttons["tab-settings"])
+            let preference = element(deferred ? "studyFeedback-deferred" : "studyFeedback-immediate")
+            tap(preference)
+            XCTAssertTrue(preference.isSelected)
+            app.terminate(); app.launchArguments = ["--ui-testing", "--study-speech-driver"]; app.launch()
+            tap(app.buttons["tab-settings"])
+            XCTAssertTrue(element(deferred ? "studyFeedback-deferred" : "studyFeedback-immediate").isSelected, "Global preference must persist through restart")
+            tap(app.buttons["tab-game"])
+            tap(element("newGame")); tap(element(scope == "all" ? "studyAll" : "category-" + scope)); tap(element("chooseStudy")); tap(element("beginStudy"))
+            XCTAssertTrue(element("studyQuestion").waitForExistence(timeout: 10))
+            recordStudyControls("question-" + scope)
+            var seen = Set<String>()
+            for index in 0..<count {
+                let heading = element("studyQuestion").label
+                XCTAssertTrue(heading.hasPrefix("Question \(index + 1) of "))
+                XCTAssertTrue(seen.insert(heading).inserted)
+                let question = try XCTUnwrap(bank.questions.first { heading.hasSuffix($0.text) })
+                let wantCorrect = index % 2 == 0
+                let answer = try XCTUnwrap((0..<4).first { candidate in
+                    (app.buttons["studyAnswer\(candidate)"].label == question.answers[question.correctIndex]) == wantCorrect
+                })
+                if index == 0 {
+                    reveal(element("studyAnswer\(answer)")); element("studyAnswer\(answer)").doubleTap()
+                } else { tap(element("studyAnswer\(answer)")) }
+                // Every transition is automatic. There is no Next fallback in this test.
+                XCTAssertFalse(app.buttons["Next Question"].exists)
+                if index == 0 {
+                    recordStudyControls("feedback-" + scope)
+                    capture("study-repair-" + scope + (deferred ? "-neutral" : "-feedback"))
+                    if element("studyFeedback").exists && deferred { XCTAssertEqual(element("studyFeedback").label, "Answer recorded.") }
+                }
+                if index == 2 {
+                    // Exit during feedback, then resume the same saved session.
+                    tap(element("closeLibrary"))
+                    app.terminate(); app.launchArguments = ["--ui-testing", "--study-speech-driver"]; app.launch()
+                    tap(element("resumeStudy"))
+                }
+                let next = NSPredicate { [unowned self] _, _ in
+                    self.element("studyQuestion").label.hasPrefix("Question \(index + 2) of ") && !self.element("studyFeedback").exists
+                }
+                expectation(for: next, evaluatedWith: nil)
+                waitForExpectations(timeout: 90)
+                XCTAssertTrue(element("studyProgress").label.hasPrefix("\(index + 1) answered"), "Answer and statistics must be recorded exactly once")
+                if deferred {
+                    XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "percent accuracy")).firstMatch.exists)
+                    XCTAssertFalse(app.staticTexts["Correct"].exists)
+                    XCTAssertFalse(app.staticTexts["Incorrect"].exists)
+                }
+            }
+            tap(element("finishStudy"))
+            XCTAssertTrue(element("studyResult").waitForExistence(timeout: 10))
+            XCTAssertTrue(element("studyResult").label.contains("\(count / 2) correct. \(count / 2) incorrect. 50 percent accuracy."))
+            capture("study-repair-" + scope + "-results")
+            tap(element("studyMissedReview"))
+            XCTAssertTrue(element("studyReviewFilter").waitForExistence(timeout: 5))
+            tap(app.buttons["Done"])
+            // Fresh Library route returns to its category menu; resumed route closes.
+            if element("closeLibrary").exists { tap(element("closeLibrary")) }
+        }
+    }
+
+    private func recordStudyControls(_ state: String) {
+        for index in 0..<4 { XCTAssertEqual(app.buttons.matching(identifier: "studyAnswer\(index)").count, 1) }
+        XCTAssertEqual(app.buttons.matching(identifier: "finishStudy").count, 1)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "Save and Close")).count, 1)
+        XCTAssertFalse(element("studyPause").exists)
+        XCTAssertFalse(app.buttons["Next Question"].exists)
+        XCTAssertFalse(app.buttons["Continue"].exists)
+        let inventory = app.buttons.allElementsBoundByIndex.map {
+            "id=\($0.identifier) label=\($0.label) value=\(String(describing: $0.value)) hittable=\($0.isHittable)"
+        }.joined(separator: "\n")
+        let attachment = XCTAttachment(string: inventory + "\n\n" + app.debugDescription)
+        attachment.name = "study-control-inventory-" + state
+        attachment.lifetime = .keepAlways; add(attachment)
+    }
+
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
     @discardableResult private func reveal(_ element: XCUIElement) -> Bool {
         _ = element.waitForExistence(timeout: 2)

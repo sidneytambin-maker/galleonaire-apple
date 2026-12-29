@@ -13,7 +13,7 @@ on:
       verified_run:
         description: Successful signed release workflow ID
         type: string
-        default: '52548900726'
+        default: ''
 permissions:
   contents: read
   actions: write
@@ -34,12 +34,21 @@ jobs:
         id: ready
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_RUN_ID: ${{ inputs.verified_run || '52548900726' }}
+          RELEASE_RUN_ID: ${{ inputs.verified_run }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess
-          run = json.loads(subprocess.check_output(['gh', 'api', 'repos/' + os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' + os.environ['RELEASE_RUN_ID']]))
-          ready = run['conclusion'] == 'success'
+          base = 'repos/' + os.environ['GITHUB_REPOSITORY'] + '/actions/'
+          selected = os.environ.get('RELEASE_RUN_ID')
+          if selected:
+              run = json.loads(subprocess.check_output(['gh', 'api', base + 'runs/' + selected]))
+          else:
+              runs = json.loads(subprocess.check_output(['gh', 'api', base + 'workflows/testflight.yml/runs?branch=main&per_page=1']))['workflow_runs']
+              run = runs[0] if runs else {}
+          # Build 73 failed owner acceptance and is explicitly held. Never revive it.
+          ready = run.get('conclusion') == 'success' and run.get('run_number', 0) > 73
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              env.write('RELEASE_RUN_ID=' + str(run.get('id', '')) + '\n')
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('ready=' + str(ready).lower() + '\n')
           print('Validated release ready for a read-only Apple check.' if ready else 'Release not complete; no Apple changes or retries performed.')
@@ -54,7 +63,6 @@ jobs:
         if: steps.ready.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_RUN_ID: ${{ inputs.verified_run || '52548900726' }}
           APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
@@ -63,7 +71,6 @@ jobs:
         if: steps.ready.outputs.ready == 'true' && github.event_name != 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_RUN_ID: ${{ inputs.verified_run || '52548900726' }}
         run: python3 Scripts/verify_uploaded_library.py --verified-run "$RELEASE_RUN_ID"
       - name: Stop monitoring after verified group availability
         if: steps.ready.outputs.ready == 'true'
