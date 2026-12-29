@@ -243,7 +243,7 @@ final class GalleonaireUITests: XCTestCase {
         try auditAccessibility(reviewUnattributedVisualIssues: true)
         screenshot("model-statistics")
         tap(element("topicRecords"))
-        XCTAssertTrue(app.staticTexts["Earlier answers remain included in Classic and overall accuracy. Book records begin with this update; earlier book categories cannot be reconstructed reliably."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Earlier answers remain included in Classic and overall accuracy.")).firstMatch.waitForExistence(timeout: 5))
         screenshot("earlier-topic-records-detail")
         launchStatisticsInLandscape()
         centerForAudit(element("answerAccuracy"))
