@@ -133,7 +133,9 @@ final class GalleonaireUITests: XCTestCase {
             let preference = element(deferred ? "studyFeedback-deferred" : "studyFeedback-immediate")
             tap(preference)
             XCTAssertTrue(preference.isSelected)
-            app.terminate(); app.launchArguments = ["--ui-testing", "--study-speech-driver"]; app.launch()
+            app.terminate(); app.launchArguments = ["--ui-testing", "--study-speech-driver"]
+            if scope == "movies" { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
+            app.launch()
             tap(app.buttons.matching(NSPredicate(format: "label == %@", "Settings")).firstMatch)
             XCTAssertTrue(element(deferred ? "studyFeedback-deferred" : "studyFeedback-immediate").isSelected, "Global preference must persist through restart")
             tap(app.buttons.matching(NSPredicate(format: "label == %@", "Game")).firstMatch)

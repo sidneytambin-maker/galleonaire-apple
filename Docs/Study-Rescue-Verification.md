@@ -17,7 +17,7 @@ One portable transition machine owns the current session, cycle, question and pl
 
 One native speech adapter uses AVSpeechUtterance object identity and completion on iPhone/iPad and Watch. Assistive-technology speech preferences are requested. Question speech remains native VoiceOver focus. Non-VoiceOver presentation uses a cancellable reading allowance; it is not used to guess VoiceOver speech duration. This design still requires actual device confirmation of coexistence with VoiceOver and interruptions.
 
-The redesigned shared screen retains four answer controls through feedback, with a gold/green question card, stable labels, neutral progress and visible text/icon correctness. One focus request is issued per question transition. Save and Close stops callbacks and preserves progress; Finish commits once and opens the summary and complete answer review. Deferred play shows no correctness or live correctness statistics. Settings uses two labelled native choices and retains the saved session's original preference. Reduced Motion uses static feedback.
+The redesigned shared screen retains four answer controls through feedback, with a gold/green question card, stable labels, neutral progress and visible text/icon correctness. One focus request is issued per question transition. Save and Close stops callbacks and preserves progress; Finish commits once and opens the summary and complete answer review. Deferred play shows no correctness or live correctness statistics. Settings uses two labelled native choices and retains the saved session's original preference. Reduced Motion uses static feedback. Rules and briefing use the same Save and Close wording; obsolete pause/replay instructions have been removed.
 
 ## Study control inventory
 
@@ -60,7 +60,7 @@ All additions enter the single gameplay library and their eligible exam pools. T
 | Question count and preservation | Deterministic validation passed: exactly 2,000; 32 additions; all 1,968 existing records unchanged; all nine ladders and 20 exams constructible |
 | Release/persistence safeguards | 106 Python tests passed on Windows after integration |
 | Sustained native experience | Added real speech-driver test through Settings and category entry: 20 consecutive iPhone Immediate answers, deferred run, Movies/Whole Series, exit during feedback, relaunch/resume, background, exact totals and review. Pending native execution |
-| Native focus/control order and visual layout | Per-transition logs, full button inventories and screenshots configured. Pending native execution and inspection |
+| Native focus/control order and visual layout | Per-transition logs, full button inventories and screenshots configured. Static Study foreground/background contrast ranges from 8.59:1 to 15.69:1; native rendering and swipe order remain pending. The sustained Movies run requests the largest accessibility text size on iPhone/iPad |
 | Actual physical VoiceOver | Not available in this environment. Sidney's build 73 test remains failed; corrected candidate is not fully accepted until physical-device confirmation |
 | Classic/exams/statistics | Existing regression suite retained; native integration pending |
 | Signed candidate / distribution | Pending native gates, signing, upload and private owner package. Version 1.2.1 requested; no build availability claimed |

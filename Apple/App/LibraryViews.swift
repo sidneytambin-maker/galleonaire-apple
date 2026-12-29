@@ -75,7 +75,7 @@ struct LibraryView: View {
     }
     private var closeButton: some View {
         Button { dismiss() } label: { Image(systemName: "xmark").accessibilityHidden(true) }
-            .accessibilityLabel(studying && store.study != nil ? "Save and resume later" : "Close Book and Film Quizzes")
+            .accessibilityLabel("Close Book and Film Quizzes")
             .accessibilityIdentifier("closeLibrary")
     }
     private func count(_ category: LibraryCategory) -> Int {
@@ -155,7 +155,7 @@ private struct StudyBriefingView: View {
             Text("Unlimited Study: \(scope.name)").font(.headline)
                 .accessibilityAddTraits(.isHeader).accessibilityFocused($heading)
             Text(scope.warning).accessibilityIdentifier("studySpoilerNotice")
-            Text(store.settings.enabled(.studyDeferredFeedback) ? "Results at the end: answers are recorded neutrally. Correctness, references and statistics are revealed only when you finish. Save and resume later keeps results hidden." : "Immediate feedback: hear the answer and its source, then move automatically to the next question. There is no time limit to choose an answer. Use Save and Close to keep your place, or Finish to see your results.")
+            Text(store.settings.enabled(.studyDeferredFeedback) ? "Results at the end: answers are recorded neutrally. Correctness, references and statistics are revealed only when you finish. Save and Close keeps results hidden." : "Immediate feedback: hear the answer and its source, then move automatically to the next question. There is no time limit to choose an answer. Use Save and Close to keep your place, or Finish to see your results.")
             if let existing = store.study {
                 Text("A saved session in \(existing.scope.name) has \(existing.answers.answered) answers. Beginning a fresh session replaces that saved place. The saved session will be finished and its results kept, including any deferred answers.")
             }

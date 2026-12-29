@@ -208,6 +208,42 @@ def completed_job_log(job):
                                     "--allow-escape-sequences"], text=True)
 
 
+CORE_COUNT_TEST = "GameEngineTests.testReviewedBankHas1000ValidQuestionsBalancedAcrossLevels"
+CORE_COUNT_PATH = "Apple/Tests/GalleonaireCoreTests/GameEngineTests.swift"
+
+
+def count_only_core_correction(paths, previous, current, log):
+    """Narrow evidence gate for the 1968 -> 2000 expectation correction only."""
+    old, new = "XCTAssertEqual(additions.count, 968)", "XCTAssertEqual(additions.count, 1000)"
+    if paths != [CORE_COUNT_PATH] or previous.count(old) != 1 or current != previous.replace(old, new):
+        return False
+    failed = set(re.findall(r"Test Case '([^']+)' failed", log))
+    passed = set(re.findall(r"Test Case '([^']+)' passed", log))
+    return failed == {CORE_COUNT_TEST} and len(passed) == 79 and not (failed & passed) and bool(
+        re.search(r"Executed 80 tests, with 1 failure \(0 unexpected\)", log))
+
+
+def verified_core_count_followup():
+    request = json.loads((ROOT / "Docs/Release-Request.json").read_text())
+    baseline = request.get("coreCountFollowupRun")
+    if not isinstance(baseline, int):
+        return None
+    run = api(f"actions/runs/{baseline}")
+    jobs = api(f"actions/runs/{baseline}/jobs?per_page=100")["jobs"]
+    tree = git("rev-parse", run["head_sha"] + ":Apple")
+    job = eligible(run, jobs, "unit", 0, 1, tree, tree, datetime.now(timezone.utc), allow_partial=True)
+    if not job or job["conclusion"] != "failure":
+        return None
+    paths = git("diff", "--name-only", run["head_sha"], "HEAD", "--", "Apple/Sources", "Apple/Tests", "Apple/Package.swift").splitlines()
+    previous = git("show", run["head_sha"] + ":" + CORE_COUNT_PATH)
+    current = git("show", "HEAD:" + CORE_COUNT_PATH)
+    if not count_only_core_correction(paths, previous, current, completed_job_log(job["id"])):
+        return None
+    return {"sourceRun": baseline, "sourceCommit": run["head_sha"], "sourceJob": job["id"],
+            "unchangedCoreAndResources": True, "retainedPassedTests": 79,
+            "recheckedTests": [CORE_COUNT_TEST], "totalTests": 80}
+
+
 def reused_focused_tests(stage, target, tests, device):
     source = baseline_context(stage, 0, 1, allow_partial=True)
     if not source:

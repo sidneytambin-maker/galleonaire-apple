@@ -3,6 +3,7 @@
   "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 22,
-  "ownerSideBySideAfterValidation": true
+  "revision": 23,
+  "ownerSideBySideAfterValidation": true,
+  "coreCountFollowupRun": 52566057325
 }

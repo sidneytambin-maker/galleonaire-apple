@@ -252,9 +252,9 @@ struct RulesView: View {
             }
             Section("Unlimited Study Mode") {
                 Text("Choose Book and Film Quizzes, select a bank, then Unlimited Study. All Questions combines all nine banks and carries a series-wide spoiler warning. Whole Series contains only the questions assigned to broader series knowledge.")
-                Text("There is no timer and no game over. Immediate feedback tells you whether your answer was correct and gives a source reference. The next question appears automatically after feedback finishes. Pause automatic advance if you need more time; replay feedback when ready to continue.")
+                Text("There is no timer and no game over. Immediate feedback tells you whether your answer was correct and gives a source reference. The next question appears automatically after feedback finishes. Use Save and Close to keep your place, or Finish to see your results and answer review.")
                 Text("In Settings, Study Mode answer feedback also offers Results at the end. That option records answers neutrally and keeps correctness and scores hidden until you finish. Each session keeps the preference with which it began.")
-                Text("Questions do not repeat until you have completed the selected bank. You can then choose Reshuffle and continue or Finish and view results. Save and resume later keeps your place without ending the session. Beginning a fresh session finishes the saved session first and preserves its answers and achievements.")
+                Text("Questions do not repeat until you have completed the selected bank. You can then choose Reshuffle and continue or Finish and view results. Save and Close keeps your place without ending the session. Beginning a fresh session finishes the saved session first and preserves its answers and achievements.")
             }
             Section("Prizes") {
                 Text("Complete question 5 to guarantee 1,000 galleons; complete question 10 to guarantee 32,000. An incorrect answer ends the game with your guaranteed prize. Walk Away keeps your current winnings.")
