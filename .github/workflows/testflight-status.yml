@@ -8,7 +8,7 @@ on:
       verified_run:
         description: Successful signed release workflow ID
         type: string
-        default: '42338212510'
+        default: '52455568794'
 permissions:
   contents: read
   actions: read
@@ -28,14 +28,21 @@ jobs:
       - name: Read exact build processing, review and group availability
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_RUN_ID: ${{ inputs.verified_run || '42338212510' }}
+          RELEASE_RUN_ID: ${{ inputs.verified_run || '52455568794' }}
           APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: python3 Scripts/read_testflight_status.py --verified-run "$RELEASE_RUN_ID"
+      - name: Verify the uploaded classified library on the cloud runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN_ID: ${{ inputs.verified_run || '52455568794' }}
+        run: python3 Scripts/verify_uploaded_library.py --verified-run "$RELEASE_RUN_ID"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: testflight-read-only-status
-          path: Artifacts/testflight-read-only-status.json
+          path: |
+            Artifacts/testflight-read-only-status.json
+            Artifacts/uploaded-library-verification.json
           retention-days: 3
