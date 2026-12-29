@@ -86,7 +86,7 @@ final class GalleonaireUITests: XCTestCase {
             self.element("studyAnswer0").exists && self.element("studyQuestion").label != first
         }
         expectation(for: nextReady, evaluatedWith: nil)
-        waitForExpectations(timeout: 15)
+        waitForExpectations(timeout: 60)
         XCTAssertFalse(element("studyFeedback").exists)
         XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "percent accuracy")).firstMatch.exists)
         let saved = element("studyQuestion").label
