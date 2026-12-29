@@ -7,6 +7,7 @@ struct StatisticsView: View {
     private var stats: GameStatistics { store.engine?.archive.statistics ?? GameStatistics() }
     private var progress: PlayerProgress { store.progress }
     @State private var selectedCategory: LibraryCategory?
+    @State private var showingTopicRecords = false
     @AccessibilityFocusState private var heading: Bool
     var body: some View {
         NavigationStack {
@@ -75,31 +76,18 @@ struct StatisticsView: View {
                         summary("Earlier Classic answers", "\(stats.answers.answered - classified) answers included in totals. Books not recorded.")
                     }
                 }.listRowBackground(Palette.panel)
-                NavigationLink("Earlier Topic Records and Subject Breakdown") {
-                    List {
-                        Text("Earlier answers remain included in Classic and overall accuracy. Book records begin with this update; earlier book categories cannot be reconstructed reliably.")
-                            .font(.caption).fixedSize(horizontal: false, vertical: true)
-                Section("Earlier topics and subjects") {
-                    let topics = TopicPerformance.grouped(stats.categories)
-                    ForEach(ExamSubject.allCases) { subject in
-                        accuracy(subject.name, record: topics.subjects[subject, default: AnswerRecord()])
-                    }
-                    if !topics.earlier.isEmpty {
-                        NavigationLink {
-                            TabContent(title: "Earlier Topic Records") {
-                                Text("These older topic labels cannot be assigned reliably to one reviewed subject. Every answer remains included in your overall Classic accuracy.")
-                                ForEach(topics.earlier.keys.sorted(), id: \.self) { key in
-                                    accuracy(key, record: topics.earlier[key]!).accessibilityIdentifier("earlierTopic-\(key)")
-                                }
-                            }
-                        } label: {
-                            let total = topics.earlier.values.reduce(into: AnswerRecord()) { $0.answered += $1.answered; $0.correct += $1.correct }
-                            accuracy("Earlier topic records", record: total)
-                        }.accessibilityIdentifier("earlierTopics")
-                    }
-                }.listRowBackground(Palette.panel)
-                    }.examStyle().navigationTitle("Topic Records")
-                }.listRowBackground(Palette.panel).accessibilityIdentifier("topicRecords")
+                Button { showingTopicRecords = true } label: {
+                    HStack(spacing: 12) {
+                        Text("Topic records").font(.headline)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Image(systemName: "chevron.forward").font(.body.bold())
+                            .foregroundStyle(Palette.gold).accessibilityHidden(true)
+                    }.padding(.vertical, 6).contentShape(Rectangle())
+                }.buttonStyle(.plain)
+                    .accessibilityLabel("Earlier topic records and subject breakdown")
+                    .accessibilityHint("Opens earlier topics and reviewed subjects")
+                    .listRowBackground(Palette.panel).accessibilityIdentifier("topicRecords")
                 Section("Exam results") {
                     Text("Best results on this device. Exam marks are separate from Classic records.").font(.caption)
                     ForEach(ExamSubject.allCases) { subject in
@@ -119,6 +107,7 @@ struct StatisticsView: View {
                     }
                 }.listRowBackground(Palette.panel)
             }.examStyle().onAppear { heading = true }
+                .navigationDestination(isPresented: $showingTopicRecords) { topicRecords }
                 .navigationDestination(item: $selectedCategory) { category in
                     TabContent(title: category.name) {
                         accuracy("Classic", record: progress.classic.categories[category, default: AnswerRecord()])
@@ -126,6 +115,31 @@ struct StatisticsView: View {
                     }
                 }
         }
+    }
+    private var topicRecords: some View {
+        List {
+            Text("Earlier answers remain included in Classic and overall accuracy. Book records begin with this update; earlier book categories cannot be reconstructed reliably.")
+                .font(.caption).fixedSize(horizontal: false, vertical: true)
+            Section("Earlier topics and subjects") {
+                let topics = TopicPerformance.grouped(stats.categories)
+                ForEach(ExamSubject.allCases) { subject in
+                    accuracy(subject.name, record: topics.subjects[subject, default: AnswerRecord()])
+                }
+                if !topics.earlier.isEmpty {
+                    NavigationLink {
+                        TabContent(title: "Earlier Topic Records") {
+                            Text("These older topic labels cannot be assigned reliably to one reviewed subject. Every answer remains included in your overall Classic accuracy.")
+                            ForEach(topics.earlier.keys.sorted(), id: \.self) { key in
+                                accuracy(key, record: topics.earlier[key]!).accessibilityIdentifier("earlierTopic-\(key)")
+                            }
+                        }
+                    } label: {
+                        let total = topics.earlier.values.reduce(into: AnswerRecord()) { $0.answered += $1.answered; $0.correct += $1.correct }
+                        accuracy("Earlier topic records", record: total)
+                    }.accessibilityIdentifier("earlierTopics")
+                }
+            }.listRowBackground(Palette.panel)
+        }.examStyle().navigationTitle("Topic Records")
     }
     private func dayCount(_ count: Int) -> String { "\(count) \(count == 1 ? "day" : "days")" }
     private func accuracySummary(_ name: String, record: AnswerRecord) -> String {

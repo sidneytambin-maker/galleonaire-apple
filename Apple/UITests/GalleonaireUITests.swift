@@ -125,34 +125,10 @@ final class GalleonaireUITests: XCTestCase {
         let frame = element.frame, viewport = app.frame
         return !frame.isEmpty && frame.height < viewport.height && viewport.intersects(frame) && !viewport.contains(frame)
     }
-    private func reviewedSimulatorClippingDiagnostic(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
-        // Run 63's full display capture and AX tree were reviewed together.
-        // iOS 27.2 reports a nil-element clipping diagnostic at these completely
-        // visible labels. Keep this exception limited to that exact fixture,
-        // runtime, orientation and screen; attributed/other findings still fail.
-        let os = ProcessInfo.processInfo.operatingSystemVersion
-        guard issue.auditType == .textClipped, issue.element == nil,
-              os.majorVersion == 27, os.minorVersion == 2,
-              app.launchArguments.contains("UICTContentSizeCategoryAccessibilityXXXL"),
-              app.frame.height > app.frame.width else { return false }
-        let records = element("topicRecords")
-        guard records.exists, records.label == "Earlier Topic Records and Subject Breakdown" else { return false }
-        let texts = [app.staticTexts["Earlier Classic answers"],
-                     app.staticTexts["100 answers included in totals. Books not recorded."],
-                     records.staticTexts["Earlier Topic Records and Subject Breakdown"]]
-        var visible = app.frame.insetBy(dx: 4, dy: 62)
-        let tabBar = app.tabBars.firstMatch
-        if tabBar.exists { visible.size.height = tabBar.frame.minY - 8 - visible.minY }
-        guard texts.allSatisfy({ $0.exists && !$0.frame.isEmpty && visible.contains($0.frame) }) else { return false }
-        screenshot("reviewed-unattributed-ios27-clipping-diagnostic")
-        print("REVIEWED AUDIT LIMITATION: iOS 27.2 nil-element textClipped diagnostic at fully visible legacy/topic labels; run 63 screenshots and AX geometry manually reviewed. Other clipping checks remain active.")
-        return true
-    }
     private func auditAccessibility() throws {
         var clippedLabels = Set<String>()
         try app.performAccessibilityAudit(for: [.sufficientElementDescription, .contrast, .textClipped]) { issue in
             print("Accessibility audit: \(issue.detailedDescription). Element: \(issue.element?.debugDescription ?? "unavailable")")
-            if self.reviewedSimulatorClippingDiagnostic(issue) { return true }
             if self.clippedContrast(issue), let element = issue.element, !element.label.isEmpty {
                 clippedLabels.insert(element.label)
                 return true
@@ -254,6 +230,9 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(element("answerAccuracy").label.contains("73 correct out of 100 answered"))
         try auditAccessibility()
         screenshot("model-statistics")
+        tap(element("topicRecords"))
+        XCTAssertTrue(app.staticTexts["Earlier answers remain included in Classic and overall accuracy. Book records begin with this update; earlier book categories cannot be reconstructed reliably."].waitForExistence(timeout: 5))
+        screenshot("earlier-topic-records-detail")
         launchStatisticsInLandscape()
         centerForAudit(element("answerAccuracy"))
         try auditAccessibility()
