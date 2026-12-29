@@ -9,6 +9,13 @@ from reuse_validation import eligible, reviewed_test_changes, parse_model_report
 
 
 class ReuseValidationTests(unittest.TestCase):
+    def test_stage_corrections_do_not_change_other_stage_evidence(self):
+        request = {"verifiedTestHarnessCorrections": ["phone-change"],
+                   "verifiedTestHarnessCorrectionsByStage": {"watch": ["watch-change"]}}
+        self.assertEqual(reuse_validation.test_corrections(request, "watch"), ["watch-change"])
+        self.assertEqual(reuse_validation.test_corrections(request, "phone"), ["phone-change"])
+        self.assertEqual(reuse_validation.test_corrections({}, "phone"), [])
+
     def test_device_evidence_cannot_cross_from_tablet_to_failed_phone(self):
         log = ("Starting iphone-ui-tests\nTest Case '-[Tests.Tests study]' failed\nStarting iphone-summary\n"
                "Starting ipad-ui-tests\nTest Case '-[Tests.Tests study]' passed\nStarting ipad-summary\n")

@@ -3,10 +3,10 @@
   "version": "1.1.0",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 11,
+  "revision": 12,
   "reuseValidationRuns": {
     "unit": 52354368037,
-    "phone": 52416740610,
+    "phone": 52425466214,
     "watch": 52416740610
   },
   "statisticsFollowupRun": 52354368037,
@@ -19,14 +19,23 @@
     {
       "path": "Apple/UITests/GalleonaireUITests.swift",
       "baselineBlob": "c05cf68419957c0890fd665b5e78a94a9900dea9",
-      "currentBlob": "354edc481ebe89e7e740b2dc96974f4911289dd2"
+      "currentBlob": "307312d0a8246e85b3ade44f8cb2512adb424c10"
     }
   ],
   "verifiedTestHarnessCorrections": [
     {
       "path": "Apple/UITests/GalleonaireUITests.swift",
-      "baselineBlob": "fbff693b1f8da45c5ce010703d69ecc8e76d6461",
-      "currentBlob": "354edc481ebe89e7e740b2dc96974f4911289dd2"
+      "baselineBlob": "354edc481ebe89e7e740b2dc96974f4911289dd2",
+      "currentBlob": "307312d0a8246e85b3ade44f8cb2512adb424c10"
     }
-  ]
+  ],
+  "verifiedTestHarnessCorrectionsByStage": {
+    "watch": [
+      {
+        "path": "Apple/UITests/GalleonaireUITests.swift",
+        "baselineBlob": "fbff693b1f8da45c5ce010703d69ecc8e76d6461",
+        "currentBlob": "307312d0a8246e85b3ade44f8cb2512adb424c10"
+      }
+    ]
+  }
 }

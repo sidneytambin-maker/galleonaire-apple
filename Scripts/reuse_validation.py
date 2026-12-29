@@ -51,6 +51,10 @@ def baseline_run(request, stage):
     return request.get("reuseValidationRuns", {}).get(stage, request.get("reuseValidationRun"))
 
 
+def test_corrections(request, stage):
+    return request.get("verifiedTestHarnessCorrectionsByStage", {}).get(stage, request.get("verifiedTestHarnessCorrections", []))
+
+
 @lru_cache(maxsize=None)
 def baseline_context(stage, shard, shards, allow_partial=False):
     request = json.loads((ROOT / "Docs/Release-Request.json").read_text())
@@ -66,7 +70,7 @@ def baseline_context(stage, shard, shards, allow_partial=False):
     baseline_tree = git("rev-parse", run["head_sha"] + ":Apple")
     scope = ["Apple/Sources", "Apple/Tests", "Apple/Package.swift"] if stage == "unit" else ["Apple"]
     paths = git("diff", "--name-only", run["head_sha"], "HEAD", "--", *scope).splitlines()
-    corrections = request.get("verifiedTestHarnessCorrections", [])
+    corrections = test_corrections(request, stage)
     if any(path not in {item["path"] for item in corrections} for path in paths):
         return False
     changes = {path: (git("rev-parse", run["head_sha"] + ":" + path), git("rev-parse", "HEAD:" + path)) for path in paths}

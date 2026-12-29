@@ -159,9 +159,13 @@ if __name__ == "__main__":
     # the same phone-stage proof; it must not depend on a second network fetch.
     followups = {}
     if args.focused:
-        from reuse_validation import verified_statistics_followup
+        from reuse_validation import verified_statistics_followup, baseline_context
         followups = {stage: verified_statistics_followup(stage) for stage in ("phone", "watch")
                      if args.stage in ("all", stage)}
+        # XcodeGen creates untracked Config plists. Verify and cache immutable
+        # source evidence while the checkout is still clean, before generation.
+        for stage in followups:
+            baseline_context(stage, 0, 1, allow_partial=True)
     run("generate-project", ["xcodegen", "generate", "--spec", "Apple/project.yml", "--project", "Apple"])
     base = ["xcodebuild", "-project", "Apple/Galleonaire.xcodeproj", "CODE_SIGNING_ALLOWED=NO"]
     failures = []
