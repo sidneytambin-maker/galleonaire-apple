@@ -1,5 +1,10 @@
 name: Read TestFlight Status
 on:
+  workflow_run:
+    workflows: [Distribute Verified Release]
+    types: [completed]
+  schedule:
+    - cron: '12,42 * * * *'
   push:
     branches: [main]
     paths: [.github/workflows/testflight-status.yml]
@@ -8,10 +13,13 @@ on:
       verified_run:
         description: Successful signed release workflow ID
         type: string
-        default: '52455568794'
+        default: '52522012573'
 permissions:
   contents: read
-  actions: read
+  actions: write
+concurrency:
+  group: galleonaire-beta-status
+  cancel-in-progress: false
 jobs:
   status:
     runs-on: ubuntu-latest
@@ -21,25 +29,60 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: main
+      - name: Wait for the exact release without restarting it
+        id: ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN_ID: ${{ inputs.verified_run || '52522012573' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          run = json.loads(subprocess.check_output(['gh', 'api', 'repos/' + os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' + os.environ['RELEASE_RUN_ID']]))
+          ready = run['conclusion'] == 'success'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('ready=' + str(ready).lower() + '\n')
+          print('Validated release ready for a read-only Apple check.' if ready else 'Release not complete; no Apple changes or retries performed.')
+          PY
       - uses: actions/setup-python@v5
+        if: steps.ready.outputs.ready == 'true'
         with:
           python-version: '3.12'
       - run: pip install cryptography==44.0.3
+        if: steps.ready.outputs.ready == 'true'
       - name: Read exact build processing, review and group availability
+        if: steps.ready.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_RUN_ID: ${{ inputs.verified_run || '52455568794' }}
+          RELEASE_RUN_ID: ${{ inputs.verified_run || '52522012573' }}
           APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: python3 Scripts/read_testflight_status.py --verified-run "$RELEASE_RUN_ID"
       - name: Verify the uploaded classified library on the cloud runner
+        if: steps.ready.outputs.ready == 'true' && github.event_name != 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_RUN_ID: ${{ inputs.verified_run || '52455568794' }}
+          RELEASE_RUN_ID: ${{ inputs.verified_run || '52522012573' }}
         run: python3 Scripts/verify_uploaded_library.py --verified-run "$RELEASE_RUN_ID"
+      - name: Stop monitoring after verified group availability
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          report = json.loads(Path('Artifacts/testflight-read-only-status.json').read_text())
+          available = report.get('availableForTesting') is True
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## Galleonaire ' + report['version'] + ' (' + report['buildNumber'] + ')\n\n')
+              summary.write('Apple confirms availability in both testing groups.\n' if available else 'Apple availability remains unconfirmed; this check is not release completion.\n')
+          if available:
+              subprocess.run(['gh', 'api', '--method', 'PUT', 'repos/' + os.environ['GITHUB_REPOSITORY'] + '/actions/workflows/testflight-status.yml/disable'], check=True)
+          PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.ready.outputs.ready == 'true'
         with:
           name: testflight-read-only-status
           path: |

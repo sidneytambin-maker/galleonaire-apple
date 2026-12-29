@@ -29,12 +29,13 @@ if __name__ == "__main__":
             assert len(entries) == 2, "Both apps must contain exactly one classified library"
             assert sum("/Watch/" in entry for entry in entries) == 1
             assert all(package.read(entry) == expected for entry in entries), "Packaged library differs from reviewed source"
-    report = {"version": "1.1.0", "build": str(run["run_number"]),
+    metadata = json.loads((ROOT / "Docs/TestFlight-Metadata.json").read_text(encoding="utf-8"))
+    report = {"version": metadata["version"], "build": str(run["run_number"]),
               "releaseRunId": args.verified_run, "sourceCommit": run["head_sha"],
               "artifactId": artifact["id"], "questionCountPerApp": len(json.loads(expected)["questions"]),
               "phoneAndWatchLibrariesMatchReviewedSource": True,
               "librarySHA256": hashlib.sha256(expected).hexdigest(),
-              "note": "The older signed-package report counts only the original and exam banks; this report includes the classified library additions."}
+              "note": "The classified library includes every unique Classic and Study question; exam pools are subsets."}
     output = ROOT / "Artifacts/uploaded-library-verification.json"
     output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + "\n")
