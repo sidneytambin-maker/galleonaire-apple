@@ -1,3 +1,20 @@
+# 29 December 2026: version 1.2.0 build 73 processed; external review pending
+
+Build 73 uploaded successfully at 15:36:58 UTC. Apple processing is VALID; Owner Testing is IN_BETA_TESTING and both existing groups contain the build. Community Beta is WAITING_FOR_BETA_REVIEW. The existing owner's account remains INVITED with the separately reported account-binding issue; no tester reset or new invitation was performed. No public App Store submission is authorised or made.
+
+This beta restores direct Classic, refines Book and Film Quizzes, preserves Wizarding Exams, adds seamless Study with immediate or deferred feedback, refreshes the approved golden coin branding, and adds 446 reviewed questions for a total of 1,968. Exact totals and feature notes were saved and read back from Apple. Both phone and Watch packages contain the reviewed library.
+
+All required automated release gates passed: 76 Swift core tests, 106 Python tests, deterministic bank checks and twelve focused native scenarios on iPhone, iPad and Watch simulators. Unchanged successful evidence was retained; affected scenarios were rerun. Physical-device VoiceOver was not available. A matching encrypted, device-bound Owner Test update is signed from the same validated executable; its private HTTPS installer was verified at 16:04:49 UTC (expires 17:42 UTC). The private address is not published in this repository. Do not delete either app.
+
+- [Signed release and upload](https://github.com/sidneytambin-maker/galleonaire-apple/actions/runs/52548900726)
+- [Apple distribution and review submission](https://github.com/sidneytambin-maker/galleonaire-apple/actions/runs/52554260762)
+- [Owner account readback without enrolment changes](https://github.com/sidneytambin-maker/galleonaire-apple/actions/runs/52555496252)
+- [Exact verification](Release-73-Verification.json) and [implementation, counts and validation](Premium-Study-Sprint.md)
+
+External tester availability remains unconfirmed. A read-only thirty-minute monitor continues without rebuilding, re-uploading or resetting testers.
+
+---
+
 # 29 December 2026: version 1.1.0 build 68 available to Owner Testing
 
 **08:48 UTC approved owner enrolment reset:** after Sidney confirmed the individual build assignment and separate internal testing group still did not surface build 68 on his iPhone, he expressly approved an app-specific reset of his named tester record. Apple accepted the reset, restored both original internal memberships and direct build 68 access, and accepted a fresh invitation (owner status moved from INSTALLED to NOT_INVITED then INVITED). The new invitation arrived at 08:48:07 UTC. All community tester memberships and existing build-group assignments were preserved. Device acceptance and install are pending Sidney's confirmation; do not delete the installed app or reset his statistics. [Reset evidence](https://github.com/sidneytambin-maker/galleonaire-apple/actions/runs/52484661528).
