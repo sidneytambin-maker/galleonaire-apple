@@ -1,0 +1,52 @@
+name: Hold rejected owner candidate
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/hold-study-73.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  hold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: testflight
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cryptography==44.0.3
+      - name: Remove only defective build 73 from external distribution
+        env:
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          PYTHONPATH=Scripts python3 - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          from apple_accounts import Apple
+          from beta_release import checked_build, checked_groups
+          apple = Apple(base64.b64decode(os.environ['APP_STORE_CONNECT_KEY_BASE64'], validate=True), os.environ['APP_STORE_CONNECT_KEY_ID'], os.environ['APP_STORE_CONNECT_ISSUER_ID'])
+          app, build = checked_build(apple, 73, '1.2.0')
+          assert app == '6811170867' and build == 'a5114c6c-61bd-452f-b883-47b830a4ab99'
+          metadata = json.loads(Path('Docs/TestFlight-Metadata.json').read_text())
+          owner, external = checked_groups(apple, app, metadata)
+          path = 'betaGroups/' + external + '/relationships/builds'
+          linked = apple.request('GET', path)['data']
+          if any(b['id'] == build for b in linked):
+              apple.request('DELETE', path, {'data':[{'type':'builds','id':build}]})
+          assert not any(b['id'] == build for b in apple.request('GET', path)['data'])
+          owner_kept = any(b['id'] == build for b in apple.request('GET', 'betaGroups/' + owner + '/relationships/builds')['data'])
+          report = {'version':'1.2.0','build':'73','externalGroupBuildRemoved':True,'ownerGroupPreserved':owner_kept,'buildExpired':False,'testerEnrolmentChanged':False,'reason':'Physical owner acceptance failed: Unlimited Study VoiceOver progression.'}
+          Path('Artifacts').mkdir(exist_ok=True)
+          Path('Artifacts/study-73-hold.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-73-release-hold
+          path: Artifacts/study-73-hold.json
+          retention-days: 3
