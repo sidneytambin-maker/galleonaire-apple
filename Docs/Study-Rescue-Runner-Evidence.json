@@ -1,0 +1,85 @@
+{
+  "run": 52583168793,
+  "candidateVersion": "1.2.1",
+  "candidateBuild": 76,
+  "sourceCommit": "f0ee67badc37f141dda9eff1aa7195f56df622b0",
+  "status": "blocked-before-native-execution",
+  "signed": false,
+  "uploaded": false,
+  "testFlightAvailable": false,
+  "ownerUpdateAvailable": false,
+  "failures": [
+    {
+      "job": 162705282515,
+      "conclusion": "cancelled",
+      "runner": "",
+      "steps": 0,
+      "messages": [
+        "The job was not acquired by Runner of type hosted even after multiple attempts"
+      ]
+    },
+    {
+      "job": 162714920607,
+      "conclusion": "cancelled",
+      "runner": "",
+      "steps": 0,
+      "messages": [
+        "The job was not acquired by Runner of type hosted even after multiple attempts"
+      ]
+    },
+    {
+      "job": 162724441551,
+      "conclusion": "cancelled",
+      "runner": "",
+      "steps": 0,
+      "messages": [
+        "The job was not acquired by Runner of type hosted even after multiple attempts"
+      ]
+    },
+    {
+      "job": 162733738108,
+      "conclusion": "cancelled",
+      "runner": "",
+      "steps": 0,
+      "messages": [
+        "The job was not acquired by Runner of type hosted even after multiple attempts"
+      ]
+    },
+    {
+      "job": 162743121399,
+      "conclusion": "cancelled",
+      "runner": "",
+      "steps": 0,
+      "messages": [
+        "The job was not acquired by Runner of type hosted even after multiple attempts"
+      ]
+    },
+    {
+      "job": 162752453699,
+      "conclusion": "cancelled",
+      "runner": "",
+      "steps": 0,
+      "messages": [
+        "The job was not acquired by Runner of type hosted even after multiple attempts"
+      ]
+    },
+    {
+      "job": 162761722987,
+      "conclusion": "cancelled",
+      "runner": "",
+      "steps": 0,
+      "messages": [
+        "The job was not acquired by Runner of type hosted even after multiple attempts"
+      ]
+    },
+    {
+      "job": 162770836289,
+      "conclusion": "cancelled",
+      "runner": "",
+      "steps": 0,
+      "messages": [
+        "The job was not acquired by Runner of type hosted even after multiple attempts"
+      ]
+    }
+  ]
+}
