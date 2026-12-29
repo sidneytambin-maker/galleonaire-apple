@@ -1,0 +1,34 @@
+name: Read registered owner test devices
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/owner-device-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: testflight
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cryptography==44.0.3
+      - name: Read existing device registrations only
+        env:
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          python - <<'PY'
+          import os, json, base64, sys, hashlib
+          sys.path.insert(0, 'Scripts')
+          from apple_accounts import Apple
+          from diagnose_testflight_access import pages
+          apple = Apple(base64.b64decode(os.environ['APP_STORE_CONNECT_KEY_BASE64'], validate=True), os.environ['APP_STORE_CONNECT_KEY_ID'], os.environ['APP_STORE_CONNECT_ISSUER_ID'])
+          devices = pages(apple, 'devices?limit=200')
+          print(json.dumps([{'name':d['attributes'].get('name'), 'model':d['attributes'].get('model'), 'class':d['attributes'].get('deviceClass'), 'status':d['attributes'].get('status'), 'udidHash':hashlib.sha256((d['attributes'].get('udid') or '').lower().encode()).hexdigest()[:16]} for d in devices]))
+          PY
