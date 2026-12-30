@@ -60,6 +60,10 @@ struct StudyPlayView: View {
                     }
                 }.fixedSize(horizontal: false, vertical: true).padding().frame(maxWidth: 720).frame(maxWidth: .infinity)
             }
+            #if os(watchOS)
+            .safeAreaInset(edge: .bottom, spacing: 0) { watchSessionControls }
+            .navigationBarBackButtonHidden(true)
+            #else
             .toolbar {
                 if store.study != nil {
                     ToolbarItem(placement: .cancellationAction) {
@@ -76,6 +80,7 @@ struct StudyPlayView: View {
                     ToolbarItem(placement: .confirmationAction) { Button("Done", action: done) }
                 }
             }
+            #endif
             .onAppear { feedback.enter(); synchronize() }
             .onChange(of: presentationKey) { _, _ in synchronize() }
             .onChange(of: completed?.id) { _, value in
@@ -128,6 +133,33 @@ struct StudyPlayView: View {
             .accessibilityAddTraits(.isHeader).accessibilityFocused($focus, equals: .question(StudyPosition(session)))
             .accessibilityIdentifier("studyQuestion").id("studyQuestion")
     }
+    #if os(watchOS)
+    private var watchSessionControls: some View {
+        HStack(spacing: 8) {
+            if store.study != nil {
+                Button { feedback.exit(); saveAndClose() } label: {
+                    Text("Save and Close").frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .accessibilityIdentifier(saveIdentifier)
+                .accessibilityHint("Keeps this session so you can resume later")
+                Button(action: finish) {
+                    Text("Finish").frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .accessibilityIdentifier("finishStudy")
+                .accessibilityHint("Ends this session and shows results and answer review")
+            } else if completed != nil {
+                Button("Done", action: done).frame(maxWidth: .infinity, minHeight: 44)
+            }
+        }
+        .font(.footnote.weight(.semibold))
+        .buttonStyle(.plain)
+        .foregroundStyle(Palette.gold)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal, 8).padding(.vertical, 4)
+        .background(Palette.panel)
+        .overlay(alignment: .top) { Rectangle().fill(Palette.gold.opacity(0.5)).frame(height: 1).accessibilityHidden(true) }
+    }
+    #endif
     private func answer(_ session: StudySession, index: Int) -> some View {
         let selected = session.selectedAnswer == index
         let revealed = session.selectedAnswer != nil && session.feedbackMode == .immediate

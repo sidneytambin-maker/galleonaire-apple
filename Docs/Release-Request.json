@@ -3,10 +3,10 @@
   "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 28,
+  "revision": 29,
   "ownerSideBySideAfterValidation": true,
   "reuseValidationRuns": {
-    "unit": 52640436527
+    "unit": 52659745572
   },
   "runnerAcquisitionAttempts": 1,
   "recheckValidationStages": [
@@ -20,26 +20,69 @@
     "runtimeSelection": "latest-installed",
     "requirementVerifiedOn": "2026-12-29"
   },
-  "nativeHarnessFollowup": {
-    "run": 52640436527,
-    "commit": "12e89d710cddf9b276cb176df5353f62c764c69d",
-    "job": 162900711157,
-    "tests": {
-      "Watch": [
-        "testExamEntryNeutralAnswersSubmissionAndReview"
-      ]
-    },
-    "corrections": [
-      {
-        "path": "Apple/UITests/GalleonaireUITests.swift",
-        "baselineBlob": "34d273352b5a17a74095c8f139bcc79f10ae389c",
-        "currentBlob": "1c3ebcb90e55d13c5a43e132b18431c2ebb334ee"
+  "nativeHarnessFollowups": [
+    {
+      "run": 52659745572,
+      "commit": "61a5d28743429b102ac439a80868cd829a4decbc",
+      "job": 162964938142,
+      "tests": {
+        "iPhone": [
+          "testAStudySpeechSettingsAndRecovery",
+          "testExamEntryNeutralAnswersSubmissionAndReview",
+          "testNEWTNextNavigationAndSavedAnswer",
+          "testPremiumStudyDeferredResumeAndExhaustion",
+          "testSupportedModelClassicExamAndStatisticsSmoke"
+        ],
+        "iPad": [
+          "testHomeAccessibilityAudit"
+        ],
+        "Watch": [
+          "testNEWTNextNavigationAndSavedAnswer",
+          "testSupportedModelClassicExamAndStatisticsSmoke"
+        ]
       },
-      {
-        "path": "Apple/WatchUITests/GalleonaireWatchUITests.swift",
-        "baselineBlob": "dc38636b3e5bdc20676ae9902a1c6cba357fba1f",
-        "currentBlob": "27d6a94200fbde86f521517331cd21376695e769"
+      "corrections": [
+        {
+          "path": "Apple/UITests/GalleonaireUITests.swift",
+          "baselineBlob": "1c3ebcb90e55d13c5a43e132b18431c2ebb334ee",
+          "currentBlob": "d52d226a2efc8fe132efb827a995b3dcec27176e"
+        },
+        {
+          "path": "Apple/WatchUITests/GalleonaireWatchUITests.swift",
+          "baselineBlob": "27d6a94200fbde86f521517331cd21376695e769",
+          "currentBlob": "42dd60a2171fed089a66081de6a95a61cbc27e72"
+        }
+      ],
+      "watchStudyUI": {
+        "baselineBlob": "0a5ab8f564947b2760707c4bcc6ac9df4bfd6c4f",
+        "currentBlob": "515ec564fbfe6d218380ac38bdbe0f04bfd06c9f"
       }
-    ]
-  }
+    },
+    {
+      "run": 52640436527,
+      "commit": "12e89d710cddf9b276cb176df5353f62c764c69d",
+      "job": 162900711157,
+      "tests": {
+        "Watch": [
+          "testExamEntryNeutralAnswersSubmissionAndReview"
+        ]
+      },
+      "corrections": [
+        {
+          "path": "Apple/UITests/GalleonaireUITests.swift",
+          "baselineBlob": "34d273352b5a17a74095c8f139bcc79f10ae389c",
+          "currentBlob": "d52d226a2efc8fe132efb827a995b3dcec27176e"
+        },
+        {
+          "path": "Apple/WatchUITests/GalleonaireWatchUITests.swift",
+          "baselineBlob": "dc38636b3e5bdc20676ae9902a1c6cba357fba1f",
+          "currentBlob": "42dd60a2171fed089a66081de6a95a61cbc27e72"
+        }
+      ],
+      "watchStudyUI": {
+        "baselineBlob": "0a5ab8f564947b2760707c4bcc6ac9df4bfd6c4f",
+        "currentBlob": "515ec564fbfe6d218380ac38bdbe0f04bfd06c9f"
+      }
+    }
+  ]
 }

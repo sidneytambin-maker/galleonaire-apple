@@ -275,7 +275,39 @@ def reused_focused_tests(stage, target, tests, device):
 def retained_native_harness_checks(stage, target, tests, device):
     """Retain a completed individual case even if a later case hit the job limit."""
     request = json.loads((ROOT / "Docs/Release-Request.json").read_text())
-    proof = request.get("nativeHarnessFollowup")
+    proofs = request.get("nativeHarnessFollowups")
+    if proofs:
+        passed = []
+        for proof in proofs:
+            passed += retained_native_case_proof(request, proof, target, tests, device)
+        return list(dict.fromkeys(passed))
+    return retained_native_case_proof(request, request.get("nativeHarnessFollowup"), target, tests, device)
+
+
+def ios_study_source(source):
+    """Remove only the two explicit Watch-only UI blocks, retaining iOS verbatim."""
+    return re.sub(r"^\s*#if os\(watchOS\)\n(.*?)^\s*#endif\n",
+                  lambda m: m[1].split("            #else\n", 1)[1] if "            #else\n" in m[1] else "",
+                  source, flags=re.MULTILINE | re.DOTALL).strip()
+
+
+def reviewed_native_changes(changes, proof, device, allowed_tests):
+    platform = proof.get("watchStudyUI")
+    study = "Apple/App/StudyPlayView.swift"
+    ordinary = {path: pair for path, pair in changes.items() if path != study}
+    if not reviewed_test_changes(ordinary, proof["corrections"]): return False
+    if study not in changes: return True
+    if not platform or changes[study] != (platform["baselineBlob"], platform["currentBlob"]): return False
+    before, after = git("show", proof["commit"] + ":" + study), git("show", "HEAD:" + study)
+    if ios_study_source(before) != ios_study_source(after): return False
+    # The shared iOS body is byte-for-byte unchanged after conditional removal.
+    # On Watch only completed non-Study scenarios can survive this UI repair.
+    return device != "Watch" or set(allowed_tests) <= {
+        "testExamEntryNeutralAnswersSubmissionAndReview", "testNEWTNextNavigationAndSavedAnswer",
+        "testSupportedModelClassicExamAndStatisticsSmoke"}
+
+
+def retained_native_case_proof(request, proof, target, tests, device):
     if not proof or not proof.get("tests", {}).get(device):
         return []
     run = api(f"actions/runs/{proof['run']}")
@@ -290,11 +322,11 @@ def retained_native_harness_checks(stage, target, tests, device):
         raise ValueError("Native evidence cannot cross toolchains")
     paths = git("diff", "--name-only", proof["commit"], "HEAD", "--", "Apple").splitlines()
     changes = {path: (git("rev-parse", proof["commit"] + ":" + path), git("rev-parse", "HEAD:" + path)) for path in paths}
-    if not reviewed_test_changes(changes, proof["corrections"]):
-        raise ValueError("Only the exact reviewed test harness may differ")
+    allowed = [name for name in tests if name in proof["tests"][device]]
+    if not reviewed_native_changes(changes, proof, device, allowed):
+        raise ValueError("Native product differs outside the reviewed platform-specific scope")
     jobs = api(f"actions/runs/{proof['run']}/jobs?per_page=100")["jobs"]
     job = next(j for j in jobs if j["id"] == proof["job"] and j["status"] == "completed")
-    allowed = [name for name in tests if name in proof["tests"][device]]
     log = completed_job_log(job["id"])
     start = f"Starting {device.lower()}-ui-tests"
     if log.count(start) != 1:
@@ -307,10 +339,11 @@ def retained_native_harness_checks(stage, target, tests, device):
         raise ValueError("Requested native case has no unambiguous successful completion")
     output = ROOT / "Artifacts"
     output.mkdir(exist_ok=True)
-    (output / (device.lower() + "-retained-native-cases.json")).write_text(json.dumps({
+    (output / (device.lower() + "-retained-native-cases-" + str(proof["run"]) + ".json")).write_text(json.dumps({
         "sourceRun": proof["run"], "sourceCommit": proof["commit"], "sourceJob": job["id"],
         "device": device, "passedTests": passed, "toolchain": request["nativeToolchain"],
-        "appAndResourcesUnchanged": True, "corrections": proof["corrections"]}, indent=2))
+        "verifiedPlatformScopeUnchanged": True, "corrections": proof["corrections"],
+        "watchStudyUI": proof.get("watchStudyUI")}, indent=2))
     print("Retained completed native cases: " + ", ".join(passed), flush=True)
     return passed
 

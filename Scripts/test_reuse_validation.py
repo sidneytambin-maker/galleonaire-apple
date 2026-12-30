@@ -9,6 +9,21 @@ from reuse_validation import eligible, reviewed_test_changes, parse_model_report
 
 
 class ReuseValidationTests(unittest.TestCase):
+    def test_watch_only_body_cannot_retain_changed_ios_or_study_watch_evidence(self):
+        path = "Apple/App/StudyPlayView.swift"
+        before = "struct Study {\n            .toolbar { unchanged }\n}\n"
+        after = "struct Study {\n            #if os(watchOS)\n            .safeAreaInset { controls }\n            #else\n            .toolbar { unchanged }\n            #endif\n}\n"
+        proof = {"commit": "baseline", "corrections": [], "watchStudyUI": {"baselineBlob": "old", "currentBlob": "new"}}
+        changes = {path: ("old", "new")}
+        with patch.object(reuse_validation, "git", side_effect=[before, after]):
+            self.assertTrue(reuse_validation.reviewed_native_changes(changes, proof, "iPhone", ["testAStudySpeechSettingsAndRecovery"]))
+        with patch.object(reuse_validation, "git", side_effect=[before, after]):
+            self.assertFalse(reuse_validation.reviewed_native_changes(changes, proof, "Watch", ["testAStudySpeechSettingsAndRecovery"]))
+        with patch.object(reuse_validation, "git", side_effect=[before, after.replace("toolbar { unchanged", "toolbar { changed")]):
+            self.assertFalse(reuse_validation.reviewed_native_changes(changes, proof, "iPhone", ["testAStudySpeechSettingsAndRecovery"]))
+        with patch.object(reuse_validation, "git", side_effect=[before, after]):
+            self.assertTrue(reuse_validation.reviewed_native_changes(changes, proof, "Watch", ["testNEWTNextNavigationAndSavedAnswer"]))
+
     def test_completed_case_in_cancelled_job_requires_exact_product_and_toolchain(self):
         path = "Apple/WatchUITests/GalleonaireWatchUITests.swift"
         configuration = {"runner": "macos-26-intel", "xcodeMajor": 26}

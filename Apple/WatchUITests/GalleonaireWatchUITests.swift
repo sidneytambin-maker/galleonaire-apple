@@ -204,7 +204,7 @@ final class GalleonaireWatchUITests: XCTestCase {
     @discardableResult private func reveal(_ element: XCUIElement) -> Bool {
         _ = element.waitForExistence(timeout: 2)
         if element.exists, element.isHittable,
-           element.identifier.hasPrefix("tab-") || ["Save and Close", "Save and resume later", "Close Book and Film Quizzes", "Close", "Done"].contains(element.label) { return true }
+           element.identifier.hasPrefix("tab-") || ["Save and Close", "Finish", "Save and resume later", "Close Book and Film Quizzes", "Close", "Done"].contains(element.label) { return true }
         // The key window can be only the scroll indicator. Keep drags above the fixed tabs.
         let window = app.windows.allElementsBoundByIndex.max {
             $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height
@@ -214,7 +214,9 @@ final class GalleonaireWatchUITests: XCTestCase {
             let top = navigation.exists ? navigation.frame.maxY : window.frame.minY + 40
             let tab = app.buttons["tab-game"]
             // A native last row can end exactly at the tab boundary and cannot scroll farther.
-            let bottom = tab.exists && tab.isHittable ? tab.frame.minY : window.frame.maxY - 12
+            let finish = app.buttons["finishStudy"]
+            let bottom = finish.exists && finish.isHittable ? finish.frame.minY - 4
+                : tab.exists && tab.isHittable ? tab.frame.minY : window.frame.maxY - 12
             let fitsViewport = element.exists && element.frame.height <= bottom - top
             let visible = element.exists && (fitsViewport
                 ? element.frame.minY >= top && element.frame.maxY <= bottom

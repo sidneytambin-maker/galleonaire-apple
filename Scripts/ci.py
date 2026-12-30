@@ -57,10 +57,18 @@ def select_xcode():
         "configuration": configuration}, indent=2))
 
 
-def run(name, command, cwd=ROOT):
+def run(name, command, cwd=ROOT, stream=True):
     print(f"Starting {name}", flush=True)
     ARTIFACTS.mkdir(exist_ok=True)
     with (ARTIFACTS / f"{name}.log").open("w", encoding="utf-8") as log:
+        if not stream:
+            try:
+                code = subprocess.run(command, cwd=cwd, stdout=log, stderr=subprocess.STDOUT, timeout=120).returncode
+            except subprocess.TimeoutExpired as error:
+                raise RuntimeError(f"{name} exceeded its diagnostic export limit") from error
+            if code: raise RuntimeError(f"{name} failed with exit code {code}")
+            print(f"Saved {name} without streaming diagnostic lines", flush=True)
+            return
         process = subprocess.Popen(command, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in process.stdout:
             print(line, end="", flush=True)
@@ -201,7 +209,7 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
             if state != "Booted":
                 run(name.lower() + "-log-boot", ["xcrun", "simctl", "boot", device])
                 run(name.lower() + "-log-bootstatus", ["xcrun", "simctl", "bootstatus", device, "-b"])
-            run(name.lower() + "-study-timeline", ["xcrun", "simctl", "spawn", device, "log", "show", "--last", "90m", "--style", "json", "--info", "--debug", "--predicate", 'subsystem == "com.sidneytambin.galleonaire.study" OR process == "synthesis" OR subsystem CONTAINS[c] "speech"'])
+            run(name.lower() + "-study-timeline", ["xcrun", "simctl", "spawn", device, "log", "show", "--last", "90m", "--style", "json", "--info", "--debug", "--predicate", 'subsystem == "com.sidneytambin.galleonaire.study"'], stream=False)
         except RuntimeError as error: print(str(error), flush=True)
         subprocess.run(["xcrun", "simctl", "shutdown", device], capture_output=True)
 
