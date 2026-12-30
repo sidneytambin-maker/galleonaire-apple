@@ -3,10 +3,10 @@
   "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 31,
+  "revision": 32,
   "ownerSideBySideAfterValidation": true,
   "reuseValidationRuns": {
-    "unit": 52709026308
+    "unit": 52736819299
   },
   "runnerAcquisitionAttempts": 1,
   "recheckValidationStages": [
@@ -41,14 +41,14 @@
       },
       "corrections": [
         {
-          "path": "Apple/UITests/GalleonaireUITests.swift",
-          "baselineBlob": "1c3ebcb90e55d13c5a43e132b18431c2ebb334ee",
-          "currentBlob": "44da0f9159ed2adcb9df9300a405cafc4c8b2754"
-        },
-        {
           "path": "Apple/WatchUITests/GalleonaireWatchUITests.swift",
           "baselineBlob": "27d6a94200fbde86f521517331cd21376695e769",
           "currentBlob": "3c44a8b598b19a11dbb788ef5f66c6cf82e4ec01"
+        },
+        {
+          "path": "Apple/UITests/GalleonaireUITests.swift",
+          "baselineBlob": "1c3ebcb90e55d13c5a43e132b18431c2ebb334ee",
+          "currentBlob": "7017aa780c9eab8acc7779bf5e6d94d83115f1f4"
         }
       ],
       "watchStudyUI": {
@@ -80,14 +80,14 @@
       },
       "corrections": [
         {
-          "path": "Apple/UITests/GalleonaireUITests.swift",
-          "baselineBlob": "34d273352b5a17a74095c8f139bcc79f10ae389c",
-          "currentBlob": "44da0f9159ed2adcb9df9300a405cafc4c8b2754"
-        },
-        {
           "path": "Apple/WatchUITests/GalleonaireWatchUITests.swift",
           "baselineBlob": "dc38636b3e5bdc20676ae9902a1c6cba357fba1f",
           "currentBlob": "3c44a8b598b19a11dbb788ef5f66c6cf82e4ec01"
+        },
+        {
+          "path": "Apple/UITests/GalleonaireUITests.swift",
+          "baselineBlob": "34d273352b5a17a74095c8f139bcc79f10ae389c",
+          "currentBlob": "7017aa780c9eab8acc7779bf5e6d94d83115f1f4"
         }
       ],
       "watchStudyUI": {
@@ -136,7 +136,24 @@
         {
           "path": "Apple/UITests/GalleonaireUITests.swift",
           "baselineBlob": "42031181d0f9921799446c6ec067565c90f07b07",
-          "currentBlob": "44da0f9159ed2adcb9df9300a405cafc4c8b2754"
+          "currentBlob": "7017aa780c9eab8acc7779bf5e6d94d83115f1f4"
+        }
+      ]
+    },
+    {
+      "commit": "e745b6e0df39412bb60562a41a98e9f803e823c8",
+      "run": 52736819299,
+      "job": 163220046711,
+      "tests": {
+        "iPhone": [
+          "testPremiumStudyDeferredResumeAndExhaustion"
+        ]
+      },
+      "corrections": [
+        {
+          "path": "Apple/UITests/GalleonaireUITests.swift",
+          "baselineBlob": "44da0f9159ed2adcb9df9300a405cafc4c8b2754",
+          "currentBlob": "7017aa780c9eab8acc7779bf5e6d94d83115f1f4"
         }
       ]
     }

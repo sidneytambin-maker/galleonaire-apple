@@ -33,6 +33,9 @@ class NativeRuntimeSelectionTests(unittest.TestCase):
 
     def test_only_pretest_bootstrap_failure_can_retry(self):
         message = "Test crashed with signal kill before establishing connection."
+        timeout = "The test runner failed to initialize for UI testing. (Underlying Error: Timed out waiting for AX loaded notification)"
+        self.assertTrue(bootstrap_failed_before_tests(timeout))
+        self.assertFalse(bootstrap_failed_before_tests("Test Suite 'Selected tests' started.\n" + timeout))
         self.assertTrue(bootstrap_failed_before_tests(message))
         self.assertFalse(bootstrap_failed_before_tests("Test Case '-[App testStudy]' started.\n" + message))
         self.assertFalse(bootstrap_failed_before_tests("Test Suite 'Selected tests' started.\n" + message))

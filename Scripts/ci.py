@@ -123,7 +123,8 @@ def bootstrap_failed_before_tests(log):
     """Retry a killed XCTest bootstrap once, never a failed or started test."""
     return "Test Case '-[" not in log and "Test Suite '" not in log and any(
         marker in log for marker in ["Test crashed with signal kill before establishing connection",
-                                     "operation never finished bootstrapping"])
+                                     "operation never finished bootstrapping",
+                                     "Timed out waiting for AX loaded notification"])
 
 
 def verify_archive(path, signed=False):
@@ -172,7 +173,7 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
     # Compile before booting a simulator. Share the iOS test build between phone
     # and tablet, and shut down each simulator before starting the next one.
     base = base + ["-derivedDataPath", str(ROOT / (".watch-test-build" if platform == "watchOS" else ".phone-test-build"))]
-    if platform == "watchOS" or name == "iPhone":
+    if platform == "watchOS" or name == "iPhone" or not (ROOT / ".phone-test-build/Build/Products").is_dir():
         run(name.lower() + "-test-build", base + ["-scheme", scheme, "-destination", "generic/platform=" + platform + " Simulator", "build-for-testing"])
     device = simulator(platform, device_name)
     subprocess.run(["xcrun", "simctl", "boot", device], capture_output=True)
