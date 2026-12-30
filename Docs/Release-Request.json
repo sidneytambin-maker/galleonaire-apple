@@ -3,7 +3,7 @@
   "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 36,
+  "revision": 37,
   "ownerSideBySideAfterValidation": true,
   "reuseValidationRuns": {
     "unit": 52784179460
@@ -21,5 +21,5 @@
     "requirementVerifiedOn": "2026-12-29"
   },
   "studyVoiceFollowup": 52784179460,
-  "pendingStudyBeta": 88
+  "pendingStudyBeta": 89
 }

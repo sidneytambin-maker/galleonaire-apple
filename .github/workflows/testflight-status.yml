@@ -80,8 +80,8 @@ jobs:
           from pathlib import Path
           report = json.loads(Path("Artifacts/testflight-read-only-status.json").read_text())
           request = json.loads(Path("Docs/Release-Request.json").read_text())
-          if (report.get("priorBetaReviews") == {} and report["buildNumber"] == "88"
-                  and request.get("pendingStudyBeta") == 88 and request["channel"] == "testflight"
+          if (report.get("priorBetaReviews") == {} and report["buildNumber"] == "89"
+                  and request.get("pendingStudyBeta") == 89 and request["channel"] == "testflight"
                   and report["version"] == "1.2.1" and report["releaseRunId"] == os.environ["RELEASE_RUN_ID"]
                   and report.get("processingState") == "VALID" and report["internalBuildState"] == "IN_BETA_TESTING"
                   and report["externalBuildState"] == "READY_FOR_BETA_SUBMISSION" and not report["betaReviewState"]

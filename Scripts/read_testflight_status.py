@@ -33,7 +33,7 @@ else:
         "containsBuild": any(item["id"] == build_id for item in
             apple.request("GET", "betaGroups/" + group + "/relationships/builds")["data"])}
         for name, group in zip([metadata["internalGroup"], metadata["externalGroup"]], groups)]
-    if (report["buildNumber"] == "88" and report["version"] == "1.2.1"
+    if (report["buildNumber"] == "89" and report["version"] == "1.2.1"
             and report["externalBuildState"] == "READY_FOR_BETA_SUBMISSION" and not report["betaReviewState"]):
         from complete_testflight import pending_study_reviews
         report["priorBetaReviews"] = pending_study_reviews(apple, metadata)

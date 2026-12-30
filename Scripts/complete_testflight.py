@@ -106,7 +106,7 @@ def complete(run_id, review_wait_seconds=3600):
         raise ValueError("Apple did not retain the updated beta description")
     configure_review_and_notifications(apple, app_id, build_id, metadata["reviewNotes"])
     pending = {}
-    if run["run_number"] == 88 and metadata["version"] == "1.2.1":
+    if run["run_number"] == 89 and metadata["version"] == "1.2.1":
         pending = pending_study_reviews(apple, metadata)
     if pending:
         from beta_release import prepare

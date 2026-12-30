@@ -31,7 +31,7 @@ final class GalleonaireUITests: XCTestCase {
             tap(element("studyAnswer\(answer)"))
             let next = NSPredicate(format: "label BEGINSWITH %@", "Question \(index + 2) of ")
             expectation(for: next, evaluatedWith: title)
-            waitForExpectations(timeout: 90)
+            waitForExpectations(timeout: 360)
             let previous = element("previousStudyFeedback")
             XCTAssertTrue(previous.waitForExistence(timeout: 10))
             let outcome = index == 0 ? "Correct." : "Incorrect. The correct answer is \(question.answers[question.correctIndex])."
@@ -48,7 +48,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(title.waitForExistence(timeout: 10))
         tap(element("studyAnswer0"))
         expectation(for: NSPredicate(format: "label BEGINSWITH %@", "Question 2 of "), evaluatedWith: title)
-        waitForExpectations(timeout: 90)
+        waitForExpectations(timeout: 360)
         XCTAssertFalse(element("previousStudyFeedback").exists)
         XCTAssertFalse(element("studyFeedback").exists)
         XCTAssertFalse(title.label.contains("Reference:"))

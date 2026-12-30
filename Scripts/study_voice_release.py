@@ -19,7 +19,7 @@ ALLOWED = {
 
 def scope():
     request = json.loads((ROOT / "Docs/Release-Request.json").read_text())
-    if request.get("studyVoiceFollowup") != RUN or request.get("revision") != 36:
+    if request.get("studyVoiceFollowup") != RUN or request.get("revision") != 37:
         return
     release = api(f"actions/runs/{RUN}")
     if (release["head_sha"], release["head_branch"], release["path"], release["conclusion"],
