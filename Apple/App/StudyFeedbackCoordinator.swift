@@ -15,8 +15,8 @@ struct StudyFocusRequest: Equatable {
 }
 
 /// One adapter for the shared transition machine. Question reading belongs to
-/// VoiceOver focus; only answer feedback uses the speech driver. Utterance object
-/// identity, not repeated announcement text, identifies its completion.
+/// VoiceOver focus. Each feedback completion belongs to one playback generation,
+/// including retries and consecutive identical neutral confirmations.
 @MainActor final class StudyFeedbackCoordinator: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     @Published private(set) var focusRequest: StudyFocusRequest?
     private var flow = StudyPresentation()
@@ -31,9 +31,10 @@ struct StudyFocusRequest: Equatable {
     private var synthesizer: AVSpeechSynthesizer?
     private var focusSerial: UInt64 = 0
     #if os(iOS)
+    private var announcementObserver: NSObjectProtocol?
     private var retried: StudyPosition?
     private var recovery: (position: StudyPosition, text: String)?
-    // When speech services twice fail to start, read the saved feedback as
+    // After two interrupted attempts, read the saved feedback as
     // part of the next focus event. Never send a competing announcement.
     func heading(_ title: String, for current: StudySession) -> String {
         guard let recovery, current.selectedAnswer == nil || current.awaitingReshuffle,
@@ -68,13 +69,20 @@ struct StudyFocusRequest: Equatable {
     }
     deinit {
         if let focusObserver { NotificationCenter.default.removeObserver(focusObserver) }
+        #if os(iOS)
+        if let announcementObserver { NotificationCenter.default.removeObserver(announcementObserver) }
+        #endif
     }
     func enter() { visible = true }
     func synchronize(_ session: StudySession?, active: Bool, voiceOver: Bool, advance: @escaping (StudyPosition) -> Void) {
         self.session = session; self.active = active && visible; self.advance = advance
         #if DEBUG
         let testSpeech = ProcessInfo.processInfo.arguments.contains("--ui-testing") && ProcessInfo.processInfo.arguments.contains("--study-speech-driver")
+        #if os(iOS)
+        spoken = voiceOver || testSpeech || simulateVoiceOver
+        #else
         spoken = voiceOver || testSpeech
+        #endif
         #else
         spoken = voiceOver
         #endif
@@ -115,6 +123,21 @@ struct StudyFocusRequest: Equatable {
         let text = session.feedbackText
         log.notice("feedback-start session=\(playback.position.session.uuidString, privacy: .public) index=\(playback.position.index) generation=\(playback.generation) spoken=\(self.spoken) deferred=\(session.feedbackMode == .deferred)")
         if spoken {
+            #if os(iOS)
+            recovery = nil
+            #if DEBUG
+            if simulateVoiceOver || Self.voiceOverRunning {
+                announce(text, for: playback)
+                return
+            }
+            #else
+            // Only VoiceOver speaks feedback on a user's iPhone or iPad.
+            // No independent synthesizer can change the user's voice on retry.
+            announce(text, for: playback)
+            return
+            #endif
+            #endif
+            #if os(watchOS) || DEBUG
             // An utterance owns its speech driver. Do not send stop commands to
             // an idle/completed driver and then reuse its asynchronous queue.
             let driver = AVSpeechSynthesizer()
@@ -125,7 +148,6 @@ struct StudyFocusRequest: Equatable {
             speech.prefersAssistiveTechnologySettings = true
             utterance = speech
             #if os(iOS)
-            recovery = nil
             // Limit silent startup only. didStart disarms this task, so
             // speech rate, pauses and long references have no time limit.
             clockTask = Task { [weak self] in
@@ -142,6 +164,7 @@ struct StudyFocusRequest: Equatable {
             #endif
             #endif
             driver.speak(speech)
+            #endif
         } else {
             let seconds = max(2.5, Double(text.split(whereSeparator: \.isWhitespace).count) / 2.5)
             clockTask = Task { [weak self] in
@@ -152,6 +175,55 @@ struct StudyFocusRequest: Equatable {
         }
     }
     #if os(iOS)
+    #if DEBUG
+    private var simulateVoiceOver: Bool {
+        let args = ProcessInfo.processInfo.arguments
+        return args.contains("--ui-testing") && args.contains("--study-voiceover-smoke") && !Self.voiceOverRunning
+    }
+    #endif
+
+    private func announce(_ text: String, for playback: StudyPlayback) {
+        // Build 86 already requested assistive settings from AVSpeechSynthesizer.
+        // Send plain text to VoiceOver itself so it owns voice, pitch and rate.
+        let center = NotificationCenter.default
+        announcementObserver = center.addObserver(
+            forName: UIAccessibility.announcementDidFinishNotification, object: nil, queue: .main
+        ) { [weak self] event in
+            let value = event.userInfo?[UIAccessibility.announcementStringValueUserInfoKey]
+            guard ((value as? NSAttributedString)?.string ?? value as? String) == text,
+                  let finished = event.userInfo?[UIAccessibility.announcementWasSuccessfulUserInfoKey] as? Bool
+            else { return }
+            Task { @MainActor [weak self] in
+                guard let self, self.active, self.visible, self.token == playback else { return }
+                if finished {
+                    self.apply(self.flow.completed(playback))
+                } else {
+                    self.recoverSpeech(playback)
+                }
+            }
+        }
+        #if DEBUG
+        if simulateVoiceOver {
+            // The simulator has no VoiceOver. Exercise the real observer with a
+            // cancellation, same-voice retry, and duplicate terminal event.
+            let success = playback.position.index != 1 || retried == playback.position
+            assert(text.contains("Reference:") || text == "Answer recorded.")
+            for _ in 0..<2 {
+                center.post(name: UIAccessibility.announcementDidFinishNotification, object: nil,
+                            userInfo: [UIAccessibility.announcementStringValueUserInfoKey: text,
+                                       UIAccessibility.announcementWasSuccessfulUserInfoKey: success])
+            }
+            return
+        }
+        #endif
+        guard Self.voiceOverRunning else {
+            // A toggle may reach UIKit before the SwiftUI environment updates.
+            if let advance { synchronize(session, active: active, voiceOver: false, advance: advance) }
+            return
+        }
+        UIAccessibility.post(notification: .announcement, argument: text)
+    }
+
     private func recoverSpeech(_ playback: StudyPlayback) {
         guard self.token == playback, active, visible, let session,
               StudyPosition(session) == playback.position else { return }
@@ -168,6 +240,12 @@ struct StudyFocusRequest: Equatable {
     }
     #endif
     private func stopDriver() {
+        #if os(iOS)
+        if let announcementObserver {
+            NotificationCenter.default.removeObserver(announcementObserver)
+            self.announcementObserver = nil
+        }
+        #endif
         // Invalidate before stopping: the resulting asynchronous didCancel is stale.
         let driver = synthesizer
         synthesizer = nil

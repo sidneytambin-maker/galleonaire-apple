@@ -151,9 +151,12 @@ def verify_archive(path, signed=False):
     (ARTIFACTS / "archive-verification.json").write_text(json.dumps({"phoneBundle": info["CFBundleIdentifier"], "watchBundle": watch_info["CFBundleIdentifier"], "version": info["CFBundleShortVersionString"], "build": info["CFBundleVersion"], "watchEmbedded": True, "signed": signed}, indent=2))
 
 
-def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False, focused=False, statistics_followup=False):
+def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False, focused=False, statistics_followup=False, voice_home=False):
     result = ARTIFACTS / f"{name}.xcresult"
     selection = ["-only-testing:GalleonaireWatchUITests/GalleonaireWatchUITests/testWatchTabsSwapQuestionAndSettingsPreserveGame"] if watch_settings_only else []
+    if voice_home:
+        assert name == "iPhone" and not focused and not watch_settings_only
+        selection = ["-only-testing:GalleonaireUITests/GalleonaireUITests/testStudyVoiceAndHome"]
     if focused:
         target = "GalleonaireWatchUITests" if platform == "watchOS" else "GalleonaireUITests"
         tests = ["testExamEntryNeutralAnswersSubmissionAndReview",

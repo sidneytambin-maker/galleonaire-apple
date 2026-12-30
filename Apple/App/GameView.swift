@@ -158,8 +158,13 @@ struct GameView: View {
 
     private var home: some View {
         VStack(alignment: .leading, spacing: pageSpacing) {
-            Text("Choose your magical challenge").font(.subheadline)
-            BrandCoinOpening()
+            VStack(spacing: 8) {
+                Text("Choose your magical challenge")
+                    .font(.subheadline)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                BrandCoinOpening()
+            }.frame(maxWidth: .infinity)
             command("Classic Galleonaire", icon: "sparkles", emphasized: true) {
                 store.newGame(category: nil)
                 if store.errorMessage == nil { showingMenu = false }
@@ -187,7 +192,23 @@ struct GameView: View {
             } else if exams.resultID != nil {
                 command("View Completed Exam", icon: "checkmark.seal") { returningFromExam = true; sheet = .resumeExam }
             }
-            Text("Highest prize reached: \(galleons(store.highScore))").font(.subheadline)
+            VStack(alignment: .leading, spacing: 4) {
+                Label("Highest prize reached", systemImage: "trophy.fill")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Palette.mint)
+                Text(galleons(store.highScore))
+                    .font(.system(.title3, design: .serif, weight: .bold))
+                    .foregroundStyle(Palette.gold)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12)
+            .background(Palette.panel, in: RoundedRectangle(cornerRadius: 8))
+            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Palette.gold.opacity(0.45)))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Highest prize reached: \(galleons(store.highScore))")
+            .accessibilityAddTraits(.isStaticText)
+            .accessibilityIdentifier("homeHighestPrize")
             command("Prize Ladder", icon: "list.number") { sheet = .ladder }
         }
     }

@@ -9,9 +9,35 @@ final class GalleonaireUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--reset-test-game"]
+        if self.name.contains("testStudyVoiceAndHome") { app.launchArguments += ["--study-voiceover-smoke"] }
         if self.name.contains("testLibraryStudyResumeAndFinish") { app.launchArguments += ["--study-speech-driver"] }
         app.launch()
     }
+    func testStudyVoiceAndHome() throws {
+        let record = element("homeHighestPrize")
+        XCTAssertTrue(record.waitForExistence(timeout: 10))
+        XCTAssertTrue(record.label.hasPrefix("Highest prize reached: "))
+        XCTAssertFalse(app.buttons["homeHighestPrize"].exists)
+        screenshot("home-voice-update")
+        tap(element("newGame")); tap(element("category-book3"))
+        tap(element("chooseStudy")); tap(element("beginStudy"))
+        let bank = try QuestionBank.bundled()
+        for index in 0..<2 {
+            let title = element("studyQuestion")
+            XCTAssertTrue(title.waitForExistence(timeout: 10))
+            let heading = title.label
+            XCTAssertTrue(heading.hasPrefix("Question \(index + 1) of "))
+            let question = try XCTUnwrap(bank.questions.first { heading.hasSuffix($0.text) })
+            let answer = try XCTUnwrap((0..<4).first {
+                (app.buttons["studyAnswer\($0)"].label == question.answers[question.correctIndex]) == (index == 0)
+            })
+            tap(element("studyAnswer\(answer)"))
+            let next = NSPredicate(format: "label BEGINSWITH %@", "Question \(index + 2) of ")
+            expectation(for: next, evaluatedWith: title)
+            waitForExpectations(timeout: 20)
+        }
+    }
+
     func testLibraryStudyResumeAndFinish() throws {
         defer { XCUIDevice.shared.orientation = .portrait }
         tap(app.buttons["newGame"])

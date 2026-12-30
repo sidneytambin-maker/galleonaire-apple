@@ -20,6 +20,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ${{ matrix.stage == 'unit' && 'ubuntu-24.04' || 'macos-26-intel' }}
     timeout-minutes: 120
+    outputs:
+      voice: ${{ steps.scope.outputs.voice }}
     strategy:
       fail-fast: false
       matrix:
@@ -29,19 +31,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - if: matrix.stage == 'unit'
+      - name: Check exact scope against the signed Study baseline
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Scripts/study_voice_release.py --scope
+      - if: matrix.stage == 'unit' && steps.scope.outputs.voice != 'true'
         run: python3 Scripts/question_pack.py
-      - if: matrix.stage == 'unit'
+      - if: matrix.stage == 'unit' && steps.scope.outputs.voice != 'true'
         run: python3 Scripts/exam_bank.py --check
-      - if: matrix.stage == 'unit'
+      - if: matrix.stage == 'unit' && steps.scope.outputs.voice != 'true'
         run: python3 Scripts/build_library_bank.py --check
-      - if: matrix.stage == 'unit'
+      - if: matrix.stage == 'unit' && steps.scope.outputs.voice != 'true'
         run: python3 Scripts/validate_premium.py
-      - if: matrix.stage == 'unit'
+      - if: matrix.stage == 'unit' && steps.scope.outputs.voice != 'true'
         run: python3 -m unittest discover -s Scripts -p 'test_*.py' -v
       - if: matrix.stage != 'unit'
         run: python3 Scripts/install_xcodegen.py
-      - env:
+      - if: steps.scope.outputs.voice != 'true'
+        env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if python3 Scripts/reuse_validation.py --stage '${{ matrix.stage }}' --shard '${{ matrix.shard }}' --shards '${{ matrix.shards }}'; then
@@ -68,7 +76,11 @@ jobs:
         with:
           fetch-depth: 0
       - run: python3 Scripts/install_xcodegen.py
+      - name: Check Study voice transitions and Home on iPhone
+        if: needs.validation.outputs.voice == 'true'
+        run: python3 Scripts/study_voice_release.py --native
       - name: Validate native targets in the signing runner
+        if: needs.validation.outputs.voice != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
