@@ -30,7 +30,8 @@ final class GalleonaireUITests: XCTestCase {
         })
         tap(element("studyAnswer\(wrong)"))
         XCTAssertTrue(element("studyFeedback").waitForExistence(timeout: 5))
-        XCTAssertTrue(element("studyFeedback").label.contains(question.answers[question.correctIndex]))
+        let feedback = element("studyFeedback").label
+        XCTAssertTrue(feedback.hasPrefix("Incorrect.") && feedback.contains(question.answers[question.correctIndex]))
         screenshot("study-answer-feedback")
         let advanced = NSPredicate { [unowned self] _, _ in
             let next = self.element("studyQuestion")
@@ -38,13 +39,20 @@ final class GalleonaireUITests: XCTestCase {
         }
         expectation(for: advanced, evaluatedWith: nil)
         waitForExpectations(timeout: 60)
-        let second = element("studyQuestion").label
+        let announcement = element("studyQuestion").label
+        // On speech startup failure the next heading carries the previous
+        // feedback once. Only that exact feedback can precede the saved title.
+        let prefix = feedback + " "
+        let second = announcement.hasPrefix(prefix) ? String(announcement.dropFirst(prefix.count)) : announcement
+        XCTAssertTrue(second.hasPrefix("Question 2 of "))
         XCTAssertNotEqual(first, second)
         let answers = (0..<4).map { app.buttons["studyAnswer\($0)"].label }
         tap(element("closeLibrary"))
         app.terminate(); app.launchArguments = ["--ui-testing", "--study-speech-driver"]; app.launch()
         tap(element("resumeStudy"))
         XCTAssertEqual(element("studyQuestion").label, second)
+        XCTAssertFalse(element("studyFeedback").exists)
+        XCTAssertTrue(element("studyProgress").label.hasPrefix("1 answered"))
         XCTAssertEqual((0..<4).map { app.buttons["studyAnswer\($0)"].label }, answers)
         let next = try XCTUnwrap(bank.questions.first { second.hasSuffix($0.text) })
         let correct = try XCTUnwrap((0..<4).first { answers[$0] == next.answers[next.correctIndex] })

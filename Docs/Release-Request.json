@@ -3,10 +3,10 @@
   "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 32,
+  "revision": 33,
   "ownerSideBySideAfterValidation": true,
   "reuseValidationRuns": {
-    "unit": 52736819299
+    "unit": 52747541056
   },
   "runnerAcquisitionAttempts": 1,
   "recheckValidationStages": [
@@ -48,7 +48,7 @@
         {
           "path": "Apple/UITests/GalleonaireUITests.swift",
           "baselineBlob": "1c3ebcb90e55d13c5a43e132b18431c2ebb334ee",
-          "currentBlob": "7017aa780c9eab8acc7779bf5e6d94d83115f1f4"
+          "currentBlob": "3f56bcd332802a1fb837fff0ee7f8d4ed2713d5e"
         }
       ],
       "watchStudyUI": {
@@ -87,7 +87,7 @@
         {
           "path": "Apple/UITests/GalleonaireUITests.swift",
           "baselineBlob": "34d273352b5a17a74095c8f139bcc79f10ae389c",
-          "currentBlob": "7017aa780c9eab8acc7779bf5e6d94d83115f1f4"
+          "currentBlob": "3f56bcd332802a1fb837fff0ee7f8d4ed2713d5e"
         }
       ],
       "watchStudyUI": {
@@ -136,7 +136,7 @@
         {
           "path": "Apple/UITests/GalleonaireUITests.swift",
           "baselineBlob": "42031181d0f9921799446c6ec067565c90f07b07",
-          "currentBlob": "7017aa780c9eab8acc7779bf5e6d94d83115f1f4"
+          "currentBlob": "3f56bcd332802a1fb837fff0ee7f8d4ed2713d5e"
         }
       ]
     },
@@ -153,7 +153,28 @@
         {
           "path": "Apple/UITests/GalleonaireUITests.swift",
           "baselineBlob": "44da0f9159ed2adcb9df9300a405cafc4c8b2754",
-          "currentBlob": "7017aa780c9eab8acc7779bf5e6d94d83115f1f4"
+          "currentBlob": "3f56bcd332802a1fb837fff0ee7f8d4ed2713d5e"
+        }
+      ]
+    },
+    {
+      "commit": "7bf3d1cd242b564fc13caa0c70d69efc066785f9",
+      "run": 52747541056,
+      "job": 163256150017,
+      "tests": {
+        "iPhone": [
+          "testAStudySpeechSettingsAndRecovery",
+          "testLibraryStudyResumeAndFinish"
+        ],
+        "iPad": [
+          "testAStudySpeechSettingsAndRecovery"
+        ]
+      },
+      "corrections": [
+        {
+          "path": "Apple/UITests/GalleonaireUITests.swift",
+          "baselineBlob": "7017aa780c9eab8acc7779bf5e6d94d83115f1f4",
+          "currentBlob": "3f56bcd332802a1fb837fff0ee7f8d4ed2713d5e"
         }
       ]
     }
