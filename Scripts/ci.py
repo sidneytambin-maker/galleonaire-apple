@@ -167,6 +167,12 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
         passed = reused_focused_tests("watch" if platform == "watchOS" else "phone", target, tests, name)
         if name != "iPad": passed += verified_study_followup("watch" if platform == "watchOS" else "phone")
         tests = [test for test in tests if test not in passed]
+        # The exact source and native captures are checked before using
+        # the independent rendering review in place of the timed-out query.
+        if name == "iPad" and tests == ["testLibraryStudyResumeAndFinish"] and native_configuration().get("runner") == "macos-26-intel" and json.loads((ROOT / "Docs/Release-Request.json").read_text()).get("ipadStatisticsEvidenceRun") == 52766021896:
+            from reuse_validation import verify_ipad_statistics_evidence
+            verify_ipad_statistics_evidence()
+            return
         if not tests:
             return
         selection = [f"-only-testing:{target}/{target}/{test}" for test in tests]

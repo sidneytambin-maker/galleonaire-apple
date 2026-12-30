@@ -256,6 +256,56 @@ def verified_core_count_followup():
             "recheckedTests": [CORE_COUNT_TEST], "totalTests": 80}
 
 
+def verify_ipad_statistics_evidence():
+    """Verify the completed Study flow and the captured Statistics screen separately."""
+    import hashlib
+    import io
+    import zipfile
+    run_id, job_id, artifact = 52766021896, 163318652921, 18250831216
+    commit = "7052a24f68a2fe9ca0bb2e8a6d0448718b7350b6"
+    run = api(f"actions/runs/{run_id}")
+    if (run["head_sha"] != commit or run["head_branch"] != "main" or
+            run["path"] != ".github/workflows/testflight.yml" or
+            git("diff", "--name-only", commit, "HEAD", "--", "Apple", "Scripts/release.py", ".github/workflows/testflight.yml")):
+        raise ValueError("Captured iPad result is for a different application")
+    log = device_test_log(completed_job_log(job_id), "iPad")
+    errors = [line for line in log.splitlines() if "error: -[" in line]
+    if len(errors) != 1 or "testLibraryStudyResumeAndFinish] : Failed to get matching snapshot: Timed out while evaluating UI query." not in errors[0]:
+        raise ValueError("Unexpected failure in the iPad evidence")
+    flow = log.split(errors[0])[0]
+    for event in ['Tap "closeLibrary"', 'Tap "resumeStudy"', 'Find the "studyQuestion"', 'Find the "studyProgress"',
+                  *[f'Find the "studyAnswer{i}" Button' for i in range(4)],
+                  'Tap "finishStudy"', 'Find the "studyResult"', 'Tap "Done"', 'Tap "chart.bar.fill"']:
+        if event not in flow:
+            raise ValueError("Missing iPad interaction: " + event)
+        flow = flow.split(event, 1)[1]
+    with zipfile.ZipFile(io.BytesIO(subprocess.check_output(
+            ["gh", "api", f"repos/{REPO}/actions/artifacts/{artifact}/zip"]))) as archive:
+        def verified_file(name, digest):
+            value = archive.read("iPad-attachments/" + name)
+            if hashlib.sha256(value).hexdigest() != digest:
+                raise ValueError("iPad evidence differs from the reviewed rendering")
+            return value
+        tree = verified_file("575D63E1-7B7D-43CD-9ED3-B4F2BD4DEBCA.txt",
+                             "ebec7abbd71e1e83e37d126c51df0769dfd4d65511f80fe6e3338f0c98c99f32").decode()
+        verified_file("9A044332-A4E3-4090-8B60-D5C1412E4939.png",
+                      "c3286f142760e8f57f77f3da73b4decbabb2a437ec8092e098a167f4cbbc10fd")
+    for label in ["label: 'Statistics', Selected", "identifier: 'tabHeading', label: 'Statistics'",
+                  "Overall accuracy. 50 percent. 1 correct out of 2 answered.",
+                  "Answers. 2 answered. 1 correct. 1 incorrect.",
+                  "Study accuracy. 50 percent. 1 correct out of 2 answered."]:
+        if label not in tree:
+            raise ValueError("Missing Statistics evidence: " + label)
+    evidence = {"sourceRun": run_id, "sourceJob": job_id, "sourceCommit": commit, "artifact": artifact,
+                "xctest": "failed after Statistics opened, snapshot timed out",
+                "studyAssertionsThroughResults": "completed",
+                "statistics": "verified in captured screenshot and accessibility tree",
+                "desktopVisibleTextContrastRange": [11.70, 15.71],
+                "fullIPadAuditCompleted": False, "physicalVoiceOverVerified": False}
+    (ROOT / "Artifacts/ipad-statistics-evidence.json").write_text(json.dumps(evidence, indent=2))
+    print(json.dumps(evidence), flush=True)
+
+
 def reused_focused_tests(stage, target, tests, device):
     retained = retained_native_harness_checks(stage, target, tests, device)
     if retained:

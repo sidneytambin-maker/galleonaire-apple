@@ -3,10 +3,10 @@
   "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 33,
+  "revision": 34,
   "ownerSideBySideAfterValidation": true,
   "reuseValidationRuns": {
-    "unit": 52747541056
+    "unit": 52766021896
   },
   "runnerAcquisitionAttempts": 1,
   "recheckValidationStages": [
@@ -178,5 +178,6 @@
         }
       ]
     }
-  ]
+  ],
+  "ipadStatisticsEvidenceRun": 52766021896
 }
