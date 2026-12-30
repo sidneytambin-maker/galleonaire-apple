@@ -148,7 +148,9 @@ struct StudyPlayView: View {
                 .accessibilityIdentifier("finishStudy")
                 .accessibilityHint("Ends this session and shows results and answer review")
             } else if completed != nil {
-                Button("Done", action: done).frame(maxWidth: .infinity, minHeight: 44)
+                Button(action: done) {
+                    Text("Done").frame(maxWidth: .infinity, minHeight: 44)
+                }
             }
         }
         .font(.footnote.weight(.semibold))
@@ -244,6 +246,10 @@ struct StudyResultView: View {
                 }.padding(12).background(Palette.panel, in: RoundedRectangle(cornerRadius: 12))
             }.accessibilityValue(reviewExpanded ? "Expanded" : "Collapsed")
                 .accessibilityIdentifier("studyMissedReview")
+            #if os(watchOS)
+                .buttonStyle(.plain)
+                .contentShape(Rectangle())
+            #endif
             if reviewExpanded { answerReview }
         }.onAppear { heading = true }
     }

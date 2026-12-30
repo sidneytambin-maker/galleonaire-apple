@@ -172,6 +172,7 @@ final class GalleonaireWatchUITests: XCTestCase {
             XCTAssertTrue(element("studyResult").label.contains("\(count / 2) correct. \(count / 2) incorrect. 50 percent accuracy."))
             capture("study-repair-" + scope + "-results")
             tap(element("studyMissedReview"))
+            XCTAssertEqual(element("studyMissedReview").value as? String, "Expanded", "Review must expand from one activation")
             let filter = app.switches["studyReviewFilter"]
             reveal(filter)
             XCTAssertTrue(filter.exists)
@@ -192,10 +193,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         XCTAssertFalse(element("studyPause").exists)
         XCTAssertFalse(app.buttons["Next Question"].exists)
         XCTAssertFalse(app.buttons["Continue"].exists)
-        let inventory = app.buttons.allElementsBoundByIndex.map {
-            "id=\($0.identifier) label=\($0.label) value=\(String(describing: $0.value)) hittable=\($0.isHittable)"
-        }.joined(separator: "\n")
-        let attachment = XCTAttachment(string: inventory + "\n\n" + app.debugDescription)
+        let attachment = XCTAttachment(string: app.debugDescription)
         attachment.name = "study-control-inventory-" + state
         attachment.lifetime = .keepAlways; add(attachment)
     }
@@ -215,7 +213,9 @@ final class GalleonaireWatchUITests: XCTestCase {
             let tab = app.buttons["tab-game"]
             // A native last row can end exactly at the tab boundary and cannot scroll farther.
             let finish = app.buttons["finishStudy"]
+            let done = app.buttons["Done"]
             let bottom = finish.exists && finish.isHittable ? finish.frame.minY - 4
+                : done.exists && done.isHittable ? done.frame.minY - 4
                 : tab.exists && tab.isHittable ? tab.frame.minY : window.frame.maxY - 12
             let fitsViewport = element.exists && element.frame.height <= bottom - top
             let visible = element.exists && (fitsViewport

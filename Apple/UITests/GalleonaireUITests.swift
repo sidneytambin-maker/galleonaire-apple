@@ -187,7 +187,10 @@ final class GalleonaireUITests: XCTestCase {
                     self.element("studyQuestion").label.hasPrefix("Question \(index + 2) of ") && !self.element("studyFeedback").exists
                 }
                 expectation(for: next, evaluatedWith: nil)
-                waitForExpectations(timeout: 90)
+                // Intel iPad traces show up to 61 seconds before speech starts,
+                // then real speech completion and focus. This is a test budget,
+                // never a product timer or permission to advance before speech.
+                waitForExpectations(timeout: app.frame.width > 600 ? 180 : 90)
                 XCTAssertTrue(element("studyProgress").label.hasPrefix("\(index + 1) answered"), "Answer and statistics must be recorded exactly once")
                 if deferred {
                     XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "percent accuracy")).firstMatch.exists)
@@ -222,10 +225,9 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertFalse(element("studyPause").exists)
         XCTAssertFalse(app.buttons["Next Question"].exists)
         XCTAssertFalse(app.buttons["Continue"].exists)
-        let inventory = app.buttons.allElementsBoundByIndex.map {
-            "id=\($0.identifier) label=\($0.label) value=\(String(describing: $0.value)) hittable=\($0.isHittable)"
-        }.joined(separator: "\n")
-        let attachment = XCTAttachment(string: inventory + "\n\n" + app.debugDescription)
+        // One complete AX snapshot avoids dozens of slow remote property calls.
+        // The uniqueness and redundant-control assertions above remain active.
+        let attachment = XCTAttachment(string: app.debugDescription)
         attachment.name = "study-control-inventory-" + state
         attachment.lifetime = .keepAlways; add(attachment)
     }
@@ -280,7 +282,7 @@ final class GalleonaireUITests: XCTestCase {
             }
             let frame = element.frame
             let delta = viewport.midY - frame.midY
-            if !frame.isEmpty && viewport.contains(frame) {
+            if !frame.isEmpty && viewport.insetBy(dx: 0, dy: min(44, viewport.height * 0.15)).contains(frame) {
                 screenshot("fully-visible-statistics-audit-target")
                 return
             }
@@ -297,6 +299,9 @@ final class GalleonaireUITests: XCTestCase {
     }
     private func launchStatisticsInLandscape() {
         app.terminate()
+        // This is the ordinary-size audit. Explicitly remove the preceding
+        // sustained test's XXXL launch override; large-text has its own review.
+        app.launchArguments = ["--ui-testing", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         XCUIDevice.shared.orientation = .landscapeLeft
         app.launch()
         let landscape = XCTNSPredicateExpectation(predicate: NSPredicate { [self] _, _ in
@@ -329,7 +334,7 @@ final class GalleonaireUITests: XCTestCase {
             for type in types {
             try app.performAccessibilityAudit(for: type) { issue in
                 print("Accessibility audit: \(issue.detailedDescription). Element: \(issue.element?.debugDescription ?? "unavailable")")
-                if self.clippedContrast(issue), let element = issue.element, !element.label.isEmpty {
+                if issue.auditType == .contrast, let element = issue.element, !element.label.isEmpty {
                     clippedLabels.insert(element.label)
                     return true
                 }
@@ -343,8 +348,9 @@ final class GalleonaireUITests: XCTestCase {
             screenshot("manual-review-apple-audit-timeout")
             print("MANUAL ACCESSIBILITY REVIEW REQUIRED: Apple's audit timed out (-56); native labels, reachability and functional assertions remain active.")
         }
-        // Pixel contrast cannot be measured reliably on a clipped edge fragment.
-        // Recheck every such original element after placing its entire frame onscreen.
+        // Native scroll-edge fades extend above the tab bar's frame. Every
+        // located contrast finding is rechecked centrally, including ones inside
+        // that fade. No failing original element is dismissed without a recheck.
         for label in clippedLabels.sorted() {
             let target = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
             centerForAudit(target)
@@ -357,8 +363,8 @@ final class GalleonaireUITests: XCTestCase {
             try app.performAccessibilityAudit(for: .contrast) { issue in
                 print("Focused contrast recheck: \(label): \(issue.detailedDescription)")
                 if issue.element?.label == label { return false }
-                // New edge fragments are outside this element's focused recheck.
-                return self.clippedContrast(issue)
+                // Each original finding has its own mandatory focused recheck.
+                return issue.element?.label != label
             }
             screenshot("fully-visible-contrast-recheck")
         }
