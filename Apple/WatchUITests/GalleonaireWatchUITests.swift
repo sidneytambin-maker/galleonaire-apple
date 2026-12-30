@@ -7,6 +7,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--reset-test-game"]
+        if self.name.contains("testLibraryStudyResumeAndFinish") { app.launchArguments += ["--study-speech-driver"] }
         app.launch()
     }
     func testLibraryStudyResumeAndFinish() throws {
@@ -37,7 +38,7 @@ final class GalleonaireWatchUITests: XCTestCase {
         XCTAssertNotEqual(first, second)
         let answers = (0..<4).map { app.buttons["studyAnswer\($0)"].label }
         tap(element("closeLibrary"))
-        app.terminate(); app.launchArguments = ["--ui-testing"]; app.launch()
+        app.terminate(); app.launchArguments = ["--ui-testing", "--study-speech-driver"]; app.launch()
         tap(element("resumeStudy"))
         XCTAssertEqual(element("studyQuestion").label, second)
         XCTAssertEqual((0..<4).map { app.buttons["studyAnswer\($0)"].label }, answers)
@@ -121,7 +122,9 @@ final class GalleonaireWatchUITests: XCTestCase {
             XCTAssertTrue(preference.isSelected)
             app.terminate(); app.launchArguments = ["--ui-testing", "--study-speech-driver"]; app.launch()
             tap(app.buttons["tab-settings"])
-            XCTAssertTrue(element(deferred ? "studyFeedback-deferred" : "studyFeedback-immediate").isSelected, "Global preference must persist through restart")
+            let restoredPreference = app.buttons[deferred ? "studyFeedback-deferred" : "studyFeedback-immediate"]
+            XCTAssertTrue(reveal(restoredPreference))
+            XCTAssertTrue(restoredPreference.isSelected, "Global preference must persist through restart")
             tap(app.buttons["tab-game"])
             tap(element("newGame")); tap(element(scope == "all" ? "studyAll" : "category-" + scope)); tap(element("chooseStudy")); tap(element("beginStudy"))
             XCTAssertTrue(element("studyQuestion").waitForExistence(timeout: 10))

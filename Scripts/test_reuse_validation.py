@@ -9,6 +9,33 @@ from reuse_validation import eligible, reviewed_test_changes, parse_model_report
 
 
 class ReuseValidationTests(unittest.TestCase):
+    def test_completed_case_in_cancelled_job_requires_exact_product_and_toolchain(self):
+        path = "Apple/WatchUITests/GalleonaireWatchUITests.swift"
+        configuration = {"runner": "macos-26-intel", "xcodeMajor": 26}
+        proof = {"run": 79, "commit": "baseline", "job": 123, "tests": {"Watch": ["exam"]},
+                 "corrections": [{"path": path, "baselineBlob": "old", "currentBlob": "new"}]}
+        request = {"nativeHarnessFollowup": proof, "nativeToolchain": configuration}
+        run = {"head_sha": "baseline", "status": "completed", "head_branch": "main",
+               "path": ".github/workflows/testflight.yml", "created_at": datetime.now(timezone.utc).isoformat()}
+        jobs = {"jobs": [{"id": 123, "status": "completed", "conclusion": "cancelled"}]}
+        def check(log, changed=False, sdk=26):
+            def git(*args):
+                if args[0] == "show": return json.dumps({"nativeToolchain": {**configuration, "xcodeMajor": sdk}})
+                if args[0] == "diff": return "Apple/App/GameView.swift" if changed else path
+                return "old" if args[1].startswith("baseline:") else "new"
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary); (root / "Docs").mkdir()
+                (root / "Docs/Release-Request.json").write_text(json.dumps(request))
+                with patch.object(reuse_validation, "ROOT", root), patch.object(reuse_validation, "api", side_effect=[run, jobs]), \
+                     patch.object(reuse_validation, "git", side_effect=git), patch.object(reuse_validation, "completed_job_log", return_value=log):
+                    return reuse_validation.retained_native_harness_checks("watch", "Tests", ["exam"], "Watch")
+        passed = "Starting watch-ui-tests\nTest Case '-[Tests.Tests exam]' passed\nTest Case '-[Tests.Tests study]' started\nCancelled"
+        self.assertEqual(check(passed), ["exam"])
+        for log in [passed.replace("exam]' passed", "exam]' started"), passed + "\nTest Case '-[Tests.Tests exam]' failed", passed + "\nStarting watch-ui-tests"]:
+            with self.assertRaises(ValueError): check(log)
+        with self.assertRaises(ValueError): check(passed, changed=True)
+        with self.assertRaises(ValueError): check(passed, sdk=27)
+
     def study_followup(self, wrong_blob=False, unrelated=False, cancelled=False, release=False, coordinator=False, driver_change=False, reviewed_lifecycle=False):
         names = ["Apple/App/StudyPlayView.swift", "Apple/UITests/GalleonaireUITests.swift", "Apple/WatchUITests/GalleonaireWatchUITests.swift"]
         if coordinator: names.append("Apple/App/StudyFeedbackCoordinator.swift")

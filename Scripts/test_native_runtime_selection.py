@@ -1,5 +1,5 @@
 import unittest
-from ci import runtime_candidates
+from ci import runtime_candidates, bootstrap_failed_before_tests
 
 
 def runtime(version, platform="iOS", available=True, name=None):
@@ -30,3 +30,10 @@ class NativeRuntimeSelectionTests(unittest.TestCase):
     def test_all_same_version_hardware_variants_are_preserved(self):
         values = [runtime("26.5"), runtime("26.5")]
         self.assertEqual(runtime_candidates(values, "iOS", self.fallback), values)
+
+    def test_only_pretest_bootstrap_failure_can_retry(self):
+        message = "Test crashed with signal kill before establishing connection."
+        self.assertTrue(bootstrap_failed_before_tests(message))
+        self.assertFalse(bootstrap_failed_before_tests("Test Case '-[App testStudy]' started.\n" + message))
+        self.assertFalse(bootstrap_failed_before_tests("Test Suite 'Selected tests' started.\n" + message))
+        self.assertFalse(bootstrap_failed_before_tests("XCTAssertTrue failed"))

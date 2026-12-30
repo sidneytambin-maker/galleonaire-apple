@@ -3,10 +3,10 @@
   "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 27,
+  "revision": 28,
   "ownerSideBySideAfterValidation": true,
   "reuseValidationRuns": {
-    "unit": 52633591378
+    "unit": 52640436527
   },
   "runnerAcquisitionAttempts": 1,
   "recheckValidationStages": [
@@ -19,5 +19,27 @@
     "minimumSDKMajor": 26,
     "runtimeSelection": "latest-installed",
     "requirementVerifiedOn": "2026-12-29"
+  },
+  "nativeHarnessFollowup": {
+    "run": 52640436527,
+    "commit": "12e89d710cddf9b276cb176df5353f62c764c69d",
+    "job": 162900711157,
+    "tests": {
+      "Watch": [
+        "testExamEntryNeutralAnswersSubmissionAndReview"
+      ]
+    },
+    "corrections": [
+      {
+        "path": "Apple/UITests/GalleonaireUITests.swift",
+        "baselineBlob": "34d273352b5a17a74095c8f139bcc79f10ae389c",
+        "currentBlob": "1c3ebcb90e55d13c5a43e132b18431c2ebb334ee"
+      },
+      {
+        "path": "Apple/WatchUITests/GalleonaireWatchUITests.swift",
+        "baselineBlob": "dc38636b3e5bdc20676ae9902a1c6cba357fba1f",
+        "currentBlob": "27d6a94200fbde86f521517331cd21376695e769"
+      }
+    ]
   }
 }

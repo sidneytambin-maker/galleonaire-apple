@@ -111,6 +111,13 @@ def ensure_runtime(platform):
     return max(ensure_runtimes(platform), key=lambda r: len(r.get("supportedDeviceTypes", [])))
 
 
+def bootstrap_failed_before_tests(log):
+    """Retry a killed XCTest bootstrap once, never a failed or started test."""
+    return "Test Case '-[" not in log and "Test Suite '" not in log and any(
+        marker in log for marker in ["Test crashed with signal kill before establishing connection",
+                                     "operation never finished bootstrapping"])
+
+
 def verify_archive(path, signed=False):
     phone = path / "Products/Applications/Galleonaire.app"
     watch = phone / "Watch/GalleonaireWatch.app"
@@ -164,7 +171,20 @@ def test_ui(name, scheme, platform, device_name, base, watch_settings_only=False
     run(name.lower() + "-boot", ["xcrun", "simctl", "bootstatus", device, "-b"])
     try:
         action = "test-without-building"
-        run(name.lower() + "-ui-tests", base + ["-scheme", scheme, "-destination", "id=" + device, "-parallel-testing-enabled", "NO", "-resultBundlePath", str(result), action] + selection)
+        command = base + ["-scheme", scheme, "-destination", "id=" + device, "-parallel-testing-enabled", "NO", "-resultBundlePath", str(result), action] + selection
+        try:
+            run(name.lower() + "-ui-tests", command)
+        except RuntimeError:
+            log = ARTIFACTS / (name.lower() + "-ui-tests.log")
+            if not bootstrap_failed_before_tests(log.read_text()):
+                raise
+            # The first runner never reached a test. Preserve its complete evidence,
+            # restart the same simulator once, and require a fresh successful run.
+            log.rename(ARTIFACTS / (name.lower() + "-bootstrap-failure.log"))
+            if result.exists(): result.rename(ARTIFACTS / (name + "-bootstrap-failure.xcresult"))
+            run(name.lower() + "-bootstrap-recovery-shutdown", ["xcrun", "simctl", "shutdown", device])
+            run(name.lower() + "-bootstrap-recovery-boot", ["xcrun", "simctl", "bootstatus", device, "-b"])
+            run(name.lower() + "-ui-tests", command)
     finally:
         if result.exists():
             for label, command in [
@@ -211,6 +231,11 @@ if __name__ == "__main__":
             proof["targetedCheckPassed"] = True
             (ARTIFACTS / "core-followup-verification.json").write_text(json.dumps(proof, indent=2) + "\n")
     if args.stage == "unit": raise SystemExit(0)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # This is an isolated disposable hosted VM, never the owner's devices.
+        # Record and stop any inherited/clone devices before the single-device pass.
+        run(args.stage + "-initial-simulator-inventory", ["xcrun", "simctl", "list", "devices", "--json"])
+        run(args.stage + "-initial-simulator-shutdown", ["xcrun", "simctl", "shutdown", "all"])
     # Verify immutable source evidence once, before booting simulators. iPad uses
     # the same phone-stage proof; it must not depend on a second network fetch.
     followups = {}

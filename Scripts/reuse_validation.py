@@ -257,6 +257,9 @@ def verified_core_count_followup():
 
 
 def reused_focused_tests(stage, target, tests, device):
+    retained = retained_native_harness_checks(stage, target, tests, device)
+    if retained:
+        return retained
     source = baseline_context(stage, 0, 1, allow_partial=True)
     if not source:
         return []
@@ -266,6 +269,49 @@ def reused_focused_tests(stage, target, tests, device):
     output.mkdir(exist_ok=True)
     (output / (device.lower() + "-focused-test-reuse.json")).write_text(json.dumps({"source": source, "device": device, "passedTests": passed}, indent=2))
     print("Reused successful unchanged " + device + " scenarios: " + ", ".join(passed), flush=True)
+    return passed
+
+
+def retained_native_harness_checks(stage, target, tests, device):
+    """Retain a completed individual case even if a later case hit the job limit."""
+    request = json.loads((ROOT / "Docs/Release-Request.json").read_text())
+    proof = request.get("nativeHarnessFollowup")
+    if not proof or not proof.get("tests", {}).get(device):
+        return []
+    run = api(f"actions/runs/{proof['run']}")
+    if (run.get("head_sha") != proof["commit"] or run.get("status") != "completed"
+            or run.get("head_branch") != "main" or run.get("path") != ".github/workflows/testflight.yml"):
+        raise ValueError("Native harness baseline is not the reviewed completed run")
+    age = (datetime.now(timezone.utc) - datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))).total_seconds()
+    if not 0 <= age <= 86400:
+        raise ValueError("Native harness evidence is stale")
+    baseline_request = json.loads(git("show", proof["commit"] + ":Docs/Release-Request.json"))
+    if baseline_request["nativeToolchain"] != request["nativeToolchain"]:
+        raise ValueError("Native evidence cannot cross toolchains")
+    paths = git("diff", "--name-only", proof["commit"], "HEAD", "--", "Apple").splitlines()
+    changes = {path: (git("rev-parse", proof["commit"] + ":" + path), git("rev-parse", "HEAD:" + path)) for path in paths}
+    if not reviewed_test_changes(changes, proof["corrections"]):
+        raise ValueError("Only the exact reviewed test harness may differ")
+    jobs = api(f"actions/runs/{proof['run']}/jobs?per_page=100")["jobs"]
+    job = next(j for j in jobs if j["id"] == proof["job"] and j["status"] == "completed")
+    allowed = [name for name in tests if name in proof["tests"][device]]
+    log = completed_job_log(job["id"])
+    start = f"Starting {device.lower()}-ui-tests"
+    if log.count(start) != 1:
+        raise ValueError("Native case log is ambiguous")
+    # A cancelled later test may prevent xcresult export. An explicit completed
+    # test-case line is still evidence; a started/incomplete case is never reused.
+    section = log.split(start, 1)[1].split(f"Starting {device.lower()}-summary", 1)[0]
+    passed = passed_focused_tests(section, target, allowed)
+    if set(passed) != set(allowed):
+        raise ValueError("Requested native case has no unambiguous successful completion")
+    output = ROOT / "Artifacts"
+    output.mkdir(exist_ok=True)
+    (output / (device.lower() + "-retained-native-cases.json")).write_text(json.dumps({
+        "sourceRun": proof["run"], "sourceCommit": proof["commit"], "sourceJob": job["id"],
+        "device": device, "passedTests": passed, "toolchain": request["nativeToolchain"],
+        "appAndResourcesUnchanged": True, "corrections": proof["corrections"]}, indent=2))
+    print("Retained completed native cases: " + ", ".join(passed), flush=True)
     return passed
 
 

@@ -8,6 +8,7 @@ final class GalleonaireUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--reset-test-game"]
+        if self.name.contains("testLibraryStudyResumeAndFinish") { app.launchArguments += ["--study-speech-driver"] }
         app.launch()
     }
     func testLibraryStudyResumeAndFinish() throws {
@@ -40,7 +41,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertNotEqual(first, second)
         let answers = (0..<4).map { app.buttons["studyAnswer\($0)"].label }
         tap(element("closeLibrary"))
-        app.terminate(); app.launchArguments = ["--ui-testing"]; app.launch()
+        app.terminate(); app.launchArguments = ["--ui-testing", "--study-speech-driver"]; app.launch()
         tap(element("resumeStudy"))
         XCTAssertEqual(element("studyQuestion").label, second)
         XCTAssertEqual((0..<4).map { app.buttons["studyAnswer\($0)"].label }, answers)
@@ -52,7 +53,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(element("studyResult").waitForExistence(timeout: 5))
         XCTAssertTrue(element("studyResult").label.contains("1 correct. 1 incorrect. 50 percent accuracy."))
         tap(app.buttons["Done"])
-        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Statistics")).firstMatch)
+        selectTab("Statistics")
         reveal(element("overallAccuracy"))
         XCTAssertTrue(element("overallAccuracy").label.contains("1 correct out of 2 answered"))
         screenshot("library-study-statistics")
@@ -129,16 +130,18 @@ final class GalleonaireUITests: XCTestCase {
         let bank = try QuestionBank.bundled()
         let runs: [(String, Bool, Int)] = [("book3", false, (app.windows.firstMatch.frame.width > 600 ? 6 : 20)), ("all", true, 8), ("movies", false, 2), ("series", true, 2)]
         for (scope, deferred, count) in runs {
-            tap(app.buttons.matching(NSPredicate(format: "label == %@", "Settings")).firstMatch)
+            selectTab("Settings")
             let preference = element(deferred ? "studyFeedback-deferred" : "studyFeedback-immediate")
             tap(preference)
             XCTAssertTrue(preference.isSelected)
             app.terminate(); app.launchArguments = ["--ui-testing", "--study-speech-driver"]
             if scope == "movies" { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
             app.launch()
-            tap(app.buttons.matching(NSPredicate(format: "label == %@", "Settings")).firstMatch)
-            XCTAssertTrue(element(deferred ? "studyFeedback-deferred" : "studyFeedback-immediate").isSelected, "Global preference must persist through restart")
-            tap(app.buttons.matching(NSPredicate(format: "label == %@", "Game")).firstMatch)
+            selectTab("Settings")
+            let restoredPreference = app.buttons[deferred ? "studyFeedback-deferred" : "studyFeedback-immediate"]
+            reveal(restoredPreference)
+            XCTAssertTrue(restoredPreference.isSelected, "Global preference must persist through restart")
+            selectTab("Game")
             tap(element("newGame")); tap(element(scope == "all" ? "studyAll" : "category-" + scope)); tap(element("chooseStudy")); tap(element("beginStudy"))
             XCTAssertTrue(element("studyQuestion").waitForExistence(timeout: 10))
             recordStudyControls("question-" + scope)
@@ -230,6 +233,23 @@ final class GalleonaireUITests: XCTestCase {
         XCTFail("Control is not reachable: \(element)\n\(app.debugDescription)")
     }
     private func tap(_ element: XCUIElement) { reveal(element); element.tap() }
+    private func selectTab(_ title: String) {
+        let tab = app.buttons.matching(NSPredicate(format: "label == %@", title)).firstMatch
+        // At accessibility sizes iPad's native tab strip pages horizontally.
+        // A clipped tab can report hittable while the page arrow covers it.
+        for _ in 0..<4 {
+            let next = app.buttons["Next Page"], previous = app.buttons["Previous Page"]
+            if next.exists && next.isHittable && tab.exists && next.frame.intersects(tab.frame) {
+                next.tap()
+            } else if previous.exists && previous.isHittable && tab.exists && previous.frame.intersects(tab.frame) {
+                previous.tap()
+            } else {
+                tap(tab)
+                if tab.isSelected { return }
+            }
+        }
+        XCTAssertTrue(tab.isSelected, "The requested native tab must actually open: \(title)")
+    }
     private func centerForAudit(_ element: XCUIElement) {
         reveal(element)
         // Require the actual row to be visible above the native tab bar.
@@ -266,7 +286,7 @@ final class GalleonaireUITests: XCTestCase {
             app.frame.width > app.frame.height
         }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 10), .completed)
-        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Statistics")).firstMatch)
+        selectTab("Statistics")
     }
     private func clippedContrast(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
         guard issue.auditType == .contrast, let element = issue.element else { return false }
@@ -278,8 +298,8 @@ final class GalleonaireUITests: XCTestCase {
         // The XXXL fixture uses explicit visual review: iOS 27.2's pixel
         // audit reports unlocated findings and can time out (-56). Ordinary-size
         // Study screens retain all three automated audit types.
-        let types: XCUIAccessibilityAuditType = reviewUnattributedVisualIssues
-            ? .sufficientElementDescription : [.sufficientElementDescription, .contrast, .textClipped]
+        let types: [XCUIAccessibilityAuditType] = reviewUnattributedVisualIssues
+            ? [XCUIAccessibilityAuditType.sufficientElementDescription] : [.sufficientElementDescription, .contrast, .textClipped]
         if reviewUnattributedVisualIssues {
             screenshot("manual-review-largest-text-statistics")
             let tree = XCTAttachment(string: app.debugDescription)
@@ -287,13 +307,15 @@ final class GalleonaireUITests: XCTestCase {
             print("MANUAL VISUAL REVIEW REQUIRED: largest-text Statistics contrast and clipping; descriptive labels remain audited.")
         }
         do {
-            try app.performAccessibilityAudit(for: types) { issue in
+            for type in types {
+            try app.performAccessibilityAudit(for: type) { issue in
                 print("Accessibility audit: \(issue.detailedDescription). Element: \(issue.element?.debugDescription ?? "unavailable")")
                 if self.clippedContrast(issue), let element = issue.element, !element.label.isEmpty {
                     clippedLabels.insert(element.label)
                     return true
                 }
                 return false
+            }
             }
         } catch {
             let failure = error as NSError
@@ -395,7 +417,7 @@ final class GalleonaireUITests: XCTestCase {
         screenshot("model-exam-result")
         tap(element("closeExam"))
         // Native tabs may be at the bottom, in a toolbar, or at the top on iPad.
-        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Statistics")).firstMatch)
+        selectTab("Statistics")
         centerForAudit(element("answerAccuracy"))
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "answerAccuracy").count, 1)
         XCTAssertTrue(element("answerAccuracy").label.contains("73 correct out of 100 answered"))
@@ -507,7 +529,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(element("examTiming").exists)
     }
     func testPrivacyPolicyIsReadableInAppAndCanBeDismissed() {
-        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Settings")).firstMatch)
+        selectTab("Settings")
         tap(app.buttons["privacyPolicy"])
         XCTAssertTrue(element("privacyDataSummary").waitForExistence(timeout: 5))
         XCTAssertTrue(element("privacyDataSummary").label.contains("does not send your gameplay records"))
@@ -627,8 +649,8 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertNotEqual(old, replacement)
         XCTAssertTrue(replacement.hasPrefix("Question 1 of 15."))
         tap(app.tabBars.buttons["How to play"])
-        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Settings")).firstMatch)
-        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Game")).firstMatch)
+        selectTab("Settings")
+        selectTab("Game")
         XCTAssertEqual(element("questionText").label, replacement)
         relaunch()
         XCTAssertEqual(element("questionText").label, replacement)
@@ -647,7 +669,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(element("questionText").label.contains("Question 2 of 15."))
     }
     func testVolumeSlidersExposeFullRangeAndPersist() {
-        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Settings")).firstMatch)
+        selectTab("Settings")
         for id in ["musicVolume", "effectsVolume"] {
             let slider = app.sliders[id]
             reveal(slider)
@@ -666,7 +688,7 @@ final class GalleonaireUITests: XCTestCase {
             }
         }
         screenshot("iphone-settings-volume")
-        relaunch(); tap(app.buttons.matching(NSPredicate(format: "label == %@", "Settings")).firstMatch)
+        relaunch(); selectTab("Settings")
         XCTAssertEqual(app.sliders["musicVolume"].value as? String, "100%")
         XCTAssertEqual(app.sliders["effectsVolume"].value as? String, "100%")
     }
@@ -706,7 +728,9 @@ final class GalleonaireUITests: XCTestCase {
         screenshot("iphone-large-text-ladder")
     }
     func testHomeAccessibilityAudit() throws {
-        try app.performAccessibilityAudit(for: [.elementDetection, .sufficientElementDescription, .hitRegion, .contrast, .textClipped])
+        for type: XCUIAccessibilityAuditType in [.elementDetection, .sufficientElementDescription, .hitRegion, .contrast, .textClipped] {
+            try app.performAccessibilityAudit(for: type)
+        }
     }
     func testLargeTextHomeRemainsUnclippedAndPlayable() throws {
         app.terminate()
@@ -718,7 +742,7 @@ final class GalleonaireUITests: XCTestCase {
         XCTAssertTrue(element("questionText").exists)
     }
     func testEverySoundHasItsOwnPreviewButton() {
-        tap(app.buttons.matching(NSPredicate(format: "label == %@", "Settings")).firstMatch)
+        selectTab("Settings")
         for event in ["correct", "incorrect", "fiftyFifty", "audience", "swapQuestion", "nextQuestion", "milestone", "majorMilestone", "finalQuestion", "victory"] {
             let preview = app.buttons["preview-\(event)"]
             tap(preview)

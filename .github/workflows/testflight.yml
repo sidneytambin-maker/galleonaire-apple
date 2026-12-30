@@ -40,7 +40,7 @@ jobs:
       - if: matrix.stage == 'unit'
         run: python3 -m unittest discover -s Scripts -p 'test_*.py' -v
       - if: matrix.stage != 'unit'
-        run: brew install xcodegen
+        run: python3 Scripts/install_xcodegen.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -61,13 +61,13 @@ jobs:
     needs: validation
     if: github.ref == 'refs/heads/main'
     runs-on: macos-26-intel
-    timeout-minutes: 120
+    timeout-minutes: 210
     environment: testflight
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: brew install xcodegen
+      - run: python3 Scripts/install_xcodegen.py
       - name: Validate native targets in the signing runner
         env:
           GH_TOKEN: ${{ github.token }}
