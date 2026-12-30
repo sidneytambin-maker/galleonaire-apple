@@ -27,7 +27,7 @@ struct LibraryView: View {
                 else {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 20) {
-                            Text("Choose your story").font(.system(.title2, design: .serif, weight: .bold))
+                            Text("Choose your quiz").font(.system(.title2, design: .serif, weight: .bold))
                                 .foregroundStyle(Palette.gold).accessibilityAddTraits(.isHeader).accessibilityFocused($heading)
                             Text("Explore a familiar book, the wider series or the screen adaptations. Then choose a challenge or learn at your own pace.")
                                 .font(.subheadline)

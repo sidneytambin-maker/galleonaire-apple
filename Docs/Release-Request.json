@@ -3,10 +3,10 @@
   "version": "1.2.1",
   "channel": "testflight",
   "uploadAfterNativeValidation": true,
-  "revision": 35,
+  "revision": 36,
   "ownerSideBySideAfterValidation": true,
   "reuseValidationRuns": {
-    "unit": 52774329697
+    "unit": 52784179460
   },
   "runnerAcquisitionAttempts": 1,
   "recheckValidationStages": [
@@ -20,5 +20,6 @@
     "runtimeSelection": "latest-installed",
     "requirementVerifiedOn": "2026-12-29"
   },
-  "studyVoiceFollowup": 52774329697
+  "studyVoiceFollowup": 52784179460,
+  "pendingStudyBeta": 88
 }

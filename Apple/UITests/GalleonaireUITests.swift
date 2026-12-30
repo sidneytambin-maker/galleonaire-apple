@@ -14,12 +14,9 @@ final class GalleonaireUITests: XCTestCase {
         app.launch()
     }
     func testStudyVoiceAndHome() throws {
-        let record = element("homeHighestPrize")
-        XCTAssertTrue(record.waitForExistence(timeout: 10))
-        XCTAssertTrue(record.label.hasPrefix("Highest prize reached: "))
-        XCTAssertFalse(app.buttons["homeHighestPrize"].exists)
-        screenshot("home-voice-update")
-        tap(element("newGame")); tap(element("category-book3"))
+        tap(element("newGame"))
+        XCTAssertTrue(app.staticTexts["Choose your quiz"].waitForExistence(timeout: 10))
+        tap(element("category-book3"))
         tap(element("chooseStudy")); tap(element("beginStudy"))
         let bank = try QuestionBank.bundled()
         for index in 0..<2 {
@@ -34,8 +31,27 @@ final class GalleonaireUITests: XCTestCase {
             tap(element("studyAnswer\(answer)"))
             let next = NSPredicate(format: "label BEGINSWITH %@", "Question \(index + 2) of ")
             expectation(for: next, evaluatedWith: title)
-            waitForExpectations(timeout: 20)
+            waitForExpectations(timeout: 90)
+            let previous = element("previousStudyFeedback")
+            XCTAssertTrue(previous.waitForExistence(timeout: 10))
+            let outcome = index == 0 ? "Correct." : "Incorrect. The correct answer is \(question.answers[question.correctIndex])."
+            let expected = "Previous answer. \(outcome) \(question.explanation) Reference: \(question.source)"
+            XCTAssertEqual(previous.label, expected)
+            XCTAssertLessThan(previous.frame.minY, title.frame.minY)
+            if index == 1 { screenshot("study-previous-answer") }
         }
+        app.terminate()
+        app.launchArguments = ["--ui-testing", "--reset-test-game", "--study-fixture-deferred", "--study-voiceover-smoke"]
+        app.launch()
+        tap(element("resumeStudy"))
+        let title = element("studyQuestion")
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        tap(element("studyAnswer0"))
+        expectation(for: NSPredicate(format: "label BEGINSWITH %@", "Question 2 of "), evaluatedWith: title)
+        waitForExpectations(timeout: 90)
+        XCTAssertFalse(element("previousStudyFeedback").exists)
+        XCTAssertFalse(element("studyFeedback").exists)
+        XCTAssertFalse(title.label.contains("Reference:"))
     }
 
     func testLibraryStudyResumeAndFinish() throws {

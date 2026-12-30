@@ -73,6 +73,21 @@ def pending_review_outcome(result):
     raise TimeoutError("Apple availability is unresolved outside an ordinary pending review")
 
 
+def pending_study_reviews(apple, metadata):
+    # Read existing submissions without withdrawing or expiring any build.
+    pending = {}
+    for number in (86, 87):
+        _, previous = checked_build(apple, number, metadata["version"])
+        reviews = apple.request("GET", query("betaAppReviewSubmissions", build=previous))["data"]
+        if len(reviews) > 1:
+            raise ValueError("Ambiguous earlier submission")
+        if reviews:
+            state = reviews[0]["attributes"]["betaReviewState"]
+            if state != "APPROVED":
+                pending[str(number)] = state
+    return pending
+
+
 def complete(run_id, review_wait_seconds=3600):
     if not 0 <= review_wait_seconds <= 3600: raise ValueError("Review wait must be between zero and 3600 seconds")
     run = native_gate(run_id)
@@ -90,7 +105,15 @@ def complete(run_id, review_wait_seconds=3600):
     if not any(item["attributes"].get("locale") == metadata["primaryLocale"] and item["attributes"].get("description") == metadata["description"] for item in saved):
         raise ValueError("Apple did not retain the updated beta description")
     configure_review_and_notifications(apple, app_id, build_id, metadata["reviewNotes"])
-    result = submit(client(), run["run_number"], metadata)
+    pending = {}
+    if run["run_number"] == 88 and metadata["version"] == "1.2.1":
+        pending = pending_study_reviews(apple, metadata)
+    if pending:
+        from beta_release import prepare
+        result = prepare(client(), run["run_number"], metadata)
+        result.update(priorBetaReviews=pending, monitoringState="WAITING_FOR_PREVIOUS_BUILD")
+    else:
+        result = submit(client(), run["run_number"], metadata)
     result.update(version=metadata["version"], reviewNotesVerified=True, automaticNotificationsVerified=True,
                   groups=[metadata["internalGroup"], metadata["externalGroup"]])
     report = ROOT / "Artifacts/testflight-beta-status.json"
@@ -102,7 +125,7 @@ def complete(run_id, review_wait_seconds=3600):
         result.update(releaseRunId=str(run_id), releaseCommit=run["head_sha"])
         report.write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps(result), flush=True)
-        if result["availableForTesting"]:
+        if result["availableForTesting"] or pending:
             return result
         if result["externalBuildState"] in {"BETA_REJECTED", "EXPIRED", "FAILED"}:
             raise ValueError("Apple did not make this build available to external testers")

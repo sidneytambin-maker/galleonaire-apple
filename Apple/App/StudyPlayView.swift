@@ -32,6 +32,14 @@ struct StudyPlayView: View {
                             Text(session.feedbackMode == .deferred ? "Results at the end" : "Immediate feedback")
                                 .font(.caption)
                         }
+                        // Keep the last explanation immediately before the next heading.
+                        // The saved answer includes its shuffled choices and exact source.
+                        if session.feedbackMode == .immediate,
+                           let history = session.details?.history,
+                           let previous = history.dropLast(session.selectedAnswer != nil && !session.awaitingReshuffle ? 1 : 0).last {
+                            StudyAnswerFeedback(session: session, previous: previous)
+                                .id("previousStudyFeedback")
+                        }
                         if session.awaitingReshuffle {
                             VStack(alignment: .leading, spacing: 12) {
                                 Text("You have completed all \(session.deck.count) questions in this bank.")
@@ -99,7 +107,13 @@ struct StudyPlayView: View {
                     scroll.scrollTo("studyExhausted", anchor: .top)
                     focus = .exhausted(request.position)
                 } else if !request.exhausted && session.selectedAnswer == nil {
+                    #if os(iOS)
+                    if session.feedbackMode == .immediate, session.details?.history.last != nil {
+                        scroll.scrollTo("previousStudyFeedback", anchor: .top)
+                    } else { scroll.scrollTo("studyQuestion", anchor: .top) }
+                    #else
                     scroll.scrollTo("studyQuestion", anchor: .top)
+                    #endif
                     focus = .question(request.position)
                 } else { return }
                 feedback.focusApplied(request)
@@ -185,36 +199,47 @@ struct StudyPlayView: View {
             }.padding(14).background(Palette.panel, in: RoundedRectangle(cornerRadius: 14))
                 .overlay(RoundedRectangle(cornerRadius: 14).stroke(accent.opacity(selected || (revealed && correct) ? 1 : 0.35), lineWidth: selected ? 2 : 1))
         }.buttonStyle(.plain).accessibilityLabel(session.question.answers[index])
-            .accessibilityValue(selected ? "Selected" : "")
-            .accessibilityHint(session.selectedAnswer == nil ? "Records your answer" : "Answer already recorded")
+            // A changing value/hint on the activated button can speak over the
+            // feedback. Keep that focus target stable until the next question.
             .accessibilityIdentifier("studyAnswer\(index)")
     }
 }
 
 private struct StudyAnswerFeedback: View {
     let session: StudySession
+    var previous: StudyAnswer? = nil
+    private var question: Question { previous?.question ?? session.question }
+    private var correct: Bool { previous?.correct ?? session.wasCorrect }
+    private var spokenText: String {
+        guard let previous else { return session.feedbackText }
+        let outcome = previous.correct ? "Correct." : "Incorrect. The correct answer is \(question.answers[question.correctIndex])."
+        return "Previous answer. \(outcome) \(question.explanation) Reference: \(question.source)"
+    }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
     private var deferred: Bool { session.feedbackMode == .deferred }
-    private var color: Color { deferred ? Palette.gold : session.wasCorrect ? Palette.mint : Palette.rose }
+    private var color: Color { deferred ? Palette.gold : correct ? Palette.mint : Palette.rose }
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label(deferred ? "Answer recorded" : session.wasCorrect ? "Correct" : "Incorrect",
-                  systemImage: deferred ? "checkmark.circle" : session.wasCorrect ? "checkmark.seal.fill" : "xmark.circle.fill")
+            if previous != nil {
+                Text("Previous answer").font(.caption.weight(.semibold))
+            }
+            Label(deferred ? "Answer recorded" : correct ? "Correct" : "Incorrect",
+                  systemImage: deferred ? "checkmark.circle" : correct ? "checkmark.seal.fill" : "xmark.circle.fill")
                 .font(.headline).foregroundStyle(color)
             if !deferred {
-                if !session.wasCorrect { Text("Correct answer: \(session.question.answers[session.question.correctIndex])").fontWeight(.semibold) }
-                Text(session.question.explanation)
-                Text(session.question.source).font(.subheadline)
+                if !correct { Text("Correct answer: \(question.answers[question.correctIndex])").fontWeight(.semibold) }
+                Text(question.explanation)
+                Text(question.source).font(.subheadline)
             }
         }.padding().frame(maxWidth: .infinity, alignment: .leading)
-            .background(deferred ? Palette.panel : session.wasCorrect ? Color(red: 0.025, green: 0.22, blue: 0.12) : Color(red: 0.30, green: 0.055, blue: 0.07), in: RoundedRectangle(cornerRadius: 18))
+            .background(deferred ? Palette.panel : correct ? Color(red: 0.025, green: 0.22, blue: 0.12) : Color(red: 0.30, green: 0.055, blue: 0.07), in: RoundedRectangle(cornerRadius: 18))
             .overlay(RoundedRectangle(cornerRadius: 18).stroke(color, lineWidth: 2))
-            .scaleEffect(reduceMotion || appeared ? 1 : 0.97)
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.3), value: appeared)
+            .scaleEffect(reduceMotion || previous != nil || appeared ? 1 : 0.97)
+            .animation(reduceMotion || previous != nil ? nil : .easeOut(duration: 0.3), value: appeared)
             .onAppear { appeared = true }
-            .accessibilityElement(children: .ignore).accessibilityLabel(session.feedbackText)
-            .accessibilityIdentifier("studyFeedback")
+            .accessibilityElement(children: .ignore).accessibilityLabel(spokenText)
+            .accessibilityIdentifier(previous == nil ? "studyFeedback" : "previousStudyFeedback")
     }
 }
 

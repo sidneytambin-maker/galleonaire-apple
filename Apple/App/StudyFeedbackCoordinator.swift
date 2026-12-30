@@ -4,6 +4,7 @@ import GalleonaireCore
 import OSLog
 #if os(iOS)
 import UIKit
+import Accessibility
 #else
 import WatchKit
 #endif
@@ -32,6 +33,8 @@ struct StudyFocusRequest: Equatable {
     private var focusSerial: UInt64 = 0
     #if os(iOS)
     private var announcementObserver: NSObjectProtocol?
+    private var postedAt: ContinuousClock.Instant?
+    private var postedText: String?
     private var retried: StudyPosition?
     private var recovery: (position: StudyPosition, text: String)?
     // After two interrupted attempts, read the saved feedback as
@@ -126,14 +129,14 @@ struct StudyFocusRequest: Equatable {
             #if os(iOS)
             recovery = nil
             #if DEBUG
-            if simulateVoiceOver || Self.voiceOverRunning {
-                announce(text, for: playback)
+            if Self.voiceOverRunning || simulateVoiceOver {
+                scheduleAnnouncement(text, for: playback)
                 return
             }
             #else
             // Only VoiceOver speaks feedback on a user's iPhone or iPad.
             // No independent synthesizer can change the user's voice on retry.
-            announce(text, for: playback)
+            scheduleAnnouncement(text, for: playback)
             return
             #endif
             #endif
@@ -182,9 +185,16 @@ struct StudyFocusRequest: Equatable {
     }
     #endif
 
+    private func scheduleAnnouncement(_ text: String, for playback: StudyPlayback) {
+        // Let SwiftUI commit the selection and feedback card before speaking.
+        // Never post from inside the button activation or its onChange transaction.
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.active, self.visible, self.token == playback else { return }
+            self.announce(text, for: playback)
+        }
+    }
+
     private func announce(_ text: String, for playback: StudyPlayback) {
-        // Build 86 already requested assistive settings from AVSpeechSynthesizer.
-        // Send plain text to VoiceOver itself so it owns voice, pitch and rate.
         let center = NotificationCenter.default
         announcementObserver = center.addObserver(
             forName: UIAccessibility.announcementDidFinishNotification, object: nil, queue: .main
@@ -194,35 +204,60 @@ struct StudyFocusRequest: Equatable {
                   let finished = event.userInfo?[UIAccessibility.announcementWasSuccessfulUserInfoKey] as? Bool
             else { return }
             Task { @MainActor [weak self] in
-                guard let self, self.active, self.visible, self.token == playback else { return }
-                if finished {
+                guard let self, self.active, self.visible, self.token == playback,
+                      let posted = self.postedAt, self.postedText == text else { return }
+                // A synchronous acknowledgement cannot represent the reading of a
+                // whole explanation. Reject it, never advance on an estimated timer.
+                let elapsed = posted.duration(to: .now)
+                let premature = elapsed < .seconds(Double(text.split(whereSeparator: \.isWhitespace).count) / 30)
+                self.log.notice("voice-return index=\(playback.position.index) success=\(finished) premature=\(premature)")
+                if finished && !premature {
                     self.apply(self.flow.completed(playback))
                 } else {
                     self.recoverSpeech(playback)
                 }
             }
         }
+        var announcement = AttributedString(text)
+        announcement.accessibilitySpeechAnnouncementPriority = .high
+        postedAt = .now
+        postedText = text
         #if DEBUG
         if simulateVoiceOver {
-            // The simulator has no VoiceOver. Exercise the real observer with a
-            // cancellation, same-voice retry, and duplicate terminal event.
-            let success = playback.position.index != 1 || retried == playback.position
-            assert(text.contains("Reference:") || text == "Answer recorded.")
-            for _ in 0..<2 {
-                center.post(name: UIAccessibility.announcementDidFinishNotification, object: nil,
-                            userInfo: [UIAccessibility.announcementStringValueUserInfoKey: text,
-                                       UIAccessibility.announcementWasSuccessfulUserInfoKey: success])
+            // Exercise the interruption path once. A success must come from
+            // AVSpeechSynthesizer.didFinish after speaking the actual content.
+            if playback.position.index == 1 && retried != playback.position {
+                simulatorCompletion(false)
+                return
             }
+            let driver = AVSpeechSynthesizer()
+            driver.delegate = self
+            driver.usesApplicationAudioSession = false
+            synthesizer = driver
+            let speech = AVSpeechUtterance(string: String(announcement.characters))
+            assert(speech.speechString == session?.feedbackText)
+            if session?.feedbackMode == .deferred { assert(speech.speechString == "Answer recorded.") }
+            speech.prefersAssistiveTechnologySettings = true
+            utterance = speech
+            driver.speak(speech)
             return
         }
         #endif
         guard Self.voiceOverRunning else {
-            // A toggle may reach UIKit before the SwiftUI environment updates.
             if let advance { synchronize(session, active: active, voiceOver: false, advance: advance) }
             return
         }
-        UIAccessibility.post(notification: .announcement, argument: text)
+        AccessibilityNotification.Announcement(announcement).post()
     }
+
+    #if DEBUG
+    private func simulatorCompletion(_ success: Bool) {
+        guard let postedText else { return }
+        NotificationCenter.default.post(name: UIAccessibility.announcementDidFinishNotification, object: nil,
+            userInfo: [UIAccessibility.announcementStringValueUserInfoKey: postedText,
+                       UIAccessibility.announcementWasSuccessfulUserInfoKey: success])
+    }
+    #endif
 
     private func recoverSpeech(_ playback: StudyPlayback) {
         guard self.token == playback, active, visible, let session,
@@ -241,6 +276,7 @@ struct StudyFocusRequest: Equatable {
     #endif
     private func stopDriver() {
         #if os(iOS)
+        postedAt = nil; postedText = nil
         if let announcementObserver {
             NotificationCenter.default.removeObserver(announcementObserver)
             self.announcementObserver = nil
@@ -271,6 +307,13 @@ struct StudyFocusRequest: Equatable {
             // Completion already ended the utterance; there is nothing to stop.
             self.synthesizer?.delegate = nil
             self.synthesizer = nil
+            #if os(iOS) && DEBUG
+            if self.simulateVoiceOver {
+                assert(self.postedText == utterance.speechString && self.postedText == self.session?.feedbackText)
+                self.simulatorCompletion(true)
+                return
+            }
+            #endif
             self.apply(self.flow.completed(token))
         }
     }
