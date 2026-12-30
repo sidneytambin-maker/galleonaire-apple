@@ -291,14 +291,64 @@ def ios_study_source(source):
                   source, flags=re.MULTILINE | re.DOTALL).strip()
 
 
+def without_ios_blocks(source):
+    """Keep every line outside iOS conditionals, including Watch else bodies."""
+    kept, depth, include = [], 0, True
+    for line in source.splitlines(keepends=True):
+        directive = line.strip()
+        if not depth:
+            if directive == "#if os(iOS)":
+                depth, include = 1, False
+            else:
+                kept.append(line)
+            continue
+        if directive.startswith("#if "):
+            depth += 1
+        elif directive == "#endif":
+            depth -= 1
+            if depth == 0:
+                continue
+        elif depth == 1 and directive == "#else":
+            include = True
+            continue
+        elif depth == 1 and directive.startswith("#elseif"):
+            raise ValueError("Unexpected platform directive")
+        if include:
+            kept.append(line)
+    if depth:
+        raise ValueError("Unbalanced platform directives")
+    return "".join(kept)
+
+
 def reviewed_native_changes(changes, proof, device, allowed_tests):
     platform = proof.get("watchStudyUI")
     study = "Apple/App/StudyPlayView.swift"
+    view_revision = "HEAD"
+    followup = proof.get("iosSpeechUI")
+    if followup:
+        # Prove the exact changes since the last Watch pass disappear on
+        # watchOS before applying any earlier platform-specific proof.
+        if device != "Watch" and any("Study" in test for test in allowed_tests):
+            return False
+        view_revision = followup["base"]
+        changes = changes.copy()
+        if set(followup["files"]) != {study, "Apple/App/StudyFeedbackCoordinator.swift"}:
+            return False
+        for path, pair in followup["files"].items():
+            if path not in changes or changes[path][1] != pair[1]:
+                return False
+            if git("rev-parse", view_revision + ":" + path) != pair[0]:
+                return False
+            if without_ios_blocks(git("show", view_revision + ":" + path)) != without_ios_blocks(git("show", "HEAD:" + path)):
+                return False
+            baseline = changes.pop(path)[0]
+            if baseline != pair[0]:
+                changes[path] = (baseline, pair[0])
     ordinary = {path: pair for path, pair in changes.items() if path != study}
     if not reviewed_test_changes(ordinary, proof["corrections"]): return False
     if study not in changes: return True
     if not platform or changes[study] != (platform["baselineBlob"], platform["currentBlob"]): return False
-    before, after = git("show", proof["commit"] + ":" + study), git("show", "HEAD:" + study)
+    before, after = git("show", proof["commit"] + ":" + study), git("show", view_revision + ":" + study)
     if ios_study_source(before) != ios_study_source(after): return False
     # The shared iOS body is byte-for-byte unchanged after conditional removal.
     # On Watch only completed non-Study scenarios can survive this UI repair.
@@ -343,7 +393,7 @@ def retained_native_case_proof(request, proof, target, tests, device):
         "sourceRun": proof["run"], "sourceCommit": proof["commit"], "sourceJob": job["id"],
         "device": device, "passedTests": passed, "toolchain": request["nativeToolchain"],
         "verifiedPlatformScopeUnchanged": True, "corrections": proof["corrections"],
-        "watchStudyUI": proof.get("watchStudyUI")}, indent=2))
+        "watchStudyUI": proof.get("watchStudyUI"), "iosSpeechUI": proof.get("iosSpeechUI")}, indent=2))
     print("Retained completed native cases: " + ", ".join(passed), flush=True)
     return passed
 

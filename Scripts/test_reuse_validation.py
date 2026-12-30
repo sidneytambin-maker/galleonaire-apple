@@ -9,6 +9,15 @@ from reuse_validation import eligible, reviewed_test_changes, parse_model_report
 
 
 class ReuseValidationTests(unittest.TestCase):
+    def test_speech_recovery_retains_only_unchanged_watch_code(self):
+        source = "common\n#if os(iOS)\n#if DEBUG\nfault\n#endif\nrecovery\n#else\nwatch\n#endif\n"
+        self.assertEqual(reuse_validation.without_ios_blocks(source), "common\nwatch\n")
+        self.assertNotEqual(reuse_validation.without_ios_blocks(source.replace("watch", "other")), "common\nwatch\n")
+        with self.assertRaises(ValueError):
+            reuse_validation.without_ios_blocks(source[:-8])
+        proof = {"iosSpeechUI": {"base": "previous"}}
+        self.assertFalse(reuse_validation.reviewed_native_changes({}, proof, "iPhone", ["testAStudySpeechSettingsAndRecovery"]))
+
     def test_watch_only_body_cannot_retain_changed_ios_or_study_watch_evidence(self):
         path = "Apple/App/StudyPlayView.swift"
         before = "struct Study {\n            .toolbar { unchanged }\n}\n"

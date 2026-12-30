@@ -35,6 +35,9 @@ struct StudyPlayView: View {
                         if session.awaitingReshuffle {
                             VStack(alignment: .leading, spacing: 12) {
                                 Text("You have completed all \(session.deck.count) questions in this bank.")
+                                #if os(iOS)
+                                .accessibilityLabel(feedback.heading("You have completed all \(session.deck.count) questions in this bank.", for: session))
+                                #endif
                                     .font(.headline).accessibilityAddTraits(.isHeader)
                                     .accessibilityFocused($focus, equals: .exhausted(StudyPosition(session)))
                                     .id("studyExhausted")
@@ -129,7 +132,11 @@ struct StudyPlayView: View {
             .background(Palette.panel, in: RoundedRectangle(cornerRadius: 18))
             .overlay(RoundedRectangle(cornerRadius: 18).stroke(Palette.gold.opacity(0.5), lineWidth: 1))
             .accessibilityElement(children: .ignore)
+            #if os(iOS)
+            .accessibilityLabel(feedback.heading("Question \(session.index + 1) of \(session.deck.count). \(session.question.text)", for: session))
+            #else
             .accessibilityLabel("Question \(session.index + 1) of \(session.deck.count). \(session.question.text)")
+            #endif
             .accessibilityAddTraits(.isHeader).accessibilityFocused($focus, equals: .question(StudyPosition(session)))
             .accessibilityIdentifier("studyQuestion").id("studyQuestion")
     }

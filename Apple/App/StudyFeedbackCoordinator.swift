@@ -30,6 +30,20 @@ struct StudyFocusRequest: Equatable {
     private var token: StudyPlayback?
     private var synthesizer: AVSpeechSynthesizer?
     private var focusSerial: UInt64 = 0
+    #if os(iOS)
+    private var retried: StudyPosition?
+    private var recovery: (position: StudyPosition, text: String)?
+    // When speech services twice fail to start, read the saved feedback as
+    // part of the next focus event. Never send a competing announcement.
+    func heading(_ title: String, for current: StudySession) -> String {
+        guard let recovery, current.selectedAnswer == nil || current.awaitingReshuffle,
+              recovery.position.session == current.id, recovery.position.cycle == current.cycle,
+              current.index == recovery.position.index + 1 ||
+                (current.awaitingReshuffle && current.index == recovery.position.index)
+        else { return title }
+        return recovery.text + " " + title
+    }
+    #endif
     private let log = Logger(subsystem: "com.sidneytambin.galleonaire.study", category: "transition")
     private var focusObserver: NSObjectProtocol?
 
@@ -67,6 +81,10 @@ struct StudyFocusRequest: Equatable {
         apply(flow.synchronize(session, active: self.active, spoken: spoken))
     }
     func exit() {
+        #if os(iOS)
+        retried = nil
+        recovery = nil
+        #endif
         visible = false; active = false; advance = nil; focusRequest = nil
         apply(flow.exit())
     }
@@ -106,6 +124,23 @@ struct StudyFocusRequest: Equatable {
             let speech = AVSpeechUtterance(string: text)
             speech.prefersAssistiveTechnologySettings = true
             utterance = speech
+            #if os(iOS)
+            recovery = nil
+            // Limit silent startup only. didStart disarms this task, so
+            // speech rate, pauses and long references have no time limit.
+            clockTask = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(12))
+                guard !Task.isCancelled, let self, self.token == playback,
+                      self.active, self.visible else { return }
+                self.log.notice("speech-no-start index=\(playback.position.index) generation=\(playback.generation)")
+                self.recoverSpeech(playback)
+            }
+            #if DEBUG
+            if playback.position.index == 5 && session.feedbackMode == .immediate &&
+                ProcessInfo.processInfo.arguments.contains("--study-inject-missing-start") &&
+                ProcessInfo.processInfo.arguments.contains("--ui-testing") { return }
+            #endif
+            #endif
             driver.speak(speech)
         } else {
             let seconds = max(2.5, Double(text.split(whereSeparator: \.isWhitespace).count) / 2.5)
@@ -116,6 +151,22 @@ struct StudyFocusRequest: Equatable {
             }
         }
     }
+    #if os(iOS)
+    private func recoverSpeech(_ playback: StudyPlayback) {
+        guard self.token == playback, active, visible, let session,
+              StudyPosition(session) == playback.position else { return }
+        if retried != playback.position {
+            retried = playback.position
+            apply(flow.interrupted(playback))
+        } else {
+            log.notice("speech-focus-recovery index=\(playback.position.index)")
+            if spoken {
+                recovery = (playback.position, session.feedbackText)
+            }
+            apply(flow.completed(playback))
+        }
+    }
+    #endif
     private func stopDriver() {
         // Invalidate before stopping: the resulting asynchronous didCancel is stale.
         let driver = synthesizer
@@ -128,6 +179,10 @@ struct StudyFocusRequest: Equatable {
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
         Task { @MainActor [weak self] in
             guard let self, self.utterance === utterance, let token = self.token else { return }
+            #if os(iOS)
+            self.clockTask?.cancel()
+            self.clockTask = nil
+            #endif
             self.log.notice("speech-started session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
         }
     }
@@ -145,7 +200,11 @@ struct StudyFocusRequest: Equatable {
         Task { @MainActor [weak self] in
             guard let self, self.utterance === utterance, let token = self.token else { return }
             self.log.notice("speech-interrupted session=\(token.position.session.uuidString, privacy: .public) index=\(token.position.index) generation=\(token.generation)")
+            #if os(iOS)
+            self.recoverSpeech(token)
+            #else
             self.apply(self.flow.interrupted(token))
+            #endif
         }
     }
 }
