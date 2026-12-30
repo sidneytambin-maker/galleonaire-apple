@@ -1,28 +1,38 @@
+# Manual diagnostics only. Release and signing remain gated by TestFlight Release.
 workflows:
   native-validation:
-    name: Galleonaire iPhone and Watch validation
+    name: Galleonaire – one native check
     instance_type: mac_mini_m2
-    max_build_duration: 60
+    max_build_duration: 45
+    inputs:
+      stage:
+        description: Choose only the outstanding device or unsigned archive check
+        type: choice
+        options: [iPhone, iPad, Watch, archive]
+      scenario:
+        description: Select one simulator case (ignored for archive)
+        type: choice
+        default: Study
+        options: [Study, Resume, Deferred, Classic, OWL, NEWT]
     environment:
-      xcode: latest
+      xcode: "26.6"
     scripts:
-      - name: Prepare project tools
-        script: |
-          set -euo pipefail
-          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
-      - name: Validate questions, test both apps, and archive
+      - name: Run a single unsigned diagnostic on the selected revision
         script: |
           set -euo pipefail
           mkdir -p Artifacts
-          trap 'tar -czf native-validation.tar.gz Artifacts' EXIT
           git rev-parse HEAD > Artifacts/source-revision.txt
-          python3 Scripts/question_pack.py
-          python3 -m unittest discover -s Scripts -p 'test_*.py' -v
-          python3 Scripts/ci.py --stage all
-          printf 'All validation stages completed successfully.\n' > Artifacts/native-validation-passed.txt
+          export RUNNER_TEMP="$(mktemp -d)" GITHUB_PATH="$PWD/Artifacts/tool-path.txt"
+          python3 Scripts/install_xcodegen.py
+          export PATH="$(cat "$GITHUB_PATH"):$PATH"
+          if [ '${{ inputs.stage }}' = archive ]; then
+            python3 Scripts/ci.py --stage archive
+          else
+            python3 Scripts/codemagic_case.py '${{ inputs.stage }}' '${{ inputs.scenario }}'
+          fi
     artifacts:
-      - native-validation.tar.gz
       - Artifacts/*.log
       - Artifacts/*.json
       - Artifacts/source-revision.txt
-      - Artifacts/native-validation-passed.txt
+      - Artifacts/*-attachments/*.png
+      - Artifacts/*-attachments/*.txt
