@@ -33,6 +33,15 @@ else:
         "containsBuild": any(item["id"] == build_id for item in
             apple.request("GET", "betaGroups/" + group + "/relationships/builds")["data"])}
         for name, group in zip([metadata["internalGroup"], metadata["externalGroup"]], groups)]
+    # Build 87 received ANOTHER_BUILD_IN_REVIEW. Observe the previous
+    # submission directly, without expiring it or changing either group.
+    if (str(args.verified_run) == "52784179460" and report["buildNumber"] == "87"
+            and report["version"] == "1.2.1" and not report["betaReviewState"]
+            and report["externalBuildState"] == "READY_FOR_BETA_SUBMISSION"):
+        from beta_release import query
+        _, previous = checked_build(apple, 86, "1.2.1")
+        earlier = apple.request("GET", query("betaAppReviewSubmissions", build=previous))["data"]
+        report["build86Review"] = earlier[0]["attributes"]["betaReviewState"] if len(earlier) == 1 else None
 output = ROOT / "Artifacts/testflight-read-only-status.json"
 output.parent.mkdir(exist_ok=True)
 output.write_text(json.dumps(report, indent=2) + "\n")

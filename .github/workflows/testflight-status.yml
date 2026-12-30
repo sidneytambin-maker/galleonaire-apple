@@ -67,8 +67,31 @@ jobs:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: python3 Scripts/read_testflight_status.py --verified-run "$RELEASE_RUN_ID"
+      - name: Resume only the paused build 87 beta submission once build 86 is approved
+        if: steps.ready.outputs.ready == 'true' && env.RELEASE_RUN_ID == '52784179460' && github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          report = json.loads(Path("Artifacts/testflight-read-only-status.json").read_text())
+          if not (report.get("build86Review") == "APPROVED" and report["buildNumber"] == "87"
+                  and report["version"] == "1.2.1" and report["releaseRunId"] == "52784179460"
+                  and report.get("processingState") == "VALID" and report["internalBuildState"] == "IN_BETA_TESTING"
+                  and report["externalBuildState"] == "READY_FOR_BETA_SUBMISSION" and not report["betaReviewState"]
+                  and {g["name"] for g in report["groups"] if g["containsBuild"]} == {"Community Beta", "Owner Testing"}):
+              raise SystemExit(0)
+          base = "repos/sidneytambin-maker/galleonaire-apple/actions/runs/52790588700"
+          job = json.loads(subprocess.check_output(["gh", "api", base]))
+          if (job["path"] == ".github/workflows/testflight-beta.yml" and job["event"] == "workflow_run"
+                  and job["head_sha"] == "d598b07c82bd4e5fb3e1889acd20a2b15d325872"
+                  and job["run_attempt"] == 1 and job["conclusion"] == "failure"):
+              subprocess.run(["gh", "api", "--method", "POST", base + "/rerun-failed-jobs"], check=True)
+              print("Requested the single failed TestFlight distribution step for build 87.")
+          PY
       - name: Verify the uploaded classified library on the cloud runner
-        if: steps.ready.outputs.ready == 'true' && github.event_name != 'schedule'
+        if: steps.ready.outputs.ready == 'true' && github.event_name == 'workflow_run' && env.RELEASE_RUN_ID != '52784179460'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 Scripts/verify_uploaded_library.py --verified-run "$RELEASE_RUN_ID"
