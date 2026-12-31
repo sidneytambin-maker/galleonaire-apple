@@ -6,9 +6,6 @@ struct StudyPlayView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @AccessibilityFocusState private var focus: StudyFocus?
-    #if os(iOS)
-    @AccessibilityFocusState(for: .voiceOver) private var focusedAnswer: Int?
-    #endif
     @ObservedObject var feedback: StudyFeedbackCoordinator
     @State private var completed: StudyResult?
     let saveIdentifier: String
@@ -58,13 +55,16 @@ struct StudyPlayView: View {
                             }.padding().background(Palette.panel, in: RoundedRectangle(cornerRadius: 18))
                         } else {
                             question(session)
-                            // Stable controls survive answer acceptance. Removing the focused
-                            // button caused VoiceOver to choose arbitrary neighbouring controls.
                             VStack(spacing: 10) {
                                 ForEach(0..<4, id: \.self) { index in
                                     answer(session, index: index)
                                 }
                             }
+                            #if os(iOS)
+                            // Never recycle an activated accessibility element for the next
+                            // question, including another pass through the same bank.
+                            .id(StudyPosition(session))
+                            #endif
                             if session.selectedAnswer != nil {
                                 StudyAnswerFeedback(session: session).id("studyFeedback")
                             }
@@ -185,33 +185,39 @@ struct StudyPlayView: View {
         .overlay(alignment: .top) { Rectangle().fill(Palette.gold.opacity(0.5)).frame(height: 1).accessibilityHidden(true) }
     }
     #endif
-    private func answer(_ session: StudySession, index: Int) -> some View {
+    @ViewBuilder private func answer(_ session: StudySession, index: Int) -> some View {
+        #if os(iOS)
+        if session.selectedAnswer == nil {
+            answerButton(session, index: index)
+        } else {
+            // The locked choices are visual context only. No outgoing Button,
+            // activation target or standalone answer label survives into speech.
+            answerFace(session, index: index).accessibilityHidden(true)
+        }
+        #else
+        answerButton(session, index: index)
+        #endif
+    }
+    private func answerButton(_ session: StudySession, index: Int) -> some View {
+        Button {
+            guard session.selectedAnswer == nil else { return }
+            _ = store.answerStudy(index, expected: StudyPosition(session))
+        } label: {
+            answerFace(session, index: index)
+        }.buttonStyle(.plain).accessibilityLabel(session.question.answers[index])
+            .accessibilityIdentifier("studyAnswer\(index)")
+    }
+    private func answerFace(_ session: StudySession, index: Int) -> some View {
         let selected = session.selectedAnswer == index
         let revealed = session.selectedAnswer != nil && session.feedbackMode == .immediate
         let correct = index == session.question.correctIndex
         let accent = revealed && (selected || correct) ? (correct ? Palette.mint : Palette.rose) : Palette.gold
-        return Button {
-            guard session.selectedAnswer == nil else { return }
-            guard store.answerStudy(index, expected: StudyPosition(session)) else { return }
-            #if os(iOS)
-            // Release only the activated choice before the protected announcement.
-            // Otherwise VoiceOver can resume its label when feedback ends.
-            if session.feedbackMode == .immediate && focusedAnswer == index {
-                focusedAnswer = nil
-            }
-            #endif
-        } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                Image(systemName: revealed && (selected || correct) ? (correct ? "checkmark.circle.fill" : "xmark.circle.fill") : selected ? "checkmark.circle" : "circle")
-                    .foregroundStyle(accent).accessibilityHidden(true)
-                Text(session.question.answers[index]).frame(maxWidth: .infinity, alignment: .leading)
-            }.padding(14).background(Palette.panel, in: RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(accent.opacity(selected || (revealed && correct) ? 1 : 0.35), lineWidth: selected ? 2 : 1))
-        }.buttonStyle(.plain).accessibilityLabel(session.question.answers[index])
-            #if os(iOS)
-            .accessibilityFocused($focusedAnswer, equals: index)
-            #endif
-            .accessibilityIdentifier("studyAnswer\(index)")
+        return HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Image(systemName: revealed && (selected || correct) ? (correct ? "checkmark.circle.fill" : "xmark.circle.fill") : selected ? "checkmark.circle" : "circle")
+                .foregroundStyle(accent).accessibilityHidden(true)
+            Text(session.question.answers[index]).frame(maxWidth: .infinity, alignment: .leading)
+        }.padding(14).background(Palette.panel, in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(accent.opacity(selected || (revealed && correct) ? 1 : 0.35), lineWidth: selected ? 2 : 1))
     }
 }
 

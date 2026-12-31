@@ -1,4 +1,4 @@
-"""Limit this follow-up to the reviewed Study answer focus change from signed build 89."""
+"""Limit this follow-up to the reviewed Study answer accessibility and About text changes from signed build 90."""
 import argparse
 import json
 import os
@@ -6,26 +6,27 @@ from pathlib import Path
 
 from reuse_validation import ROOT, git, api
 
-BASE = "fa4f68774fee61c29bfb751298eff1c5592a6f9b"
-RUN = 52805664762
+BASE = "db6fd3c0149a8a5b416efb503133ef54bcd09fde"
+RUN = 52984117475
 ALLOWED = {
-    "Apple/App/StudyPlayView.swift", "Docs/Release-Request.json",
+    "Apple/App/StudyPlayView.swift", "Apple/App/SupportingViews.swift", "Docs/Release-Request.json",
+    "Apple/App/StudyFeedbackCoordinator.swift", "Apple/UITests/GalleonaireUITests.swift",
     "Docs/TestFlight-Metadata.json", "Scripts/study_voice_release.py",
 }
 
 
 def scope():
     request = json.loads((ROOT / "Docs/Release-Request.json").read_text())
-    if request.get("studyVoiceFollowup") != RUN or request.get("revision") != 38:
+    if request.get("studyVoiceFollowup") != RUN or request.get("revision") != 39:
         return
     release = api(f"actions/runs/{RUN}")
     if (release["head_sha"], release["head_branch"], release["path"], release["conclusion"],
-            release["run_number"]) != (BASE, "main", ".github/workflows/testflight.yml", "success", 89):
+            release["run_number"]) != (BASE, "main", ".github/workflows/testflight.yml", "success", 90):
         raise ValueError("Signed Study baseline is not verified")
     git("merge-base", "--is-ancestor", BASE, "HEAD")
     paths = set(git("diff", "--name-only", BASE, "HEAD").splitlines())
     if paths - ALLOWED:
-        raise ValueError("Unexpected delta from build 89: " + str(sorted(paths - ALLOWED)))
+        raise ValueError("Unexpected delta from build 90: " + str(sorted(paths - ALLOWED)))
     evidence = dict(baseline=RUN, commit=BASE, changed=sorted(paths), current=git("rev-parse", "HEAD"),
                     reused="Unchanged question bank, Swift core and previous unaffected scenarios",
                     required="iPhone correct, incorrect, and deferred Study voice smoke, fresh iOS and embedded Watch signing checks")

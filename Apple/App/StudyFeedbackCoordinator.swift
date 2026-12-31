@@ -224,6 +224,12 @@ struct StudyFocusRequest: Equatable {
         postedText = text
         #if DEBUG
         if simulateVoiceOver {
+            // Freeze only the UI-test fixture so XCTest can inspect the committed
+            // accessibility tree without racing the simulator speech service.
+            if ProcessInfo.processInfo.arguments.contains("--study-locked-snapshot") {
+                log.notice("locked-snapshot index=\(playback.position.index)")
+                return
+            }
             // Exercise the interruption path once. A success must come from
             // AVSpeechSynthesizer.didFinish after speaking the actual content.
             if playback.position.index == 1 && retried != playback.position {

@@ -9,7 +9,7 @@ final class GalleonaireUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--reset-test-game"]
-        if self.name.contains("testStudyVoiceAndHome") { app.launchArguments += ["--study-voiceover-smoke"] }
+        if self.name.contains("testStudyVoiceAndHome") { app.launchArguments += ["--study-voiceover-smoke", "--study-locked-snapshot"] }
         if self.name.contains("testLibraryStudyResumeAndFinish") { app.launchArguments += ["--study-speech-driver"] }
         app.launch()
     }
@@ -19,26 +19,52 @@ final class GalleonaireUITests: XCTestCase {
         tap(element("category-book3"))
         tap(element("chooseStudy")); tap(element("beginStudy"))
         let bank = try QuestionBank.bundled()
-        for index in 0..<2 {
+        for index in 0..<3 {
             let title = element("studyQuestion")
             XCTAssertTrue(title.waitForExistence(timeout: 10))
             let heading = title.label
             XCTAssertTrue(heading.hasPrefix("Question \(index + 1) of "))
             let question = try XCTUnwrap(bank.questions.first { heading.hasSuffix($0.text) })
             let answer = try XCTUnwrap((0..<4).first {
-                (app.buttons["studyAnswer\($0)"].label == question.answers[question.correctIndex]) == (index == 0)
+                (app.buttons["studyAnswer\($0)"].label == question.answers[question.correctIndex]) == (index == 1)
             })
+            let outcome = index == 1 ? "Correct." : "Incorrect. The correct answer is \(question.answers[question.correctIndex])."
+            let choices = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'studyAnswer'"))
+            XCTAssertEqual(choices.count, 4)
             tap(element("studyAnswer\(answer)"))
+            if index == 0 {
+                // Capture the committed, locked state before allowing speech to finish.
+                let feedback = element("studyFeedback")
+                XCTAssertTrue(feedback.waitForExistence(timeout: 15))
+                XCTAssertEqual(feedback.label, "\(outcome) \(question.explanation) Reference: \(question.source)")
+                XCTAssertEqual(choices.count, 0)
+                let oldLabels = NSPredicate(format: "label IN %@", question.answers as NSArray)
+                XCTAssertEqual(app.descendants(matching: .any).matching(oldLabels).count, 0)
+                XCTAssertTrue(element("closeLibrary").exists)
+                XCTAssertTrue(element("finishStudy").exists)
+                let tree = XCTAttachment(string: app.debugDescription)
+                tree.name = "locked-study-tree"; tree.lifetime = .keepAlways; add(tree)
+                // Resume this exact answer without the snapshot flag. The remaining
+                // right and wrong activations run continuously with real speech callbacks.
+                app.terminate()
+                app.launchArguments = ["--ui-testing", "--study-voiceover-smoke"]
+                app.launch()
+                tap(element("resumeStudy"))
+            }
             let next = NSPredicate(format: "label BEGINSWITH %@", "Question \(index + 2) of ")
-            expectation(for: next, evaluatedWith: title)
+            let current = element("studyQuestion")
+            expectation(for: next, evaluatedWith: current)
             waitForExpectations(timeout: 360)
             let previous = element("previousStudyFeedback")
             XCTAssertTrue(previous.waitForExistence(timeout: 10))
-            let outcome = index == 0 ? "Correct." : "Incorrect. The correct answer is \(question.answers[question.correctIndex])."
             let expected = "Previous answer. \(outcome) \(question.explanation) Reference: \(question.source)"
             XCTAssertEqual(previous.label, expected)
-            XCTAssertLessThan(previous.frame.minY, title.frame.minY)
-            if index == 1 { screenshot("study-previous-answer") }
+            XCTAssertLessThan(previous.frame.minY, current.frame.minY)
+            let newHeading = current.label
+            let fresh = try XCTUnwrap(bank.questions.first { newHeading.hasSuffix($0.text) })
+            XCTAssertEqual(Set(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'studyAnswer'"))
+                .allElementsBoundByIndex.map { $0.label }), Set(fresh.answers))
+            if index == 2 { screenshot("study-previous-answer") }
         }
         app.terminate()
         app.launchArguments = ["--ui-testing", "--reset-test-game", "--study-fixture-deferred", "--study-voiceover-smoke"]
@@ -289,7 +315,13 @@ final class GalleonaireUITests: XCTestCase {
     }
 
     private func recordStudyControls(_ state: String) {
-        for index in 0..<4 { XCTAssertEqual(app.buttons.matching(identifier: "studyAnswer\(index)").count, 1) }
+        let choices = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'studyAnswer'"))
+        if state.hasPrefix("feedback-") {
+            // This longer run may already have advanced when XCTest takes the snapshot.
+            XCTAssertTrue([0, 4].contains(choices.count))
+        } else {
+            for index in 0..<4 { XCTAssertEqual(app.buttons.matching(identifier: "studyAnswer\(index)").count, 1) }
+        }
         XCTAssertEqual(app.buttons.matching(identifier: "finishStudy").count, 1)
         XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "Save and Close")).count, 1)
         XCTAssertFalse(element("studyPause").exists)
