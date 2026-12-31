@@ -1,4 +1,4 @@
-"""Limit this follow-up to the reviewed Study feedback and quiz heading delta from signed build 87."""
+"""Limit this follow-up to the reviewed Study answer focus change from signed build 89."""
 import argparse
 import json
 import os
@@ -6,29 +6,26 @@ from pathlib import Path
 
 from reuse_validation import ROOT, git, api
 
-BASE = "d598b07c82bd4e5fb3e1889acd20a2b15d325872"
-RUN = 52784179460
+BASE = "fa4f68774fee61c29bfb751298eff1c5592a6f9b"
+RUN = 52805664762
 ALLOWED = {
-    "Apple/App/StudyPlayView.swift", "Apple/App/StudyFeedbackCoordinator.swift",
-    "Apple/App/LibraryViews.swift", "Apple/UITests/GalleonaireUITests.swift",
-    "Docs/Release-Request.json", "Docs/TestFlight-Metadata.json", "Scripts/study_voice_release.py",
-    "Scripts/read_testflight_status.py", "Scripts/complete_testflight.py",
-    ".github/workflows/testflight-status.yml",
+    "Apple/App/StudyPlayView.swift", "Docs/Release-Request.json",
+    "Docs/TestFlight-Metadata.json", "Scripts/study_voice_release.py",
 }
 
 
 def scope():
     request = json.loads((ROOT / "Docs/Release-Request.json").read_text())
-    if request.get("studyVoiceFollowup") != RUN or request.get("revision") != 37:
+    if request.get("studyVoiceFollowup") != RUN or request.get("revision") != 38:
         return
     release = api(f"actions/runs/{RUN}")
     if (release["head_sha"], release["head_branch"], release["path"], release["conclusion"],
-            release["run_number"]) != (BASE, "main", ".github/workflows/testflight.yml", "success", 87):
+            release["run_number"]) != (BASE, "main", ".github/workflows/testflight.yml", "success", 89):
         raise ValueError("Signed Study baseline is not verified")
     git("merge-base", "--is-ancestor", BASE, "HEAD")
     paths = set(git("diff", "--name-only", BASE, "HEAD").splitlines())
     if paths - ALLOWED:
-        raise ValueError("Unexpected delta from build 87: " + str(sorted(paths - ALLOWED)))
+        raise ValueError("Unexpected delta from build 89: " + str(sorted(paths - ALLOWED)))
     evidence = dict(baseline=RUN, commit=BASE, changed=sorted(paths), current=git("rev-parse", "HEAD"),
                     reused="Unchanged question bank, Swift core and previous unaffected scenarios",
                     required="iPhone correct, incorrect, and deferred Study voice smoke, fresh iOS and embedded Watch signing checks")

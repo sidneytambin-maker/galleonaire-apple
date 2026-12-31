@@ -6,6 +6,9 @@ struct StudyPlayView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @AccessibilityFocusState private var focus: StudyFocus?
+    #if os(iOS)
+    @AccessibilityFocusState(for: .voiceOver) private var focusedAnswer: Int?
+    #endif
     @ObservedObject var feedback: StudyFeedbackCoordinator
     @State private var completed: StudyResult?
     let saveIdentifier: String
@@ -119,8 +122,7 @@ struct StudyPlayView: View {
                 feedback.focusApplied(request)
             }
             .onChange(of: store.study?.selectedAnswer) { _, answer in
-                // Visual readers see the feedback card; VoiceOver keeps its current
-                // answer focus until the single completion-driven question transition.
+                // Let the speech completion handler own the next VoiceOver focus request.
                 if answer != nil && !voiceOver { scroll.scrollTo("studyFeedback", anchor: .center) }
             }
         }.background(Palette.background.ignoresSafeArea()).foregroundStyle(Palette.text)
@@ -190,7 +192,14 @@ struct StudyPlayView: View {
         let accent = revealed && (selected || correct) ? (correct ? Palette.mint : Palette.rose) : Palette.gold
         return Button {
             guard session.selectedAnswer == nil else { return }
-            _ = store.answerStudy(index, expected: StudyPosition(session))
+            guard store.answerStudy(index, expected: StudyPosition(session)) else { return }
+            #if os(iOS)
+            // Release only the activated choice before the protected announcement.
+            // Otherwise VoiceOver can resume its label when feedback ends.
+            if session.feedbackMode == .immediate && focusedAnswer == index {
+                focusedAnswer = nil
+            }
+            #endif
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 Image(systemName: revealed && (selected || correct) ? (correct ? "checkmark.circle.fill" : "xmark.circle.fill") : selected ? "checkmark.circle" : "circle")
@@ -199,8 +208,9 @@ struct StudyPlayView: View {
             }.padding(14).background(Palette.panel, in: RoundedRectangle(cornerRadius: 14))
                 .overlay(RoundedRectangle(cornerRadius: 14).stroke(accent.opacity(selected || (revealed && correct) ? 1 : 0.35), lineWidth: selected ? 2 : 1))
         }.buttonStyle(.plain).accessibilityLabel(session.question.answers[index])
-            // A changing value/hint on the activated button can speak over the
-            // feedback. Keep that focus target stable until the next question.
+            #if os(iOS)
+            .accessibilityFocused($focusedAnswer, equals: index)
+            #endif
             .accessibilityIdentifier("studyAnswer\(index)")
     }
 }
