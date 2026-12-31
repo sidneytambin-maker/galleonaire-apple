@@ -36,16 +36,31 @@ struct StudyFocusRequest: Equatable {
     private var postedAt: ContinuousClock.Instant?
     private var postedText: String?
     private var retried: StudyPosition?
-    private var recovery: (position: StudyPosition, text: String)?
-    // After two interrupted attempts, read the saved feedback as
-    // part of the next focus event. Never send a competing announcement.
+    private var leadIn: (position: StudyPosition, text: String)?
+    // One native focus reading. There is no announcement completion boundary
+    // between the source and question where activation speech could resume.
+    private func prefix(for current: StudySession) -> String? {
+        guard let leadIn, leadIn.position.session == current.id,
+              leadIn.position.cycle == current.cycle else { return nil }
+        if current.awaitingReshuffle {
+            guard StudyPosition(current) == leadIn.position else { return nil }
+        } else {
+            guard current.selectedAnswer == nil, current.index == leadIn.position.index + 1 else { return nil }
+        }
+        return leadIn.text
+    }
     func heading(_ title: String, for current: StudySession) -> String {
-        guard let recovery, current.selectedAnswer == nil || current.awaitingReshuffle,
-              recovery.position.session == current.id, recovery.position.cycle == current.cycle,
-              current.index == recovery.position.index + 1 ||
-                (current.awaitingReshuffle && current.index == recovery.position.index)
-        else { return title }
-        return recovery.text + " " + title
+        guard let text = prefix(for: current) else { return title }
+        let separator = text.last.map { ".!?".contains($0) } == true ? " " : ". "
+        return text + separator + title
+    }
+    func leftHeading(_ position: StudyPosition, exhausted: Bool) {
+        // A swipe back should read only the question. The preceding feedback
+        // card remains available separately. Ignore departure from an old item.
+        guard let session, StudyPosition(session) == position,
+              session.awaitingReshuffle == exhausted, prefix(for: session) != nil else { return }
+        objectWillChange.send()
+        leadIn = nil
     }
     #endif
     private let log = Logger(subsystem: "com.sidneytambin.galleonaire.study", category: "transition")
@@ -94,7 +109,7 @@ struct StudyFocusRequest: Equatable {
     func exit() {
         #if os(iOS)
         retried = nil
-        recovery = nil
+        leadIn = nil
         #endif
         visible = false; active = false; advance = nil; focusRequest = nil
         apply(flow.exit())
@@ -127,16 +142,16 @@ struct StudyFocusRequest: Equatable {
         log.notice("feedback-start session=\(playback.position.session.uuidString, privacy: .public) index=\(playback.position.index) generation=\(playback.generation) spoken=\(self.spoken) deferred=\(session.feedbackMode == .deferred)")
         if spoken {
             #if os(iOS)
-            recovery = nil
+            leadIn = nil
             #if DEBUG
             if Self.voiceOverRunning || simulateVoiceOver {
-                scheduleAnnouncement(text, for: playback)
+                presentVoiceOverFeedback(text, for: playback)
                 return
             }
             #else
             // Only VoiceOver speaks feedback on a user's iPhone or iPad.
             // No independent synthesizer can change the user's voice on retry.
-            scheduleAnnouncement(text, for: playback)
+            presentVoiceOverFeedback(text, for: playback)
             return
             #endif
             #endif
@@ -185,12 +200,26 @@ struct StudyFocusRequest: Equatable {
     }
     #endif
 
-    private func scheduleAnnouncement(_ text: String, for playback: StudyPlayback) {
+    private func presentVoiceOverFeedback(_ text: String, for playback: StudyPlayback) {
         // Let SwiftUI commit the selection and feedback card before speaking.
         // Never post from inside the button activation or its onChange transaction.
         DispatchQueue.main.async { [weak self] in
             guard let self, self.active, self.visible, self.token == playback else { return }
-            self.announce(text, for: playback)
+            #if DEBUG
+            if self.simulateVoiceOver && ProcessInfo.processInfo.arguments.contains("--study-locked-snapshot") {
+                self.log.notice("locked-snapshot index=\(playback.position.index)")
+                return
+            }
+            #endif
+            if self.session?.feedbackMode == .immediate {
+                // Advance the saved occurrence exactly once. VoiceOver reads the
+                // whole result and destination as one label, in its own voice.
+                self.leadIn = (playback.position, text)
+                self.log.notice("joined-heading index=\(playback.position.index) generation=\(playback.generation)")
+                self.apply(self.flow.completed(playback))
+            } else {
+                self.announce(text, for: playback)
+            }
         }
     }
 
@@ -224,12 +253,6 @@ struct StudyFocusRequest: Equatable {
         postedText = text
         #if DEBUG
         if simulateVoiceOver {
-            // Freeze only the UI-test fixture so XCTest can inspect the committed
-            // accessibility tree without racing the simulator speech service.
-            if ProcessInfo.processInfo.arguments.contains("--study-locked-snapshot") {
-                log.notice("locked-snapshot index=\(playback.position.index)")
-                return
-            }
             // Exercise the interruption path once. A success must come from
             // AVSpeechSynthesizer.didFinish after speaking the actual content.
             if playback.position.index == 1 && retried != playback.position {
@@ -274,7 +297,7 @@ struct StudyFocusRequest: Equatable {
         } else {
             log.notice("speech-focus-recovery index=\(playback.position.index)")
             if spoken {
-                recovery = (playback.position, session.feedbackText)
+                leadIn = (playback.position, session.feedbackText)
             }
             apply(flow.completed(playback))
         }

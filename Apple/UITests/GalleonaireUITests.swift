@@ -19,11 +19,22 @@ final class GalleonaireUITests: XCTestCase {
         tap(element("category-book3"))
         tap(element("chooseStudy")); tap(element("beginStudy"))
         let bank = try QuestionBank.bundled()
-        for index in 0..<3 {
+        let bookCount = bank.questions.filter { $0.libraryCategory == .book3 }.count
+        for index in 0..<4 {
+            let all = index == 3
+            if all {
+                app.terminate()
+                app.launchArguments = ["--ui-testing", "--reset-test-game", "--study-voiceover-smoke"]
+                app.launch()
+                tap(element("newGame")); tap(element("studyAll"))
+                tap(element("chooseStudy")); tap(element("beginStudy"))
+            }
+            let number = all ? 1 : index + 1
+            let count = all ? bank.questions.count : bookCount
             let title = element("studyQuestion")
             XCTAssertTrue(title.waitForExistence(timeout: 10))
             let heading = title.label
-            XCTAssertTrue(heading.hasPrefix("Question \(index + 1) of "))
+            XCTAssertTrue(heading.contains("Question \(number) of \(count). "))
             let question = try XCTUnwrap(bank.questions.first { heading.hasSuffix($0.text) })
             let answer = try XCTUnwrap((0..<4).first {
                 (app.buttons["studyAnswer\($0)"].label == question.answers[question.correctIndex]) == (index == 1)
@@ -45,23 +56,29 @@ final class GalleonaireUITests: XCTestCase {
                 let tree = XCTAttachment(string: app.debugDescription)
                 tree.name = "locked-study-tree"; tree.lifetime = .keepAlways; add(tree)
                 // Resume this exact answer without the snapshot flag. The remaining
-                // right and wrong activations run continuously with real speech callbacks.
+                // activations check the actual focus label, not simulated completion.
                 app.terminate()
                 app.launchArguments = ["--ui-testing", "--study-voiceover-smoke"]
                 app.launch()
                 tap(element("resumeStudy"))
             }
-            let next = NSPredicate(format: "label BEGINSWITH %@", "Question \(index + 2) of ")
+            let message = "\(outcome) \(question.explanation) Reference: \(question.source)"
+            let pause = [".", "!", "?"].contains(where: { message.hasSuffix($0) }) ? " " : ". "
+            let prefix = message + pause + "Question \(number + 1) of \(count). "
             let current = element("studyQuestion")
-            expectation(for: next, evaluatedWith: current)
-            waitForExpectations(timeout: 360)
+            expectation(for: NSPredicate(format: "label BEGINSWITH %@", prefix), evaluatedWith: current)
+            waitForExpectations(timeout: 20)
             let previous = element("previousStudyFeedback")
             XCTAssertTrue(previous.waitForExistence(timeout: 10))
-            let expected = "Previous answer. \(outcome) \(question.explanation) Reference: \(question.source)"
-            XCTAssertEqual(previous.label, expected)
+            XCTAssertEqual(previous.label, "Previous answer. " + message)
             XCTAssertLessThan(previous.frame.minY, current.frame.minY)
             let newHeading = current.label
-            let fresh = try XCTUnwrap(bank.questions.first { newHeading.hasSuffix($0.text) })
+            let fresh = try XCTUnwrap(bank.questions.first { newHeading == prefix + $0.text })
+            XCTAssertNotEqual(fresh.id, question.id)
+            XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "studyQuestion").count, 1)
+            XCTAssertFalse(element("studyFeedback").exists)
+            let tree = XCTAttachment(string: app.debugDescription)
+            tree.name = "joined-reading-\(index)"; tree.lifetime = .keepAlways; add(tree)
             XCTAssertEqual(Set(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'studyAnswer'"))
                 .allElementsBoundByIndex.map { $0.label }), Set(fresh.answers))
             if index == 2 { screenshot("study-previous-answer") }
@@ -77,7 +94,7 @@ final class GalleonaireUITests: XCTestCase {
         waitForExpectations(timeout: 360)
         XCTAssertFalse(element("previousStudyFeedback").exists)
         XCTAssertFalse(element("studyFeedback").exists)
-        XCTAssertFalse(title.label.contains("Reference:"))
+        XCTAssertTrue(bank.questions.contains { title.label == "Question 2 of \(bank.questions.count). " + $0.text })
     }
 
     func testLibraryStudyResumeAndFinish() throws {

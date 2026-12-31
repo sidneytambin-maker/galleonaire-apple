@@ -113,7 +113,7 @@ struct StudyPlayView: View {
                     #if os(iOS)
                     if session.feedbackMode == .immediate, session.details?.history.last != nil {
                         scroll.scrollTo("previousStudyFeedback", anchor: .top)
-                    } else { scroll.scrollTo("studyQuestion", anchor: .top) }
+                    } else { scroll.scrollTo(StudyFocus.question(request.position), anchor: .top) }
                     #else
                     scroll.scrollTo("studyQuestion", anchor: .top)
                     #endif
@@ -121,8 +121,16 @@ struct StudyPlayView: View {
                 } else { return }
                 feedback.focusApplied(request)
             }
+            #if os(iOS)
+            .onChange(of: focus) { old, _ in
+                guard voiceOver, let old else { return }
+                switch old {
+                case .question(let position): feedback.leftHeading(position, exhausted: false)
+                case .exhausted(let position): feedback.leftHeading(position, exhausted: true)
+                }
+            }
+            #endif
             .onChange(of: store.study?.selectedAnswer) { _, answer in
-                // Let the speech completion handler own the next VoiceOver focus request.
                 if answer != nil && !voiceOver { scroll.scrollTo("studyFeedback", anchor: .center) }
             }
         }.background(Palette.background.ignoresSafeArea()).foregroundStyle(Palette.text)
@@ -154,7 +162,12 @@ struct StudyPlayView: View {
             .accessibilityLabel("Question \(session.index + 1) of \(session.deck.count). \(session.question.text)")
             #endif
             .accessibilityAddTraits(.isHeader).accessibilityFocused($focus, equals: .question(StudyPosition(session)))
-            .accessibilityIdentifier("studyQuestion").id("studyQuestion")
+            .accessibilityIdentifier("studyQuestion")
+            #if os(iOS)
+            .id(StudyFocus.question(StudyPosition(session)))
+            #else
+            .id("studyQuestion")
+            #endif
     }
     #if os(watchOS)
     private var watchSessionControls: some View {
