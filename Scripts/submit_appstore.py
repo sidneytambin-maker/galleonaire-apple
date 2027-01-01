@@ -26,7 +26,7 @@ def validate_metadata(metadata, request):
         value = metadata.get(field)
         if not isinstance(value, str) or not 20 <= len(value) <= maximum:
             raise ValueError('Invalid public metadata: ' + field)
-    if '1,500' not in metadata['whatsNew']:
+    if '2,000' not in metadata['whatsNew']:
         raise ValueError('Question total missing from public release notes')
 
 
@@ -52,9 +52,14 @@ def verify_submission(apple, version_id, build_id, version, submission_id):
             'submittedForPublicReview': True, 'verifiedAt': datetime.now(timezone.utc).isoformat()}
 
 
-def submit(run_id):
+def submit(run_id, *, processed=False):
     run = native_gate(run_id)
-    request = json.loads((ROOT / 'Docs/Release-Request.json').read_text())
+    request_file = 'Docs/Public-Release.json' if processed else 'Docs/Release-Request.json'
+    request = json.loads((ROOT / request_file).read_text())
+    if processed and (request.get('releaseRun') != str(run['id']) or request.get('commit') != run['head_sha']
+                      or request.get('build') != str(run['run_number']) or request.get('app') != '6811170867'
+                      or request.get('releaseType') != 'AFTER_APPROVAL'):
+        raise ValueError('Processed release does not match the signed run and owner request')
     metadata = json.loads((ROOT / 'Docs/AppStore-Metadata.json').read_text())
     validate_metadata(metadata, request)
     key = base64.b64decode(os.environ['APP_STORE_CONNECT_KEY_BASE64'], validate=True)
@@ -64,9 +69,18 @@ def submit(run_id):
     if app_id != metadata['app']:
         raise ValueError('Unexpected app identity')
     apple = client()
+    if processed:
+        candidate = apple.request('GET', 'builds/' + build_id)['data']
+        if candidate['attributes'].get('buildAudienceType') != 'APP_STORE_ELIGIBLE':
+            raise ValueError('Build is not eligible for public distribution')
     versions = apple.request('GET', 'apps/' + app_id + '/appStoreVersions?limit=100')['data']
     target = next((v for v in versions if v['attributes']['versionString'] == metadata['version'] and v['attributes']['platform'] == 'IOS'), None)
-    previous = next(v for v in versions if v['attributes'].get('appStoreState') == 'READY_FOR_SALE' and v['attributes']['platform'] == 'IOS')
+    previous = max((v for v in versions if v['attributes'].get('appStoreState') == 'READY_FOR_SALE'
+                    and v['attributes']['platform'] == 'IOS'),
+                   key=lambda v: tuple(map(int, v['attributes']['versionString'].split('.'))))
+    if processed and previous != target:
+        if tuple(map(int, previous['attributes']['versionString'].split('.'))) >= tuple(map(int, metadata['version'].split('.'))):
+            raise ValueError('Refusing to replace a newer public version')
     active = [v for v in versions if v['attributes'].get('appStoreState') not in {'READY_FOR_SALE', 'REMOVED_FROM_SALE', 'REPLACED_WITH_NEW_VERSION'} and v['attributes']['platform'] == 'IOS']
     if any(v['id'] != (target or {}).get('id') for v in active):
         raise ValueError('Another public version is already being prepared')
@@ -122,6 +136,12 @@ def submit(run_id):
     saved_detail = apple.request('GET', base + '/appStoreReviewDetail')['data']['attributes']
     if any(saved_detail.get(k) != v for k, v in fields.items()):
         raise ValueError('Apple did not retain review information')
+    # Read the selected build and release option back before requesting full review.
+    saved_target = apple.request('GET', base)['data']['attributes']
+    selected = apple.request('GET', base + '/build')['data']
+    if (not selected or selected['id'] != build_id or saved_target['versionString'] != metadata['version']
+            or saved_target.get('releaseType') != 'AFTER_APPROVAL'):
+        raise ValueError('Public version, build or automatic release option not retained')
     if not submission:
         submission = apple.request('POST', 'reviewSubmissions', {'data': {'type': 'reviewSubmissions',
             'attributes': {'platform': 'IOS'}, 'relationships': {'app': resource('apps', app_id)}}})['data']
@@ -130,6 +150,9 @@ def submit(run_id):
     if not any(i.get('relationships', {}).get('appStoreVersion', {}).get('data', {}).get('id') == version_id for i in items):
         apple.request('POST', 'reviewSubmissionItems', {'data': {'type': 'reviewSubmissionItems', 'relationships': {
             'reviewSubmission': resource('reviewSubmissions', sid), 'appStoreVersion': resource('appStoreVersions', version_id)}}})
+    linked = apple.request('GET', 'reviewSubmissions/' + sid + '/items?include=appStoreVersion&limit=200')['data']
+    if len(linked) != 1 or linked[0].get('relationships', {}).get('appStoreVersion', {}).get('data', {}).get('id') != version_id:
+        raise ValueError('Submission must contain only the approved public version')
     patch(apple, 'reviewSubmissions', sid, {'submitted': True})
     result = verify_submission(apple, version_id, build_id, metadata['version'], sid)
     result.update(metadataVerified=True, reviewInformationVerified=True, screenshotCount=screenshots, releaseType='AFTER_APPROVAL')
@@ -149,4 +172,6 @@ def report(result, run, app_id, build_id, metadata):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--verified-run', required=True)
-    submit(parser.parse_args().verified_run)
+    parser.add_argument('--processed', action='store_true')
+    args = parser.parse_args()
+    submit(args.verified_run, processed=args.processed)

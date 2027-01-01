@@ -1,0 +1,31 @@
+name: Submit Processed App Store Build
+on:
+  push:
+    branches: [main]
+    paths: [Docs/Public-Release.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: galleonaire-public-release
+  cancel-in-progress: false
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    environment: testflight
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cryptography==44.0.3
+      - name: Require the approved public request and verified native run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: python3 Scripts/submit_appstore.py --processed --verified-run 52997934981
